@@ -766,7 +766,7 @@ function ChapterPage({ chapter, openChapter, progress, setProgress, navigate, op
           </div>
         </>}
         {tab === 'overview' && <Overview chapter={chapter} openSection={openSection} />}
-        {tab === 'source' && <div className="pdf-panel"><h1>Original PDF page {source.pdfPage}</h1><iframe src={`/science.pdf#page=${source.pdfPage}`} title="Original textbook PDF" /></div>}
+        {tab === 'source' && <div className="pdf-panel"><h1>Original PDF page {source.pdfPage}</h1><iframe src={`/resource/science.pdf#page=${source.pdfPage}`} title="Original textbook PDF" /></div>}
         {nextChapter.id !== chapter.id && tab === 'learn' && <button className="next-chapter" onClick={() => openChapter(nextChapter.id)}>Next chapter: {nextChapter.title} <ChevronRight size={16} /></button>}
       </article>
     </div>
