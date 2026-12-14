@@ -51,10 +51,15 @@
 .admin-users-panel{display:grid;gap:10px;margin:24px 0}
 .admin-users-panel .content-upload-form{grid-template-columns:1fr 1fr 1fr auto;align-items:end}
 .admin-users-panel .content-upload-form .primary{white-space:nowrap}
+.admin-user-search{display:grid;gap:7px;max-width:440px;color:#58657a;font-size:11px;font-weight:700}
+.admin-user-search input{width:100%;border:1px solid #dfe4ee;border-radius:8px;background:#fff;color:#354156;padding:10px;font:inherit;font-size:12px}
 .admin-user-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px}
 .admin-user-row>div{display:grid;gap:4px;min-width:0}
+.admin-user-row .admin-user-actions{display:flex;align-items:center;gap:7px}
 .admin-user-row strong{font-size:12px}
 .admin-user-row span,.admin-user-row small{color:#7d889a;font-size:10px;overflow-wrap:anywhere}
+.admin-delete-button{color:#a84949}
+[data-theme="dark"] .admin-user-search input{background:#252d3b;border-color:#3a4559;color:#e3e8f1}
 [data-theme="dark"] .content-filter-row select,[data-theme="dark"] .content-upload-form input,[data-theme="dark"] .content-upload-form select,[data-theme="dark"] .content-upload-form textarea,[data-theme="dark"] .content-edit-form input,[data-theme="dark"] .content-edit-form select,[data-theme="dark"] .content-edit-form textarea,[data-theme="dark"] .reset-link-box input{background:#252d3b;border-color:#3a4559;color:#e3e8f1}
 [data-theme="dark"] .published-mcq-question{background:#252d3b;border-color:#3a4559}
 [data-theme="dark"] .published-mcq-question h4,[data-theme="dark"] .account-card h2{color:#dce3ef}
@@ -65,4 +70,4 @@
 [data-theme="dark"] .auth-access{background:#202735;border-color:#30394a}
 @media(max-width:600px){.public-shell{padding:20px 12px 40px}.auth-access{padding:16px}.public-brand{margin-bottom:20px}}
 @media(max-width:800px){.content-course-panel{padding:0 22px}.admin-users-panel .content-upload-form{grid-template-columns:1fr 1fr}.admin-users-panel .content-upload-form .primary{justify-self:start}}
-@media(max-width:600px){.account-card,.admin-user-row,.reset-link-box{align-items:stretch;flex-direction:column}.account-actions{flex-wrap:wrap}.content-course-panel{padding:0 16px}.content-filter-row{grid-template-columns:1fr}.content-item-heading{align-items:flex-start;flex-direction:column}.course-pdf-frame{height:460px}.admin-users-panel .content-upload-form{grid-template-columns:1fr}.reset-link-box button{align-self:flex-start}}
+@media(max-width:600px){.account-card,.admin-user-row,.reset-link-box{align-items:stretch;flex-direction:column}.account-actions,.admin-user-row .admin-user-actions{flex-wrap:wrap}.content-course-panel{padding:0 16px}.content-filter-row{grid-template-columns:1fr}.content-item-heading{align-items:flex-start;flex-direction:column}.course-pdf-frame{height:460px}.admin-users-panel .content-upload-form{grid-template-columns:1fr}.reset-link-box button{align-self:flex-start}}

@@ -21,14 +21,14 @@ module.exports = async function handler(req, res) {
     return require('../_lib/admin-user-reset.cjs')(req, res)
   }
 
-  if (!['GET', 'POST'].includes(req.method)) {
-    res.setHeader('Allow', 'GET, POST')
+  if (!['GET', 'POST', 'PATCH', 'DELETE'].includes(req.method)) {
+    res.setHeader('Allow', 'GET, POST, PATCH, DELETE')
     sendJson(res, 405, { error: 'Method not allowed.' })
     return
   }
 
   try {
-    if (req.method === 'POST') assertSameOrigin(req)
+    if (req.method !== 'GET') assertSameOrigin(req)
     if (!requireAdmin(req, res)) return
     const { database } = await getDatabase()
 
@@ -38,6 +38,80 @@ module.exports = async function handler(req, res) {
         .sort({ createdAt: -1 })
         .toArray()
       sendJson(res, 200, { users: users.map(accountSummary) })
+      return
+    }
+
+    if (req.method === 'PATCH') {
+      const body = await readJson(req, 16 * 1024)
+      const userId = typeof body.userId === 'string' ? body.userId : ''
+      const status = body.status
+      if (!userId || userId.length > 100 || !['active', 'suspended'].includes(status)) {
+        sendJson(res, 400, { error: 'Choose a valid user and account status.' })
+        return
+      }
+
+      const users = database.collection('users')
+      const currentUser = await users.findOne({
+        _id: userId,
+        role: { $in: ['student', 'teacher'] },
+      })
+      if (!currentUser) {
+        sendJson(res, 404, { error: 'Account not found.' })
+        return
+      }
+      if (!['active', 'suspended'].includes(currentUser.status) || currentUser.status === status) {
+        sendJson(res, 409, { error: 'This account cannot be changed to that status.' })
+        return
+      }
+
+      const updatedAt = new Date()
+      const result = await users.updateOne(
+        { _id: userId, status: currentUser.status, role: { $in: ['student', 'teacher'] } },
+        { $set: { status, updatedAt }, $inc: { sessionVersion: 1 } },
+      )
+      if (!result.matchedCount) {
+        sendJson(res, 409, { error: 'The account changed before this update. Refresh the list and try again.' })
+        return
+      }
+      sendJson(res, 200, {
+        user: accountSummary({ ...currentUser, status, updatedAt }),
+      })
+      return
+    }
+
+    if (req.method === 'DELETE') {
+      const body = await readJson(req, 16 * 1024)
+      const userId = typeof body.userId === 'string' ? body.userId : ''
+      if (!userId || userId.length > 100) {
+        sendJson(res, 400, { error: 'Choose a valid account to delete.' })
+        return
+      }
+
+      const users = database.collection('users')
+      const currentUser = await users.findOne({
+        _id: userId,
+        role: { $in: ['student', 'teacher'] },
+      })
+      if (!currentUser) {
+        sendJson(res, 404, { error: 'Account not found.' })
+        return
+      }
+
+      await Promise.all([
+        database.collection('user_reset_tokens').deleteMany({ userId }),
+        database.collection('push_subscriptions').deleteMany({ userId }),
+        database.collection('notification_reads').deleteMany({ userId }),
+      ])
+      const result = await users.deleteOne({
+        _id: userId,
+        role: { $in: ['student', 'teacher'] },
+      })
+      if (!result.deletedCount) {
+        sendJson(res, 409, { error: 'The account changed before deletion. Refresh the list and try again.' })
+        return
+      }
+
+      sendJson(res, 200, { success: true })
       return
     }
 

@@ -21,6 +21,10 @@ module.exports = async function handler(req, res) {
       sendJson(res, 401, { error: 'Email or password is incorrect.' })
       return
     }
+    if (user.status === 'suspended') {
+      sendJson(res, 403, { error: 'This account is suspended. Contact an administrator.' })
+      return
+    }
     if (user.status !== 'active') {
       sendJson(res, 403, { error: 'This account has not been set up yet. Ask an administrator for a setup link.' })
       return

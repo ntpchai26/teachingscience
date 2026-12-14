@@ -1190,10 +1190,15 @@ function AdminAccountsPanel() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [role, setRole] = useState('student')
+  const [searchQuery, setSearchQuery] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [setupLink, setSetupLink] = useState('')
   const [message, setMessage] = useState('')
+  const matchingUsers = users.filter(user => {
+    const query = searchQuery.trim().toLowerCase()
+    return !query || user.name.toLowerCase().includes(query) || user.email.toLowerCase().includes(query)
+  })
 
   async function loadUsers() {
     setStatus('loading')
@@ -1262,6 +1267,57 @@ function AdminAccountsPanel() {
     }
   }
 
+  async function changeAccountStatus(user, nextStatus) {
+    if (nextStatus === 'suspended' &&
+      !window.confirm(`Suspend ${user.name}'s account? They will be signed out and unable to sign in.`)) return
+
+    setBusy(true)
+    setError('')
+    setMessage('')
+    setSetupLink('')
+    try {
+      const response = await fetch('/api/admin/users', {
+        method: 'PATCH',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId: user.id, status: nextStatus }),
+      })
+      const result = await readApiJson(response)
+      if (!response.ok) throw new Error(result.error || 'Could not update account status.')
+      setUsers(current => current.map(item => item.id === user.id ? result.user : item))
+      setMessage(`${user.name}'s account is ${nextStatus}.`)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function deleteAccount(user) {
+    if (!window.confirm(`Permanently delete ${user.name} (${user.email})? This cannot be undone.`)) return
+
+    setBusy(true)
+    setError('')
+    setMessage('')
+    setSetupLink('')
+    try {
+      const response = await fetch('/api/admin/users', {
+        method: 'DELETE',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userId: user.id }),
+      })
+      const result = await readApiJson(response)
+      if (!response.ok) throw new Error(result.error || 'Could not delete account.')
+      setUsers(current => current.filter(item => item.id !== user.id))
+      setMessage(`${user.name}'s account was deleted.`)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(setupLink)
@@ -1272,8 +1328,9 @@ function AdminAccountsPanel() {
   }
 
   return <section className="admin-users-panel">
-    <div className="admin-review-head"><div><span className="eyebrow">ACCOUNT MANAGEMENT</span><h2>Students and teachers</h2><p>Create accounts and issue one-time setup or reset links.</p></div>
+    <div className="admin-review-head"><div><span className="eyebrow">ACCOUNT MANAGEMENT</span><h2>All user accounts</h2><p>Search, create, suspend, reactivate, or delete student and teacher accounts.</p></div>
       <button className="secondary" onClick={loadUsers} disabled={status === 'loading'}>Refresh accounts</button></div>
+    {status === 'ready' && users.length > 0 && <label className="admin-user-search">Search by name or email<input type="search" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} placeholder="Enter a name or email" /></label>}
     <form className="panel content-upload-form" onSubmit={createAccount}>
       <label>Full name<input value={name} onChange={event => setName(event.target.value)} required maxLength={100} /></label>
       <label>Email<input type="email" value={email} onChange={event => setEmail(event.target.value)} required maxLength={254} /></label>
@@ -1286,9 +1343,15 @@ function AdminAccountsPanel() {
     {status === 'loading' && <p className="admin-help">Loading accounts…</p>}
     {status === 'error' && <p className="admin-error">Accounts could not be loaded. Use Refresh accounts to try again.</p>}
     {status === 'ready' && !users.length && <p className="admin-empty">No student or teacher accounts have been created.</p>}
-    {users.map(user => <article className="panel admin-user-row" key={user.id}>
+    {status === 'ready' && users.length > 0 && !matchingUsers.length && <p className="admin-empty">No accounts match “{searchQuery}”.</p>}
+    {matchingUsers.map(user => <article className="panel admin-user-row" key={user.id}>
       <div><strong>{user.name}</strong><span>{user.email}</span><small>{user.role} · {user.status}</small></div>
-      <button className="secondary" onClick={() => resetAccount(user)} disabled={busy}>{user.status === 'pending' ? 'Create setup link' : 'Reset password'}</button>
+      <div className="admin-user-actions">
+        <button className="secondary" onClick={() => resetAccount(user)} disabled={busy}>{user.status === 'pending' ? 'Create setup link' : 'Reset password'}</button>
+        {user.status === 'active' && <button className="secondary" onClick={() => changeAccountStatus(user, 'suspended')} disabled={busy}>Suspend</button>}
+        {user.status === 'suspended' && <button className="secondary" onClick={() => changeAccountStatus(user, 'active')} disabled={busy}>Reactivate</button>}
+        <button className="secondary admin-delete-button" onClick={() => deleteAccount(user)} disabled={busy}>Delete</button>
+      </div>
     </article>)}
   </section>
 }

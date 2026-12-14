@@ -2,6 +2,7 @@ const { after, before, test } = require('node:test')
 const assert = require('node:assert/strict')
 const auth = require('../api/_lib/auth.cjs')
 const databaseModule = require('../api/_lib/database.cjs')
+const { hashPassword } = require('../api/_lib/passwords.cjs')
 
 const originalEnvironment = {
   ADMIN_USERNAME: process.env.ADMIN_USERNAME,
@@ -11,12 +12,26 @@ const originalEnvironment = {
 const originalGetDatabase = databaseModule.getDatabase
 const users = new Map()
 const resetTokens = new Map()
+const userRecords = new Map([
+  ['push_subscriptions', new Map()],
+  ['notification_reads', new Map()],
+])
 let databaseUnavailable = false
 
 const userCollection = {
   async findOne(filter) {
     if (filter.email) return [...users.values()].find(user => user.email === filter.email) || null
-    return users.get(filter._id) || null
+    const user = users.get(filter._id)
+    if (!user || (filter.role?.$in && !filter.role.$in.includes(user.role)) ||
+      (typeof filter.role === 'string' && filter.role !== user.role) ||
+      (filter.status && filter.status !== user.status)) return null
+    return user
+  },
+  find() {
+    return {
+      sort() { return this },
+      async toArray() { return [...users.values()] },
+    }
   },
   async insertOne(user) {
     users.set(user._id, user)
@@ -33,12 +48,24 @@ const userCollection = {
     }
     return { matchedCount: 1 }
   },
+  async deleteOne(filter) {
+    const user = users.get(filter._id)
+    if (!user || (filter.role?.$in && !filter.role.$in.includes(user.role))) return { deletedCount: 0 }
+    users.delete(filter._id)
+    return { deletedCount: 1 }
+  },
 }
 
 const tokenCollection = {
   async deleteMany(filter) {
-    for (const [id, token] of resetTokens) if (token.userId === filter.userId) resetTokens.delete(id)
-    return { deletedCount: 0 }
+    let deletedCount = 0
+    for (const [id, token] of resetTokens) {
+      if (token.userId === filter.userId) {
+        resetTokens.delete(id)
+        deletedCount += 1
+      }
+    }
+    return { deletedCount }
   },
   async insertOne(token) {
     resetTokens.set(token._id, token)
@@ -59,6 +86,21 @@ databaseModule.getDatabase = async () => {
       collection(name) {
         if (name === 'users') return userCollection
         if (name === 'user_reset_tokens') return tokenCollection
+        if (userRecords.has(name)) {
+          return {
+            async deleteMany(filter) {
+              const records = userRecords.get(name)
+              let deletedCount = 0
+              for (const [id, record] of records) {
+                if (record.userId === filter.userId) {
+                  records.delete(id)
+                  deletedCount += 1
+                }
+              }
+              return { deletedCount }
+            },
+          }
+        }
         throw new Error(`Unexpected collection: ${name}`)
       },
     },
@@ -192,4 +234,89 @@ test('admin setup link activates an account once, then the user can sign in', as
     body: { token: expiredToken, password: 'another-long-password' },
   })
   assert.equal(expired.status, 400)
+})
+
+test('admin can list accounts and suspend or reactivate users with session revocation', async () => {
+  users.clear()
+  const user = {
+    _id: 'managed-user',
+    name: 'Managed Student',
+    email: 'managed@example.test',
+    role: 'student',
+    status: 'active',
+    passwordHash: hashPassword('managed-account-password'),
+    sessionVersion: 0,
+    createdAt: new Date(),
+  }
+  users.set(user._id, user)
+  const userCookie = auth.createUserSessionCookie(user).split(';')[0]
+
+  const denied = await call(createUserHandler, {
+    method: 'PATCH',
+    body: { userId: user._id, status: 'suspended' },
+  })
+  assert.equal(denied.status, 401)
+
+  const listed = await call(createUserHandler, { method: 'GET', cookie: adminCookie })
+  assert.equal(listed.status, 200)
+  assert.equal(listed.body.users.length, 1)
+  assert.equal('passwordHash' in listed.body.users[0], false)
+
+  const suspended = await call(createUserHandler, {
+    method: 'PATCH',
+    body: { userId: user._id, status: 'suspended' },
+    cookie: adminCookie,
+  })
+  assert.equal(suspended.status, 200)
+  assert.equal(suspended.body.user.status, 'suspended')
+  assert.equal(user.sessionVersion, 1)
+  const revokedSession = await call(authHandler, { method: 'GET', url: '/api/auth?action=session', cookie: userCookie })
+  assert.equal(revokedSession.body.authenticated, false)
+  const suspendedLogin = await call(authHandler, {
+    url: '/api/auth?action=login',
+    body: { email: user.email, password: 'managed-account-password' },
+  })
+  assert.equal(suspendedLogin.status, 403)
+  assert.match(suspendedLogin.body.error, /account is suspended/i)
+
+  const reactivated = await call(createUserHandler, {
+    method: 'PATCH',
+    body: { userId: user._id, status: 'active' },
+    cookie: adminCookie,
+  })
+  assert.equal(reactivated.status, 200)
+  assert.equal(user.sessionVersion, 2)
+  const freshCookie = auth.createUserSessionCookie(user).split(';')[0]
+  const activeSession = await call(authHandler, { method: 'GET', url: '/api/auth?action=session', cookie: freshCookie })
+  assert.equal(activeSession.body.authenticated, true)
+})
+
+test('admin deletion removes account tokens and user-specific records without deleting admin records', async () => {
+  users.clear()
+  resetTokens.clear()
+  const userId = 'user-to-delete'
+  users.set(userId, { _id: userId, name: 'Delete Me', email: 'delete@example.test', role: 'teacher' })
+  users.set('protected-admin', { _id: 'protected-admin', role: 'admin' })
+  resetTokens.set('token-for-user', { _id: 'token-for-user', userId })
+  userRecords.get('push_subscriptions').set('push-for-user', { userId })
+  userRecords.get('notification_reads').set('read-for-user', { userId })
+
+  const deleted = await call(createUserHandler, {
+    method: 'DELETE',
+    body: { userId },
+    cookie: adminCookie,
+  })
+  assert.equal(deleted.status, 200)
+  assert.equal(users.has(userId), false)
+  assert.equal(resetTokens.has('token-for-user'), false)
+  assert.equal(userRecords.get('push_subscriptions').has('push-for-user'), false)
+  assert.equal(userRecords.get('notification_reads').has('read-for-user'), false)
+
+  const protectedDelete = await call(createUserHandler, {
+    method: 'DELETE',
+    body: { userId: 'protected-admin' },
+    cookie: adminCookie,
+  })
+  assert.equal(protectedDelete.status, 404)
+  assert.equal(users.has('protected-admin'), true)
 })
