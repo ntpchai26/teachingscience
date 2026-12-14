@@ -148,6 +148,120 @@
         "description": "The minimum speed needed at a planet’s surface to escape its gravitational field without further propulsion. The textbook values are about 11.2 km/s for Earth and 2.37 km/s for the Moon.",
         "symbols": "v_esc is escape velocity; M is the planet’s mass; R is its radius; g is surface gravity."
       }
+    ],
+    "periodic": [
+      {
+        "category": "Early classification",
+        "title": "Döbereiner’s triads",
+        "equation": "A₂ ≈ (A₁ + A₃)/2",
+        "description": "In a triad of similar elements ordered by increasing atomic mass, the middle element’s atomic mass is approximately the mean of the other two.",
+        "symbols": "A₁, A₂ and A₃ are the atomic masses of the first, middle and third elements."
+      },
+      {
+        "category": "Early classification",
+        "title": "Newlands’ law of octaves",
+        "equation": "Element n + 8 ≈ Element n (similar properties)",
+        "description": "Newlands observed that every eighth element had properties similar to the first when elements were arranged by increasing atomic mass. This pattern worked mainly for lighter elements.",
+        "symbols": "n represents a position in Newlands’ ordered list."
+      },
+      {
+        "category": "Periodic laws",
+        "title": "Mendeleev’s periodic law",
+        "equation": "Properties repeat periodically with increasing atomic mass",
+        "description": "Mendeleev arranged elements by atomic mass and observed that their properties recurred at intervals.",
+        "symbols": "This is the historical law based on atomic mass, not the modern ordering rule."
+      },
+      {
+        "category": "Periodic laws",
+        "title": "Modern periodic law",
+        "equation": "Properties repeat periodically with increasing atomic number Z",
+        "description": "The modern periodic table orders elements by atomic number, which is more fundamental than atomic mass.",
+        "symbols": "Z is atomic number."
+      },
+      {
+        "category": "Atomic structure",
+        "title": "Atomic number",
+        "equation": "Z = p⁺   ·   neutral atom: Z = p⁺ = e⁻",
+        "description": "Atomic number equals the number of protons in the nucleus. In a neutral atom, the number of electrons is the same.",
+        "symbols": "Z is atomic number; p⁺ is proton count; e⁻ is electron count."
+      },
+      {
+        "category": "Atomic structure",
+        "title": "Mass number",
+        "equation": "A = Z + N   ·   N = A − Z",
+        "description": "The mass number is the total number of protons and neutrons in an atom’s nucleus.",
+        "symbols": "A is mass number; Z is proton count (atomic number); N is neutron count."
+      },
+      {
+        "category": "Atomic structure",
+        "title": "Isotopes",
+        "equation": "Same Z   ·   different N and A",
+        "description": "Isotopes are atoms of the same element: they have the same number of protons but different numbers of neutrons and therefore different mass numbers.",
+        "symbols": "Z is atomic number; N is neutron count; A is mass number."
+      },
+      {
+        "category": "Electron configuration",
+        "title": "Maximum electron capacity of a shell",
+        "equation": "Nₘₐₓ = 2n²   ·   K: 2, L: 8, M: 18, N: 32",
+        "description": "The maximum capacity follows 2n², where n is the shell number. The period 3 elements still fill only eight places in this chapter’s table because of the octet rule.",
+        "symbols": "Nₘₐₓ is maximum electrons; n is the shell number (K=1, L=2, M=3, N=4)."
+      },
+      {
+        "category": "Electron configuration",
+        "title": "Electron count in a neutral atom",
+        "equation": "Total electrons = Z",
+        "description": "For a neutral atom, add the electrons in all occupied shells to get the atomic number.",
+        "symbols": "Z is atomic number."
+      },
+      {
+        "category": "Electron configuration",
+        "title": "Period number",
+        "equation": "Period number = number of occupied electron shells",
+        "description": "Elements in the same period have the same number of occupied electron shells.",
+        "symbols": "For example, period 2 elements occupy two shells."
+      },
+      {
+        "category": "Electron configuration",
+        "title": "Valence electrons and group",
+        "equation": "Groups 1–2: V = group number   ·   Groups 13–18: V = group number − 10",
+        "description": "For representative elements, elements in the same group generally have the same number of valence electrons. Helium is an exception to the group 18 count.",
+        "symbols": "V is the number of valence electrons in the outermost shell."
+      },
+      {
+        "category": "Electron configuration",
+        "title": "Valency from valence electrons",
+        "equation": "Valency = V (V ≤ 4)   ·   8 − V (V = 5–7)   ·   0 for a full shell",
+        "description": "Main-group atoms tend to lose, gain or share electrons to reach a stable outer shell. Helium is stable with a duplet; other noble gases have a full outer shell.",
+        "symbols": "V is the number of valence electrons. This shortcut is for the main-group trend taught in this chapter."
+      },
+      {
+        "category": "Mendeleev’s compound patterns",
+        "title": "General oxide formulas",
+        "equation": "I: R₂O   ·   II: RO   ·   III: R₂O₃   ·   IV: RO₂   ·   V: R₂O₅   ·   VI: RO₃   ·   VII: R₂O₇   ·   VIII: RO₄",
+        "description": "These are the general oxide formulas shown for groups in Mendeleev’s historical table.",
+        "symbols": "R represents an element; the Roman numerals indicate Mendeleev’s group numbers."
+      },
+      {
+        "category": "Mendeleev’s compound patterns",
+        "title": "General hydride formulas",
+        "equation": "IV: RH₄   ·   V: RH₃   ·   VI: RH₂   ·   VII: RH",
+        "description": "These are the hydride patterns shown for groups IV–VII in Mendeleev’s table.",
+        "symbols": "R represents an element; H represents hydrogen."
+      },
+      {
+        "category": "Periodic trends",
+        "title": "Atomic size trend",
+        "equation": "Across a period: atomic size decreases   ·   down a group: atomic size increases",
+        "description": "Across a period, nuclear attraction increases while electrons are added to the same shell. Down a group, additional shells increase atomic size.",
+        "symbols": "Atomic size is commonly compared using atomic radius."
+      },
+      {
+        "category": "Periodic trends",
+        "title": "Metallic character and electronegativity",
+        "equation": "Across a period: metallic character ↓, electronegativity ↑   ·   down a group: metallic character ↑",
+        "description": "Metallic character is the tendency to lose electrons. Electronegativity generally increases from left to right across a period.",
+        "symbols": "The chapter describes trends in properties, not a numerical equation for them."
+      }
     ]
   }
 }
