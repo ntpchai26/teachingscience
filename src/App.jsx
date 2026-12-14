@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  Atom, Bell, BookOpen, Check, ChevronRight, CircleUserRound, FlaskConical,
+  Atom, Bell, BookOpen, Calculator, Check, ChevronRight, CircleUserRound, FlaskConical,
   GraduationCap, Home, Languages, LayoutDashboard, LogOut, Menu, Moon, Play,
   RotateCcw, Search, Send, Sparkles, Sun, Trophy, X, ZoomIn, ZoomOut
 } from 'lucide-react'
 import curriculum from './curriculum.json'
 import contentSections from './contentSections.json'
+import formulaLibrary from './formulas.json'
 import gravitationQuestions from './gravitationQuestions'
 import { getTeacherAnswer } from './teacherKnowledge.mjs'
 import subjects from './subjects'
@@ -14,6 +15,7 @@ import './account-content.css'
 const navItems = [
   ['home', 'Home', Home],
   ['library', 'Library', BookOpen],
+  ['formulas', 'Formulas', Calculator],
   ['dashboard', 'Dashboard', LayoutDashboard],
   ['teacher', 'AI Teacher', Sparkles],
   ['lab', 'Simulation Lab', FlaskConical],
@@ -499,9 +501,10 @@ function App() {
         {page === 'library' && <LibraryPage subjects={subjects} search={search} setSearch={setSearch} openSubject={openSubject} />}
         {page === 'subject' && <SubjectPage subject={subject} navigate={navigate} openChapter={openChapter} />}
         {page === 'subject-picker' && <SubjectPicker subjects={subjects} sectionTitle={sectionTitle} openSubject={openSubject} destination={sectionToOpen} />}
-        {page !== 'home' && page !== 'library' && page !== 'subject' && page !== 'subject-picker' && page !== 'teacher' && <CourseContext subject={subject} navigate={navigate} />}
+        {page !== 'home' && page !== 'library' && page !== 'formulas' && page !== 'subject' && page !== 'subject-picker' && page !== 'teacher' && <CourseContext subject={subject} navigate={navigate} />}
         {page === 'dashboard' && (subjectHasContent ? <DashboardPage openChapter={openChapter} progress={progress} completed={completed} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'chapter' && subjectHasContent && <ChapterPage key={chapter.id} chapter={chapter} openChapter={openChapter} progress={progress} setProgress={setProgress} navigate={navigate} openSection={openSection} />}
+        {page === 'formulas' && <FormulaLibraryPage subjects={subjects} />}
         {page === 'teacher' && <TeacherPage subject={subject} onSubjectChange={setSubjectId} />}
         {page === 'lab' && (subjectHasContent ? <LabPage /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'quiz' && (subjectHasContent ? <QuizPage chapter={chapter} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
@@ -610,6 +613,57 @@ function LibraryPage({ subjects, search, setSearch, openSubject }) {
       </div>
     </div>
   )
+}
+
+function FormulaLibraryPage({ subjects }) {
+  const [selectedSubjectId, setSelectedSubjectId] = useState('science1')
+  const [selectedChapterId, setSelectedChapterId] = useState('gravitation')
+  const selectedSubject = subjects.find(item => item.id === selectedSubjectId)
+  const chapters = selectedSubjectId === 'science1' ? curriculum.chapters : []
+  const selectedChapter = chapters.find(chapter => chapter.id === selectedChapterId)
+  const formulas = formulaLibrary[selectedSubjectId]?.[selectedChapterId] || []
+  const categories = [...new Set(formulas.map(formula => formula.category))]
+
+  function selectSubject(id) {
+    setSelectedSubjectId(id)
+    setSelectedChapterId(id === 'science1' ? curriculum.chapters[0]?.id || '' : '')
+  }
+
+  return <div className="content formula-library-page">
+    <PageHeading eyebrow="QUICK REFERENCE" title="Formula library" text="Browse formulas by subject and chapter." />
+    <div className="panel formula-controls">
+      <label>Subject
+        <select value={selectedSubjectId} onChange={event => selectSubject(event.target.value)}>
+          {subjects.map(subject => <option key={subject.id} value={subject.id}>{subject.name}</option>)}
+        </select>
+      </label>
+      <label>Chapter
+        <select value={selectedChapterId} disabled={!chapters.length} onChange={event => setSelectedChapterId(event.target.value)}>
+          {chapters.length
+            ? chapters.map(chapter => <option key={chapter.id} value={chapter.id}>Chapter {chapter.number}: {chapter.title}</option>)
+            : <option value="">Select a subject with chapters</option>}
+        </select>
+      </label>
+    </div>
+    {!chapters.length
+      ? <div className="panel formula-empty"><Calculator size={22} /><h2>{selectedSubject?.name} formulas are coming soon</h2><p>The formula library is ready for every subject. Science 1, Chapter 1 is available now.</p></div>
+      : selectedChapter && formulas.length
+        ? <>
+          <div className="formula-library-heading"><h2>{selectedSubject.name} · Chapter {selectedChapter.number}: {selectedChapter.title}</h2><span>{formulas.length} formulas and relationships</span></div>
+          {categories.map(category => <section className="formula-category-section" key={category}>
+            <h3>{category}</h3>
+            <div className="formula-grid">
+              {formulas.filter(formula => formula.category === category).map(formula => <article className="panel formula-card" key={formula.title}>
+                <h4>{formula.title}</h4>
+                <code className="formula-expression">{formula.equation}</code>
+                <p>{formula.description}</p>
+                <small>{formula.symbols}</small>
+              </article>)}
+            </div>
+          </section>)}
+        </>
+        : <div className="panel formula-empty"><Calculator size={22} /><h2>Formulas for this chapter are coming soon</h2><p>Science 1, Chapter 1: Gravitation is the first chapter added to the formula library.</p></div>}
+  </div>
 }
 
 function SubjectPage({ subject, navigate, openChapter }) {

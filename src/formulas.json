@@ -1,0 +1,153 @@
+{
+  "science1": {
+    "gravitation": [
+      {
+        "category": "Orbital motion",
+        "title": "Ellipse property",
+        "equation": "AF₁ + AF₂ = BF₁ + BF₂ = constant",
+        "description": "For any point on an ellipse, the sum of its distances from the two foci is constant.",
+        "symbols": "F₁ and F₂ are the ellipse’s foci; A and B are points on the ellipse."
+      },
+      {
+        "category": "Orbital motion",
+        "title": "Kepler’s second law",
+        "equation": "A₁/Δt₁ = A₂/Δt₂",
+        "description": "A line joining a planet and the Sun sweeps out equal areas in equal time intervals.",
+        "symbols": "A is swept area; Δt is the time interval."
+      },
+      {
+        "category": "Orbital motion",
+        "title": "Kepler’s third law",
+        "equation": "T²/r³ = K",
+        "description": "For planets orbiting the same central body, the square of the orbital period is proportional to the cube of the mean orbital radius.",
+        "symbols": "T is orbital period; r is mean orbital radius; K is a constant for that central body."
+      },
+      {
+        "category": "Orbital motion",
+        "title": "Orbital speed",
+        "equation": "v = 2πr/T",
+        "description": "For a circular orbit, speed is the distance around the orbit divided by the time for one revolution.",
+        "symbols": "v is orbital speed; r is orbital radius; T is orbital period."
+      },
+      {
+        "category": "Orbital motion",
+        "title": "Centripetal acceleration",
+        "equation": "a_c = v²/r",
+        "description": "The acceleration of an object moving in a circle points toward the centre.",
+        "symbols": "a꜀ is centripetal acceleration; v is speed; r is radius."
+      },
+      {
+        "category": "Orbital motion",
+        "title": "Centripetal force",
+        "equation": "F_c = mv²/r",
+        "description": "A centre-directed force is required to keep an object moving in a circular path.",
+        "symbols": "F꜀ is centripetal force; m is mass; v is speed; r is radius."
+      },
+      {
+        "category": "Gravitational force",
+        "title": "Newton’s second law",
+        "equation": "F_net = ma",
+        "description": "The net force on an object equals its mass multiplied by its acceleration.",
+        "symbols": "F_net is net force; m is mass; a is acceleration."
+      },
+      {
+        "category": "Gravitational force",
+        "title": "Newton’s universal law of gravitation",
+        "equation": "F = Gm₁m₂/r²",
+        "description": "Any two masses attract each other. The force increases with either mass and decreases with the square of the distance between their centres.",
+        "symbols": "F is gravitational force; m₁ and m₂ are the masses; r is the centre-to-centre distance; G ≈ 6.67 × 10⁻¹¹ N·m²/kg²."
+      },
+      {
+        "category": "Gravitational force",
+        "title": "Acceleration due to gravity",
+        "equation": "g = F/m = GM/r²",
+        "description": "The gravitational acceleration produced by a spherical body at distance r from its centre.",
+        "symbols": "g is gravitational acceleration; F is gravitational force on mass m; M is the attracting body’s mass; G is the universal gravitational constant."
+      },
+      {
+        "category": "Gravitational force",
+        "title": "Gravity at a planet’s surface",
+        "equation": "g = GM/R²",
+        "description": "At the surface, the distance from the planet’s centre is its radius R.",
+        "symbols": "M is the planet’s mass; R is its radius; g is surface gravitational acceleration."
+      },
+      {
+        "category": "Gravitational force",
+        "title": "Gravity at altitude",
+        "equation": "gₕ = GM/(R + h)²",
+        "description": "Gravity at altitude h is calculated using the distance from the planet’s centre, R + h.",
+        "symbols": "gₕ is gravity at altitude; M and R are the planet’s mass and radius; h is altitude."
+      },
+      {
+        "category": "Gravitational force",
+        "title": "Gravitational force at altitude",
+        "equation": "F = GMm/(R + h)²",
+        "description": "Apply the universal law of gravitation to an object at altitude h above a planet’s surface.",
+        "symbols": "F is gravitational force; M is planet mass; m is object mass; R is planet radius; h is altitude."
+      },
+      {
+        "category": "Gravitational force",
+        "title": "Weight",
+        "equation": "W = mg",
+        "description": "Weight is the gravitational force acting on an object. Mass stays the same, while weight changes with local gravity.",
+        "symbols": "W is weight in newtons; m is mass in kilograms; g is gravitational acceleration."
+      },
+      {
+        "category": "Gravitational force",
+        "title": "Gravity and weight on the Moon",
+        "equation": "gₘ ≈ gₑ/6   ·   Wₘ ≈ Wₑ/6",
+        "description": "The Moon’s gravitational acceleration is about one-sixth of Earth’s, so an object’s weight there is about one-sixth its Earth weight.",
+        "symbols": "gₘ and gₑ are lunar and Earth gravity; Wₘ and Wₑ are the corresponding weights."
+      },
+      {
+        "category": "Free fall",
+        "title": "Equations of motion under constant acceleration",
+        "equation": "v = u + at   ·   s = ut + ½at²   ·   v² = u² + 2as",
+        "description": "Use these equations for motion with constant acceleration. For vertical motion, substitute gravity for a and choose a consistent positive direction.",
+        "symbols": "u is initial velocity; v is final velocity; a is acceleration; t is time; s is displacement."
+      },
+      {
+        "category": "Free fall",
+        "title": "Object dropped from rest",
+        "equation": "v = gt   ·   s = ½gt²   ·   v² = 2gs",
+        "description": "These are the constant-gravity motion equations when an object starts from rest and downward is taken as positive.",
+        "symbols": "v is downward speed; s is distance fallen; g is gravitational acceleration; t is time."
+      },
+      {
+        "category": "Free fall",
+        "title": "Object thrown vertically upward",
+        "equation": "v = u − gt   ·   h = ut − ½gt²   ·   v² = u² − 2gh   ·   h_max = u²/(2g)",
+        "description": "Take upward as positive, so gravity acts in the negative direction. At maximum height, v = 0.",
+        "symbols": "u is initial upward speed; v is speed after time t; h is height gained; g is gravitational acceleration."
+      },
+      {
+        "category": "Escape velocity and energy",
+        "title": "Kinetic energy",
+        "equation": "K = ½mv²",
+        "description": "The kinetic energy of a moving object depends on its mass and the square of its speed.",
+        "symbols": "K is kinetic energy; m is mass; v is speed."
+      },
+      {
+        "category": "Escape velocity and energy",
+        "title": "Gravitational potential energy",
+        "equation": "U = −GMm/r   ·   ΔU ≈ mgh near the surface",
+        "description": "The first expression takes potential energy to be zero infinitely far away. Near a planet’s surface, where g is nearly constant, the change in potential energy over a small height h is approximately mgh.",
+        "symbols": "U is gravitational potential energy; M and m are the two masses; r is the distance between their centres; G is the universal gravitational constant; ΔU is a potential-energy change; g is local gravity; h is height change."
+      },
+      {
+        "category": "Escape velocity and energy",
+        "title": "Total mechanical energy",
+        "equation": "E = K + U",
+        "description": "For an object moving under gravity, total mechanical energy is the sum of kinetic and gravitational potential energy.",
+        "symbols": "E is total mechanical energy; K is kinetic energy; U is gravitational potential energy."
+      },
+      {
+        "category": "Escape velocity and energy",
+        "title": "Escape velocity",
+        "equation": "v_esc = √(2GM/R) = √(2gR)",
+        "description": "The minimum speed needed at a planet’s surface to escape its gravitational field without further propulsion. The textbook values are about 11.2 km/s for Earth and 2.37 km/s for the Moon.",
+        "symbols": "v_esc is escape velocity; M is the planet’s mass; R is its radius; g is surface gravity."
+      }
+    ]
+  }
+}
