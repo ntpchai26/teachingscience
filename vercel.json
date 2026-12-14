@@ -1,5 +1,8 @@
 {
   "functions": {
+    "api/admin/test.js": {
+      "includeFiles": "befor10th/**/*.json"
+    },
     "api/admin/upload.js": {
       "maxDuration": 60
     },
@@ -11,6 +14,10 @@
     }
   },
   "rewrites": [
+    {
+      "source": "/admin/test",
+      "destination": "/"
+    },
     {
       "source": "/admin",
       "destination": "/"

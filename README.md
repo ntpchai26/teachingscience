@@ -35,7 +35,7 @@ PDFs are sent in 1 MB chunks to avoid Vercel's request-body limit, then stored i
 
 ### Configure
 
-The API is consolidated into 11 Vercel functions to stay within the Hobby plan's 12-function deployment limit. Add new endpoint logic to the existing dispatchers instead of adding extra function files under `api/`.
+The API uses 12 Vercel functions, the Hobby plan's deployment limit. Add future endpoint logic to existing dispatchers instead of adding extra function files under `api/`.
 
 1. Create a MongoDB Atlas database user with access only to the app database, and configure Atlas network access for your Vercel deployment. Do not expose the database to all IP addresses unless you knowingly accept that risk.
 2. Deploy this Vite project to Vercel. The `api/` directory contains the serverless functions; Vercel discovers these automatically.
@@ -69,6 +69,12 @@ Publishing Course Content or admin lesson pages asks for confirmation, then crea
 The administrator creates student and teacher accounts at `/admin`. Each new account starts pending and gets a one-time setup link that expires after 30 minutes. The admin panel displays the link once so it can be copied and shared securely. Admins can issue a fresh setup/reset link later; generating a new link invalidates the previous one. Users choose a password of at least 12 characters. Passwords are stored as scrypt hashes, and reset/setup tokens are stored only as hashes.
 
 Students and teachers sign in from the **Account** item in the app. There is no public self-registration. Teachers can publish PDF and MCQ content immediately; administrators can edit and delete these materials in addition to managing accounts. Published course materials remain publicly readable for compatibility with the existing lessons.
+
+### Admin random tests
+
+After signing in at `/admin`, administrators can open **Open random test** or visit `/admin/test`. The test samples up to 15 questions from each `.json` file directly inside `befor10th/`, shuffles the answer choices while preserving the answer key, and shows total marks and marks grouped by subject after submission. If a bank contains fewer than 15 questions, all of its questions are used. This is randomized sampling from the stored banks, not AI-generated content.
+
+Each bank must contain a non-empty `questions` array. Question entries use `question`, `options`, and a zero-based `correctIndex`; `explanation` is optional. A bank may also include `title` and `subject` metadata. The current question bank is included in Vercel deployments through the function's file-inclusion configuration.
 
 Course uploads are scoped by section and subject. PDF uploads support files up to 25 MB and 100 pages and are stored in a separate GridFS bucket. MCQ JSON must use this shape:
 

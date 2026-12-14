@@ -120,6 +120,7 @@ function applicationServerKey(value) {
 function getInitialPage() {
   return ({
     '/admin': 'admin',
+    '/admin/test': 'admin-test',
     '/login': 'account',
     '/register': 'account',
     '/reset-password': 'reset-password',
@@ -390,7 +391,10 @@ function App() {
   const navigate = (next) => {
     setPage(next)
     setSidebar(false)
-    if (window.location.pathname !== '/' && next !== 'admin') {
+    const route = { admin: '/admin', 'admin-test': '/admin/test' }[next]
+    if (route) {
+      window.history.replaceState(null, '', route)
+    } else if (window.location.pathname !== '/') {
       window.history.replaceState(null, '', '/')
     }
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -432,10 +436,10 @@ function App() {
   const sectionTitle = navItems.find(([id]) => id === sectionToOpen)?.[1] || 'this section'
   const authenticated = Boolean(account || adminSession)
 
-  if (authStatus === 'checking' && !['admin', 'reset-password'].includes(page)) {
+  if (authStatus === 'checking' && !['admin', 'admin-test', 'reset-password'].includes(page)) {
     return <PublicPage><div className="auth-loading">Checking your sign-in…</div></PublicPage>
   }
-  if (!authenticated && page !== 'admin') {
+  if (!authenticated && !['admin', 'admin-test'].includes(page)) {
     if (page === 'reset-password') {
       return <PublicPage><PasswordSetupPage navigate={navigate} /></PublicPage>
     }
@@ -521,7 +525,10 @@ function App() {
             adminSession={adminSession}
           />
         )}
-        {page === 'admin' && <AdminPage onAdminSessionChange={setAdminSession} adminSession={adminSession} account={account} />}
+        {page === 'admin' && <AdminPage onAdminSessionChange={setAdminSession} adminSession={adminSession} account={account} navigate={navigate} />}
+        {page === 'admin-test' && (adminSession
+          ? <AdminTestPage navigate={navigate} />
+          : <AdminPage onAdminSessionChange={setAdminSession} adminSession={adminSession} account={account} navigate={navigate} />)}
       </main>
     </div>
   )
@@ -1410,7 +1417,128 @@ function AdminAccountsPanel() {
   </section>
 }
 
-function AdminPage({ onAdminSessionChange, adminSession, account }) {
+function AdminTestPage({ navigate }) {
+  const [tests, setTests] = useState([])
+  const [answers, setAnswers] = useState({})
+  const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [questionCountPerBank, setQuestionCountPerBank] = useState(15)
+
+  const generateTests = useCallback(async () => {
+    setLoading(true)
+    setError('')
+    try {
+      const response = await fetch('/api/admin/test', {
+        credentials: 'same-origin',
+        cache: 'no-store',
+      })
+      const result = await readApiJson(response)
+      if (!response.ok) throw new Error(result.error || 'Could not generate the test.')
+      if (!Array.isArray(result.tests)) throw new Error('The server returned an invalid test.')
+      setTests(result.tests)
+      setQuestionCountPerBank(result.questionCountPerBank || 15)
+      setAnswers({})
+      setSubmitted(false)
+    } catch (requestError) {
+      setError(requestError.message)
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => { generateTests() }, [generateTests])
+
+  const subjectScores = useMemo(() => {
+    const scores = new Map()
+    tests.forEach(test => {
+      const score = scores.get(test.subject) || { subject: test.subject, correct: 0, total: 0 }
+      test.questions.forEach(question => {
+        score.total += 1
+        if (answers[`${test.id}:${question.id}`] === question.correctIndex) score.correct += 1
+      })
+      scores.set(test.subject, score)
+    })
+    return [...scores.values()]
+  }, [answers, tests])
+  const totalScore = subjectScores.reduce((total, score) => total + score.correct, 0)
+  const totalQuestions = subjectScores.reduce((total, score) => total + score.total, 0)
+
+  return <div className="content admin-content admin-test-content">
+    <div className="admin-heading">
+      <PageHeading
+        eyebrow="SECURE ADMINISTRATION"
+        title="Random subject test"
+        text={`A fresh set of up to ${questionCountPerBank} questions is selected from every question-bank file.`}
+      />
+      <div className="admin-page-actions">
+        <button className="secondary" onClick={() => navigate('admin')}>Admin dashboard</button>
+      </div>
+    </div>
+    <div className="panel admin-test-controls">
+      <span>Choose an answer for each question, then submit to see marks by subject.</span>
+      <div>
+        <button className="secondary" onClick={generateTests} disabled={loading}>
+          {loading ? 'Generating…' : 'Generate new test'}
+        </button>
+        <button className="primary" onClick={() => setSubmitted(true)} disabled={loading || submitted || totalQuestions === 0}>
+          Submit answers
+        </button>
+      </div>
+    </div>
+    {error && <p className="admin-error" role="alert">{error}</p>}
+    {loading && tests.length === 0 && <p className="admin-help">Loading question banks…</p>}
+    {!loading && !error && tests.length === 0 && (
+      <p className="admin-empty">No question-bank JSON files were found in the befor10th folder.</p>
+    )}
+    {submitted && <section className="panel admin-test-results" aria-live="polite">
+      <div>
+        <span className="eyebrow">TEST RESULTS</span>
+        <h2>Total: {totalScore} / {totalQuestions} marks</h2>
+      </div>
+      <div className="admin-test-score-grid">
+        {subjectScores.map(score => <article className="admin-test-score" key={score.subject}>
+          <strong>{score.subject}</strong>
+          <span>{score.correct} / {score.total} marks</span>
+        </article>)}
+      </div>
+    </section>}
+    {tests.map(test => <section className="panel admin-test-bank" key={test.id}>
+      <header>
+        <div><span className="eyebrow">{test.subject}</span><h2>{test.title}</h2></div>
+        <span className="admin-test-bank-count">{test.questions.length} questions</span>
+      </header>
+      {test.questions.map((question, index) => {
+        const answerKey = `${test.id}:${question.id}`
+        const selectedAnswer = answers[answerKey]
+        return <fieldset className="admin-test-question" key={question.id} disabled={submitted}>
+          <legend><span>{index + 1}</span>{question.question}</legend>
+          <div className="admin-test-options">
+            {question.options.map((option, optionIndex) => {
+              const isSelected = selectedAnswer === optionIndex
+              const isCorrect = optionIndex === question.correctIndex
+              const resultClass = submitted
+                ? (isCorrect ? ' correct' : isSelected ? ' incorrect' : '')
+                : ''
+              return <label className={`admin-test-option${resultClass}`} key={`${question.id}-${optionIndex}`}>
+                <input
+                  type="radio"
+                  name={answerKey}
+                  checked={isSelected}
+                  onChange={() => setAnswers(current => ({ ...current, [answerKey]: optionIndex }))}
+                />
+                <span>{option}</span>
+              </label>
+            })}
+          </div>
+          {submitted && question.explanation && <p className="admin-test-explanation">{question.explanation}</p>}
+        </fieldset>
+      })}
+    </section>)}
+  </div>
+}
+
+function AdminPage({ onAdminSessionChange, adminSession, account, navigate }) {
   const [authStatus, setAuthStatus] = useState('checking')
   const [authError, setAuthError] = useState('')
   const [username, setUsername] = useState('')
@@ -1742,7 +1870,10 @@ function AdminPage({ onAdminSessionChange, adminSession, account }) {
   return <div className="content admin-content">
     <div className="admin-heading">
       <PageHeading eyebrow="SECURE ADMINISTRATION" title="Manage Learn page text" text="Upload a text-based PDF export, review each extracted page, map it to a chapter page, and publish." />
-      <button className="secondary" onClick={signOut} disabled={busy}>Sign out</button>
+      <div className="admin-page-actions">
+        <button className="secondary" onClick={() => navigate('admin-test')}>Open random test</button>
+        <button className="secondary" onClick={signOut} disabled={busy}>Sign out</button>
+      </div>
     </div>
     <AdminAccountsPanel />
     <CourseContentPanel
