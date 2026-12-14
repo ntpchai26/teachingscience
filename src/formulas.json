@@ -262,6 +262,218 @@
         "description": "Metallic character is the tendency to lose electrons. Electronegativity generally increases from left to right across a period.",
         "symbols": "The chapter describes trends in properties, not a numerical equation for them."
       }
+    ],
+    "reactions": [
+      {
+        "category": "Writing and balancing",
+        "title": "Chemical equation",
+        "equation": "Reactants → Products",
+        "description": "Write reactants on the left and products on the right. Separate multiple substances with + signs; use state symbols (s), (l), (g), and (aq) where needed.",
+        "symbols": "Heat or reaction conditions can be written by the arrow; ↑ can indicate a gas and ↓ an insoluble precipitate."
+      },
+      {
+        "category": "Writing and balancing",
+        "title": "Balancing equations and conservation of mass",
+        "equation": "For each element: atoms(LHS) = atoms(RHS)   ·   Σm(reactants) = Σm(products)",
+        "description": "In a closed system, a balanced equation has the same number of atoms of every element on both sides. Adjust coefficients only; never change a compound’s subscripts to balance it.",
+        "symbols": "LHS and RHS are the left and right sides; Σm is total mass."
+      },
+      {
+        "category": "Reaction types",
+        "title": "Combination reaction",
+        "equation": "A + B → AB",
+        "description": "Two or more reactants combine to form one product.",
+        "symbols": "A and B represent reactants; AB represents the single product."
+      },
+      {
+        "category": "Reaction types",
+        "title": "Decomposition reaction",
+        "equation": "AB → A + B",
+        "description": "One reactant breaks down into two or more products. Heat, light, or electricity may drive the reaction.",
+        "symbols": "AB is the reactant; A and B are products."
+      },
+      {
+        "category": "Reaction types",
+        "title": "Displacement reaction",
+        "equation": "A + BC → AC + B",
+        "description": "A more reactive element A replaces a less reactive element B from a compound.",
+        "symbols": "The actual products depend on the reactants and their reactivity."
+      },
+      {
+        "category": "Reaction types",
+        "title": "Double displacement reaction",
+        "equation": "AB + CD → AD + CB",
+        "description": "Ions from two compounds exchange partners. An insoluble product may form as a precipitate.",
+        "symbols": "A, B, C, and D represent ions or elements in the compounds."
+      },
+      {
+        "category": "Balanced reaction examples",
+        "title": "Zinc displaces copper",
+        "equation": "Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)",
+        "description": "Zinc replaces copper in copper sulphate, producing zinc sulphate and copper.",
+        "symbols": "This is a balanced displacement reaction."
+      },
+      {
+        "category": "Balanced reaction examples",
+        "title": "Magnesium combines with oxygen",
+        "equation": "2Mg(s) + O₂(g) → 2MgO(s)",
+        "description": "Magnesium burns in oxygen to form magnesium oxide.",
+        "symbols": "This is a balanced combination and oxidation reaction."
+      },
+      {
+        "category": "Balanced reaction examples",
+        "title": "Ammonia combines with hydrogen chloride",
+        "equation": "NH₃(g) + HCl(g) → NH₄Cl(s)",
+        "description": "Ammonia and hydrogen chloride combine to form solid ammonium chloride.",
+        "symbols": "This is a balanced combination reaction."
+      },
+      {
+        "category": "Balanced reaction examples",
+        "title": "Lime reacts with water",
+        "equation": "CaO(s) + H₂O(l) → Ca(OH)₂(aq) + heat",
+        "description": "Calcium oxide combines with water to form calcium hydroxide and releases heat.",
+        "symbols": "CaO is quicklime; Ca(OH)₂ is slaked lime."
+      },
+      {
+        "category": "Balanced reaction examples",
+        "title": "Limestone decomposes on heating",
+        "equation": "CaCO₃(s) + heat → CaO(s) + CO₂(g)",
+        "description": "Heating calcium carbonate forms calcium oxide and carbon dioxide.",
+        "symbols": "This is a balanced thermal decomposition reaction."
+      },
+      {
+        "category": "Balanced reaction examples",
+        "title": "Hydrogen peroxide decomposes",
+        "equation": "2H₂O₂(l) → 2H₂O(l) + O₂(g)",
+        "description": "Hydrogen peroxide slowly decomposes into water and oxygen; a catalyst can speed up the reaction.",
+        "symbols": "The coefficients balance hydrogen and oxygen atoms."
+      },
+      {
+        "category": "Balanced reaction examples",
+        "title": "Potassium chlorate decomposes",
+        "equation": "2KClO₃(s) → 2KCl(s) + 3O₂(g)   (MnO₂ catalyst, heat)",
+        "description": "Heating potassium chlorate releases oxygen. Manganese dioxide increases the reaction rate without being consumed.",
+        "symbols": "This is a balanced decomposition reaction."
+      },
+      {
+        "category": "Balanced reaction examples",
+        "title": "Water decomposes by electrolysis",
+        "equation": "2H₂O(l) → 2H₂(g) + O₂(g)",
+        "description": "Passing electric current through acidulated water produces hydrogen and oxygen gases.",
+        "symbols": "This is a balanced electrolytic decomposition reaction."
+      },
+      {
+        "category": "Balanced reaction examples",
+        "title": "Sugar decomposes on heating",
+        "equation": "C₁₂H₂₂O₁₁ → 12C + 11H₂O",
+        "description": "Heating sugar forms carbon and water.",
+        "symbols": "This equation balances 12 carbon, 22 hydrogen, and 11 oxygen atoms."
+      },
+      {
+        "category": "Balanced reaction examples",
+        "title": "Acid and base form salt and water",
+        "equation": "2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O",
+        "description": "Sodium hydroxide reacts with sulphuric acid to form sodium sulphate and water.",
+        "symbols": "This balanced neutralization is also a double displacement reaction."
+      },
+      {
+        "category": "Balanced reaction examples",
+        "title": "Precipitation of silver chloride",
+        "equation": "AgNO₃(aq) + NaCl(aq) → AgCl(s)↓ + NaNO₃(aq)",
+        "description": "Silver nitrate and sodium chloride exchange ions; insoluble silver chloride forms a white precipitate.",
+        "symbols": "The downward arrow indicates a precipitate."
+      },
+      {
+        "category": "Balanced reaction examples",
+        "title": "Precipitation of barium sulphate",
+        "equation": "BaCl₂(aq) + ZnSO₄(aq) → BaSO₄(s)↓ + ZnCl₂(aq)",
+        "description": "Barium chloride and zinc sulphate exchange ions to form insoluble barium sulphate.",
+        "symbols": "This is a balanced double displacement reaction."
+      },
+      {
+        "category": "Balanced reaction examples",
+        "title": "Hydrogenation",
+        "equation": "Vegetable oil(l) + H₂(g) → vanaspati ghee(s)   (Ni catalyst, 60 °C)",
+        "description": "Hydrogen adds to unsaturated vegetable oil in the presence of a nickel catalyst.",
+        "symbols": "The textbook represents vegetable oil as a substance mixture, so this is a word/formula representation rather than a single balanced molecular equation."
+      },
+      {
+        "category": "Energy and reaction rates",
+        "title": "Exothermic and endothermic reactions",
+        "equation": "Exothermic: Reactants → Products + heat   ·   Endothermic: Reactants + heat → Products",
+        "description": "Exothermic reactions release heat; endothermic reactions absorb heat from their surroundings.",
+        "symbols": "Heat on the product side indicates release; heat on the reactant side indicates energy supplied."
+      },
+      {
+        "category": "Energy and reaction rates",
+        "title": "Factors that affect reaction rate",
+        "equation": "Rate generally increases with temperature, concentration, reactant surface area, or a suitable catalyst",
+        "description": "The chapter also notes that the nature and reactivity of the reactants affect reaction speed.",
+        "symbols": "These are qualitative trends; the chapter does not give a single rate equation."
+      },
+      {
+        "category": "Oxidation and reduction",
+        "title": "Oxidation",
+        "equation": "Oxidation = gain of oxygen / loss of hydrogen / loss of electrons",
+        "description": "The chapter defines oxidation using oxygen and hydrogen transfer, and also using electron loss.",
+        "symbols": "Losing electrons makes the oxidation number increase."
+      },
+      {
+        "category": "Oxidation and reduction",
+        "title": "Reduction",
+        "equation": "Reduction = loss of oxygen / gain of hydrogen / gain of electrons",
+        "description": "Reduction is the opposite electron-transfer process to oxidation.",
+        "symbols": "Gaining electrons makes the oxidation number decrease."
+      },
+      {
+        "category": "Oxidation and reduction",
+        "title": "Oxidation and reduction happen together",
+        "equation": "CuO + H₂ → Cu + H₂O",
+        "description": "CuO loses oxygen and is reduced to copper; hydrogen gains oxygen and is oxidized to water.",
+        "symbols": "A reaction involving oxidation and reduction together is a redox reaction."
+      },
+      {
+        "category": "Oxidation and reduction",
+        "title": "Electron-transfer examples",
+        "equation": "Oxidation: Fe²⁺ → Fe³⁺ + e⁻   ·   Reduction: Fe³⁺ + e⁻ → Fe²⁺",
+        "description": "Iron(II) loses an electron to become iron(III); iron(III) gains an electron to become iron(II).",
+        "symbols": "e⁻ is an electron."
+      },
+      {
+        "category": "Oxidation and reduction",
+        "title": "Oxidizing agents supply oxygen",
+        "equation": "O₃ → O₂ + [O]   ·   H₂O₂ → H₂O + [O]",
+        "description": "Ozone and hydrogen peroxide can provide oxygen for oxidation reactions.",
+        "symbols": "[O] represents nascent oxygen as used in the textbook."
+      },
+      {
+        "category": "Oxidation and reduction",
+        "title": "Hydrogen sulphide reduces sulphur dioxide",
+        "equation": "2H₂S + SO₂ → 3S + 2H₂O",
+        "description": "Hydrogen sulphide and sulphur dioxide react to form sulphur and water; oxidation and reduction occur together.",
+        "symbols": "This is a balanced redox reaction."
+      },
+      {
+        "category": "Oxidation and reduction",
+        "title": "Permanganate oxidizes iron(II)",
+        "equation": "2KMnO₄ + 10FeSO₄ + 8H₂SO₄ → K₂SO₄ + 2MnSO₄ + 5Fe₂(SO₄)₃ + 8H₂O",
+        "description": "In acidic solution, potassium permanganate oxidizes iron(II) sulphate to iron(III) sulphate.",
+        "symbols": "This is a balanced redox reaction."
+      },
+      {
+        "category": "Corrosion and rancidity",
+        "title": "Rust",
+        "equation": "Rust = Fe₂O₃ · xH₂O",
+        "description": "Rust is hydrated iron(III) oxide formed as iron corrodes in the presence of environmental components such as oxygen and water.",
+        "symbols": "x indicates a variable amount of water in the hydrated oxide."
+      },
+      {
+        "category": "Corrosion and rancidity",
+        "title": "Rancidity",
+        "equation": "Oxidation of oils and fats → rancidity",
+        "description": "Oxidation of food containing oils or fats can cause unpleasant odour and taste. Antioxidants and limiting exposure to air help prevent it.",
+        "symbols": "This is a qualitative relationship, not a stoichiometric equation."
+      }
     ]
   }
 }

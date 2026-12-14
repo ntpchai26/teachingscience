@@ -646,7 +646,7 @@ function FormulaLibraryPage({ subjects }) {
       </label>
     </div>
     {!chapters.length
-      ? <div className="panel formula-empty"><Calculator size={22} /><h2>{selectedSubject?.name} formulas are coming soon</h2><p>The formula library is ready for every subject. Science 1, Chapters 1 and 2 are available now.</p></div>
+      ? <div className="panel formula-empty"><Calculator size={22} /><h2>{selectedSubject?.name} formulas are coming soon</h2><p>The formula library is ready for every subject. Science 1, Chapters 1 to 3 are available now.</p></div>
       : selectedChapter && formulas.length
         ? <>
           <div className="formula-library-heading"><h2>{selectedSubject.name} · Chapter {selectedChapter.number}: {selectedChapter.title}</h2><span>{formulas.length} formulas and relationships</span></div>
@@ -662,7 +662,7 @@ function FormulaLibraryPage({ subjects }) {
             </div>
           </section>)}
         </>
-        : <div className="panel formula-empty"><Calculator size={22} /><h2>Formulas for this chapter are coming soon</h2><p>Science 1, Chapters 1 and 2 are available now.</p></div>}
+        : <div className="panel formula-empty"><Calculator size={22} /><h2>Formulas for this chapter are coming soon</h2><p>Science 1, Chapters 1 to 3 are available now.</p></div>}
   </div>
 }
 
