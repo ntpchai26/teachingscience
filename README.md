@@ -72,7 +72,7 @@ Students and teachers sign in from the **Account** item in the app. There is no 
 
 ### Admin random tests
 
-After signing in at `/admin`, administrators can open **Open random test** or visit `/admin/test`. The test samples up to 15 questions from each `.json` file directly inside `befor10th/`, shuffles the answer choices while preserving the answer key, and shows total marks and marks grouped by subject after submission. If a bank contains fewer than 15 questions, all of its questions are used. This is randomized sampling from the stored banks, not AI-generated content.
+After signing in at `/admin`, administrators can open **Open random test** or visit `/admin/test`. The test samples up to 15 questions from each `.json` file directly inside `befor10th/`, shuffles the answer choices while preserving the answer key, and shows total marks and marks grouped by subject after submission. After submitting, **Print result / Save as PDF** opens the browser print dialog with each question, the selected and correct answers, marks, and available explanations. If a bank contains fewer than 15 questions, all of its questions are used. This is randomized sampling from the stored banks, not AI-generated content.
 
 Each bank must contain a non-empty `questions` array. Question entries use `question`, `options`, and a zero-based `correctIndex`; `explanation` is optional. A bank may also include `title` and `subject` metadata. The current question bank is included in Vercel deployments through the function's file-inclusion configuration.
 

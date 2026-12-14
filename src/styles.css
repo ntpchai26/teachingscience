@@ -185,6 +185,7 @@ main { margin-left: 236px; min-height: 100vh; }
 .admin-test-option.incorrect{border-color:#efc3c0;background:#fff5f4;color:#9b4540}
 .admin-test-question:disabled .admin-test-option{cursor:default}
 .admin-test-explanation{margin:10px 0 0 34px;color:#68758a;font-size:11px;line-height:1.6}
+.admin-test-print-report{display:none}
 [data-theme="dark"] .learn-empty,[data-theme="dark"] .admin-upload,[data-theme="dark"] .admin-page-review,[data-theme="dark"] .admin-published-page{background:#202735;border-color:#30394a}
 [data-theme="dark"] .admin-test-controls,[data-theme="dark"] .admin-test-bank,[data-theme="dark"] .admin-test-results{background:#202735;border-color:#30394a}
 [data-theme="dark"] .admin-test-question{border-color:#30394a}
@@ -193,6 +194,22 @@ main { margin-left: 236px; min-height: 100vh; }
 [data-theme="dark"] .admin-test-option.correct{background:#20382f;border-color:#38684e;color:#b9e2ca}
 [data-theme="dark"] .admin-test-option.incorrect{background:#3a292a;border-color:#744342;color:#efc2bf}
 [data-theme="dark"] .admin-test-explanation{color:#bcc6d6}
+@media print{
+  @page{margin:14mm}
+  body>*:not(.admin-test-print-report){display:none!important}
+  body>.admin-test-print-report{display:block!important;width:100%;margin:0;padding:0;background:#fff;color:#111;font:10pt/1.45 Arial,sans-serif}
+  .admin-test-print-report h1{margin:0 0 5px;font-size:20pt}
+  .admin-test-print-report h2{margin:18px 0 8px;font-size:13pt}
+  .admin-test-print-report h3{margin:0 0 7px;font-size:11pt}
+  .admin-test-print-header{padding-bottom:10px;border-bottom:2px solid #222}
+  .admin-test-print-header p{margin:0;font-size:12pt;font-weight:700}
+  .admin-test-print-scores p{margin:3px 0}
+  .admin-test-print-bank{break-inside:auto}
+  .admin-test-print-bank>h2{break-after:avoid}
+  .admin-test-print-question{padding:10px 0;border-bottom:1px solid #bbb;break-inside:avoid}
+  .admin-test-print-question p{margin:3px 0}
+  .admin-test-print-report *{color:#111!important;box-shadow:none!important;text-shadow:none!important}
+}
 [data-theme="dark"] .admin-login input,[data-theme="dark"] .admin-upload select,[data-theme="dark"] .admin-upload input,[data-theme="dark"] .admin-draft-picker select,[data-theme="dark"] .admin-page-head select,[data-theme="dark"] .admin-page-review textarea{background:#252d3b;border-color:#3a4559;color:#e3e8f1}
 [data-theme="dark"] .admin-published-page textarea{background:#252d3b;border-color:#3a4559;color:#e3e8f1}
 [data-theme="dark"] .admin-published-preview{background:#252d3b;border-color:#3a4559;color:#c6cfdd}

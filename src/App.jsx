@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   Atom, Bell, BookOpen, Calculator, Check, ChevronRight, CircleUserRound, FlaskConical,
   GraduationCap, Home, Languages, LayoutDashboard, LogOut, Menu, Moon, Play,
@@ -1463,6 +1464,7 @@ function AdminTestPage({ navigate }) {
   }, [answers, tests])
   const totalScore = subjectScores.reduce((total, score) => total + score.correct, 0)
   const totalQuestions = subjectScores.reduce((total, score) => total + score.total, 0)
+  const printResults = () => window.print()
 
   return <div className="content admin-content admin-test-content">
     <div className="admin-heading">
@@ -1496,6 +1498,9 @@ function AdminTestPage({ navigate }) {
         <span className="eyebrow">TEST RESULTS</span>
         <h2>Total: {totalScore} / {totalQuestions} marks</h2>
       </div>
+      <button className="secondary admin-test-print-button" onClick={printResults}>
+        Print result / Save as PDF
+      </button>
       <div className="admin-test-score-grid">
         {subjectScores.map(score => <article className="admin-test-score" key={score.subject}>
           <strong>{score.subject}</strong>
@@ -1535,6 +1540,40 @@ function AdminTestPage({ navigate }) {
         </fieldset>
       })}
     </section>)}
+    {submitted && createPortal(
+      <article className="admin-test-print-report">
+        <header className="admin-test-print-header">
+          <h1>Test results and solutions</h1>
+          <p>Total score: {totalScore} / {totalQuestions} marks</p>
+        </header>
+        <section className="admin-test-print-scores">
+          <h2>Marks by subject</h2>
+          {subjectScores.map(score => <p key={score.subject}>
+            <strong>{score.subject}:</strong> {score.correct} / {score.total} marks
+          </p>)}
+        </section>
+        {tests.map(test => <section className="admin-test-print-bank" key={test.id}>
+          <h2>{test.subject} — {test.title}</h2>
+          {test.questions.map((question, index) => {
+            const selectedAnswer = answers[`${test.id}:${question.id}`]
+            const correct = selectedAnswer === question.correctIndex
+            const answered = Number.isInteger(selectedAnswer)
+            return <article className="admin-test-print-question" key={question.id}>
+              <h3>{index + 1}. {question.question}</h3>
+              <p><strong>Your answer:</strong> {answered
+                ? question.options[selectedAnswer]
+                : 'Not answered'}</p>
+              <p><strong>Correct answer:</strong> {question.options[question.correctIndex]}</p>
+              <p><strong>Result:</strong> {correct
+                ? 'Correct (1 mark)'
+                : answered ? 'Incorrect (0 marks)' : 'Not answered (0 marks)'}</p>
+              <p><strong>Solution:</strong> {question.explanation || 'No written explanation is available for this question.'}</p>
+            </article>
+          })}
+        </section>)}
+      </article>,
+      document.body,
+    )}
   </div>
 }
 
