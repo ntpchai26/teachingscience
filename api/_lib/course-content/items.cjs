@@ -41,11 +41,15 @@ module.exports = async function handler(req, res) {
       const section = url.searchParams.get('section') || ''
       const subjectId = url.searchParams.get('subjectId') || ''
       const allSections = section === 'all'
-      if (allSections) validateSubjectId(subjectId)
-      else validateCourseTarget(section, subjectId)
+      if (allSections) {
+        if (subjectId) validateSubjectId(subjectId)
+      } else {
+        validateCourseTarget(section, subjectId)
+      }
       const includeAll = url.searchParams.get('all') === '1'
       if (includeAll && !await requireAccount(req, res, database, ['admin'])) return
-      const filter = { subjectId }
+      const filter = {}
+      if (subjectId) filter.subjectId = subjectId
       if (allSections) filter.type = 'mcq'
       else filter.section = section
       if (!includeAll) filter.status = 'published'

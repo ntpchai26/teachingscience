@@ -75,7 +75,7 @@ function containsTerm(text, term) {
 function matchesCuratedAnswer(question, subjectId) {
   const normalizedQuestion = normalizeText(question)
   return curatedAnswers.find(entry =>
-    entry.subjectId === subjectId &&
+    (!subjectId || subjectId === 'all' || entry.subjectId === subjectId) &&
     entry.requiredGroups.every(group => group.some(term => containsTerm(normalizedQuestion, term))),
   )
 }
@@ -88,13 +88,24 @@ function overlapScore(queryTokens, text) {
   return overlap / queryTokens.size
 }
 
-function findStoredAnswer(question, subjectId, materials) {
+function findStoredAnswer(question, subjectId, materials, mode) {
   const queryTokens = new Set(tokenize(question))
   const matches = []
   for (const material of materials) {
-    if (material.subjectId !== subjectId) continue
+    if (subjectId && subjectId !== 'all' &&
+      material.subjectId !== subjectId && !material.subjectIds?.includes(subjectId)) continue
     for (const item of material.payload?.questions || []) {
-      const score = overlapScore(queryTokens, `${material.title} ${item.question}`)
+      const options = Array.isArray(item.options) ? item.options : []
+      const steps = Array.isArray(item.steps) ? item.steps : []
+      const searchableText = [
+        material.title,
+        item.question,
+        ...options,
+        item.answer,
+        item.explanation,
+        ...steps,
+      ].filter(Boolean).join(' ')
+      const score = overlapScore(queryTokens, searchableText)
       if (score === 0) continue
       matches.push({ score, material, item })
     }
@@ -103,10 +114,18 @@ function findStoredAnswer(question, subjectId, materials) {
   const match = matches[0]
   if (!match) return null
 
-  const answer = match.item.options?.[match.item.correctIndex]
+  const options = Array.isArray(match.item.options) ? match.item.options : []
+  const answer = options[match.item.correctIndex] || match.item.answer
   if (typeof answer !== 'string') return null
+  if (mode === 'Quick revision') {
+    return `Quick revision: ${answer}\nSaved course material: ${match.material.title}`
+  }
+  const steps = Array.isArray(match.item.steps) ? match.item.steps : []
   return [
     `Answer: ${answer}`,
+    mode === 'Detailed' && steps.length
+      ? `Steps:\n${steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}`
+      : '',
     match.item.explanation ? `Why: ${match.item.explanation}` : '',
     `Saved course material: ${match.material.title}`,
   ].filter(Boolean).join('\n')
@@ -145,7 +164,7 @@ function findTextbookAnswer(question, chapters, mode) {
 export function getTeacherAnswer({
   question,
   subjectId,
-  subjectName = subjectId,
+  subjectName = subjectId && subjectId !== 'all' ? subjectId : 'subject',
   materials = [],
   chapters = [],
   mode = 'Beginner',
@@ -153,14 +172,20 @@ export function getTeacherAnswer({
   const curated = matchesCuratedAnswer(question, subjectId)
   if (curated) return { text: curated.answer, source: 'curated explanation' }
 
-  const savedAnswer = findStoredAnswer(question, subjectId, materials)
+  const savedAnswer = findStoredAnswer(question, subjectId, materials, mode)
   if (savedAnswer) return { text: savedAnswer, source: 'saved course material' }
 
-  const textbookAnswer = findTextbookAnswer(question, subjectId === 'science1' ? chapters : [], mode)
+  const textbookAnswer = findTextbookAnswer(
+    question,
+    !subjectId || subjectId === 'all' || subjectId === 'science1' ? chapters : [],
+    mode,
+  )
   if (textbookAnswer) return { text: textbookAnswer, source: 'Science 1 textbook' }
 
   return {
-    text: `I don’t have a saved answer for that ${subjectName} question yet. Try another wording, or ask your teacher to add course material for this topic.`,
+    text: subjectId && subjectId !== 'all'
+      ? `I don’t have a saved answer for that ${subjectName} question yet. Try another wording, or ask your teacher to add course material for this topic.`
+      : 'I couldn’t find a close match in the available question banks or published course materials. Try including a key term from the question.',
     source: 'no local match',
   }
 }

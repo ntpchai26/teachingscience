@@ -125,6 +125,50 @@ test('MCQ normalization keeps only validated fields and trims answer text', () =
   })
 })
 
+test('AI Teacher can load published course MCQs across subjects without a subject filter', async () => {
+  savedItems.length = 0
+  savedItems.push(
+    {
+      _id: 'science-question',
+      title: 'Science practice',
+      type: 'mcq',
+      section: 'question-bank',
+      subjectId: 'science1',
+      payload: { questions: [{ question: 'What is gravity?', options: ['A force', 'A colour'], correctIndex: 0 }] },
+      status: 'published',
+      createdAt: new Date(),
+    },
+    {
+      _id: 'hindi-question',
+      title: 'Hindi practice',
+      type: 'mcq',
+      section: 'question-bank',
+      subjectId: 'hindi',
+      payload: { questions: [{ question: 'सूर्य का पर्यायवाची चुनिए।', options: ['रवि', 'पवन'], correctIndex: 0 }] },
+      status: 'published',
+      createdAt: new Date(),
+    },
+  )
+
+  const allSubjects = await callApi({
+    method: 'GET',
+    url: '/api/course-content?action=items&section=all',
+  })
+  assert.equal(allSubjects.status, 200)
+  assert.deepEqual(
+    allSubjects.body.items.map(item => item.subjectId).sort(),
+    ['hindi', 'science1'],
+  )
+
+  const oneSubject = await callApi({
+    method: 'GET',
+    url: '/api/course-content?action=items&section=all&subjectId=hindi',
+  })
+  assert.equal(oneSubject.status, 200)
+  assert.equal(oneSubject.body.items.length, 1)
+  assert.equal(oneSubject.body.items[0].subjectId, 'hindi')
+})
+
 test('teachers can publish validated MCQs and students cannot author content', async () => {
   savedItems.length = 0
   savedNotifications.length = 0

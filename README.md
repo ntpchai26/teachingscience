@@ -21,11 +21,11 @@ npm test
 npm run preview
 ```
 
-The app includes chapter learning pages, source PDF viewing, progress tracking, a local AI Teacher that searches saved course materials and curated explanations across subjects, chapter revision notes, assessments, a Gravitation question bank with worked explanations, dark mode, and interactive simulations. The local AI Teacher does not call an external model; it reports when no saved or curated answer is available.
+The app includes chapter learning pages, source PDF viewing, progress tracking, a local AI Teacher, chapter revision notes, assessments, a Gravitation question bank with worked explanations, dark mode, and interactive simulations. The AI Teacher does not call an external model: it searches bundled question banks and assessments, published course MCQs across subjects, curated explanations, and available Science 1 textbook text. Subject filtering is optional.
 
 The textbook PDF is stored in `resource/science.pdf` and served by the app at `/resource/science.pdf`.
 
-Home and Library list the course subjects. Dashboard, AI Teacher, Simulation Lab, Assessments, Question Bank, and Revision ask learners to choose a subject before opening that section. Science 1 is populated; the other subjects are placeholders for future content.
+Home and Library list the course subjects. Dashboard, Simulation Lab, Assessments, Question Bank, and Revision ask learners to choose a subject before opening that section. The AI Teacher searches all bundled question banks and assessments plus published course MCQs across subjects by default; its subject filter is optional. Science 1 is populated; the other subjects are placeholders for future textbook chapters.
 
 ## Admin lesson uploads (Vercel + MongoDB Atlas)
 

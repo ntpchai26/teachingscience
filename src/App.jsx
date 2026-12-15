@@ -75,6 +75,58 @@ const quizData = {
   ],
 }
 
+const localQuestionBankModules = import.meta.glob('../befor10th/*.json', { eager: true, import: 'default' })
+
+function getQuestionBankSubjectIds(bank, filePath) {
+  const source = `${bank.subject || ''} ${bank.title || ''} ${filePath}`.toLocaleLowerCase()
+  if (/hindi|हिंदी/.test(source)) return /grammar|व्याकरण/.test(source) ? ['hindi-grammar', 'hindi'] : ['hindi']
+  if (/english|अंग्रेज़ी/.test(source)) return /grammar/.test(source) ? ['english-grammar', 'english'] : ['english']
+  if (/marathi|मराठी/.test(source)) return /grammar/.test(source) ? ['marathi-grammar', 'marathi'] : ['marathi']
+  if (/math|गणित/.test(source)) return ['math1', 'math2']
+  if (/science[\s_-]*(?:part[\s_-]*)?1/.test(source)) return ['science1']
+  if (/science[\s_-]*(?:part[\s_-]*)?2/.test(source)) return ['science2']
+  if (/history/.test(source)) return ['history']
+  if (/civics/.test(source)) return ['civics']
+  if (/geography/.test(source)) return ['geography']
+  return []
+}
+
+const localQuestionBankMaterials = Object.entries(localQuestionBankModules).map(([filePath, bank]) => {
+  const subjectIds = getQuestionBankSubjectIds(bank, filePath)
+  return {
+    subjectId: subjectIds[0],
+    subjectIds,
+    title: bank.title || filePath.split('/').pop(),
+    subjectName: subjects.find(subject => subject.id === subjectIds[0])?.name,
+    payload: bank,
+  }
+})
+
+const assessmentMaterials = Object.entries(quizData).map(([chapterId, questions]) => {
+  const chapter = curriculum.chapters.find(item => item.id === chapterId)
+  return {
+    subjectId: 'science1',
+    title: `${chapter?.title || chapterId} assessment`,
+    payload: {
+      questions: questions.map(([question, answer, ...otherOptions]) => ({
+        question,
+        options: [answer, ...otherOptions],
+        correctIndex: 0,
+      })),
+    },
+  }
+})
+
+const builtInTeacherMaterials = [
+  ...localQuestionBankMaterials,
+  ...assessmentMaterials,
+  {
+    subjectId: 'science1',
+    title: 'Gravitation Question Bank',
+    payload: { questions: gravitationQuestions },
+  },
+]
+
 function readProgress() {
   try { return JSON.parse(localStorage.getItem('science-progress')) || {} } catch { return {} }
 }
@@ -510,7 +562,7 @@ function App() {
         {page === 'dashboard' && (subjectHasContent ? <DashboardPage openChapter={openChapter} progress={progress} completed={completed} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'chapter' && subjectHasContent && <ChapterPage key={chapter.id} chapter={chapter} openChapter={openChapter} progress={progress} setProgress={setProgress} navigate={navigate} openSection={openSection} />}
         {page === 'formulas' && <FormulaLibraryPage subjects={subjects} />}
-        {page === 'teacher' && <TeacherPage subject={subject} onSubjectChange={setSubjectId} />}
+        {page === 'teacher' && <TeacherPage />}
         {page === 'lab' && (subjectHasContent ? <LabPage /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'quiz' && (subjectHasContent ? <QuizPage chapter={chapter} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'question-bank' && (subjectHasContent ? <QuestionBankPage chapter={chapter} openChapter={openChapter} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
@@ -6576,25 +6628,28 @@ function Stat({ label, value, total }) {
   return <div className="stat"><span>{label}</span><strong>{value}<small>{total}</small></strong></div>
 }
 
-function TeacherPage({ subject, onSubjectChange }) {
+function TeacherPage() {
   const [messages, setMessages] = useState([
-    { role: 'assistant', text: `Hi! I’m your ${subject.name} teacher. I answer from saved course materials and curated explanations. Choose a subject and ask a question.` }
+    { role: 'assistant', text: 'Hi! I’m your AI Teacher. Ask about any subject. I search all available question banks, assessments, and published course materials automatically.' }
   ])
   const [input, setInput] = useState('')
   const [mode, setMode] = useState('Beginner')
+  const [subjectFilter, setSubjectFilter] = useState('all')
   const [materials, setMaterials] = useState([])
   const [materialsStatus, setMaterialsStatus] = useState('loading')
+  const [materialsError, setMaterialsError] = useState('')
   const messagesEndRef = useRef(null)
 
   useEffect(() => {
     let active = true
     setMaterials([])
     setMaterialsStatus('loading')
-    const params = new URLSearchParams({ section: 'all', subjectId: subject.id })
+    setMaterialsError('')
+    const params = new URLSearchParams({ section: 'all' })
     fetch(`/api/content/items?${params}`, { credentials: 'same-origin' })
       .then(async response => {
         const result = await readApiJson(response)
-        if (!response.ok) throw new Error(result.error || 'Could not load saved course material.')
+        if (!response.ok) throw new Error(result.error || 'Could not load published course material.')
         return result.items
       })
       .then(items => {
@@ -6602,16 +6657,14 @@ function TeacherPage({ subject, onSubjectChange }) {
         setMaterials(items)
         setMaterialsStatus('ready')
       })
-      .catch(() => {
-        if (active) setMaterialsStatus('error')
+      .catch(error => {
+        if (active) {
+          setMaterialsError(error.message)
+          setMaterialsStatus('error')
+        }
       })
     return () => { active = false }
-  }, [subject.id])
-
-  useEffect(() => {
-    setMessages([{ role: 'assistant', text: `Hi! I’m your ${subject.name} teacher. I answer from saved course materials and curated explanations. Choose a subject and ask a question.` }])
-    setInput('')
-  }, [subject.id, subject.name])
+  }, [])
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
@@ -6619,39 +6672,44 @@ function TeacherPage({ subject, onSubjectChange }) {
 
   const ask = () => {
     const question = input.trim()
-    if (!question) return
-    const contextChapters = subject.id === 'science1' ? curriculum.chapters : []
+    if (!question || materialsStatus === 'loading') return
+    const selectedSubject = subjects.find(item => item.id === subjectFilter)
     const { text: answer } = getTeacherAnswer({
       question,
-      subjectId: subject.id,
-      subjectName: subject.name,
-      materials,
-      chapters: contextChapters,
+      subjectId: subjectFilter === 'all' ? undefined : subjectFilter,
+      subjectName: selectedSubject?.name,
+      materials: [...materials, ...builtInTeacherMaterials],
+      chapters: curriculum.chapters,
       mode,
     })
     setMessages(m => [...m, { role: 'user', text: question }, { role: 'assistant', text: answer }])
     setInput('')
   }
 
+  const guideName = subjectFilter === 'all'
+    ? 'All Subjects Guide'
+    : `${subjects.find(item => item.id === subjectFilter)?.name || 'Subject'} Guide`
+
   return <div className="content teacher-layout">
-    <PageHeading eyebrow="PERSONAL AI TEACHER" title="Ask your teacher" text="Choose any subject. Answers use saved course materials and curated explanations." />
+    <PageHeading eyebrow="PERSONAL AI TEACHER" title="Ask your teacher" text="Ask without choosing a subject. The teacher searches every local question bank, assessment, and published course MCQ, then matches the subject automatically." />
     <div className="chat-panel">
       <div className="chat-header">
         <span className="teacher-avatar"><Sparkles size={20} /></span>
-        <div><strong>{subject.name} Guide</strong><small><i /> Local course materials only</small></div>
+        <div><strong>{guideName}</strong><small><i /> Automatic subject matching · local materials only</small></div>
         <Languages size={18} />
       </div>
       <label className="teacher-subject-select">
-        <span>Subject</span>
-        <select value={subject.id} onChange={event => onSubjectChange(event.target.value)}>
+        <span>Subject filter (optional)</span>
+        <select value={subjectFilter} onChange={event => setSubjectFilter(event.target.value)}>
+          <option value="all">Auto-detect across all subjects</option>
           {subjects.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
       </label>
       <div className="chat-modes">
         {['Beginner', 'Detailed', 'Quick revision'].map(m => <button key={m} className={mode === m ? 'active' : ''} onClick={() => setMode(m)}>{m}</button>)}
       </div>
-      {materialsStatus === 'loading' && <p className="teacher-material-status" role="status">Loading saved course materials…</p>}
-      {materialsStatus === 'error' && <p className="teacher-material-status error" role="status">Saved course materials could not be loaded. Curated explanations are still available.</p>}
+      {materialsStatus === 'loading' && <p className="teacher-material-status" role="status">Loading published questions from every subject…</p>}
+      {materialsStatus === 'error' && <p className="teacher-material-status error" role="status">Published course materials could not be loaded: {materialsError} Built-in banks and assessments remain available.</p>}
       <div className="messages" role="log" aria-label="Conversation">
         {messages.map((m, i) => <div key={i} className={`message ${m.role}`}>
           {m.role === 'assistant' && <span className="message-avatar"><Sparkles size={15} /></span>}
@@ -6660,8 +6718,8 @@ function TeacherPage({ subject, onSubjectChange }) {
         <div ref={messagesEndRef} className="messages-end" aria-hidden="true" />
       </div>
       <div className="chat-input">
-        <input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && ask()} placeholder={`Ask about ${subject.name}...`} />
-        <button onClick={ask} aria-label="Send question" disabled={!input.trim()}><Send size={18} /></button>
+        <input value={input} onChange={e => setInput(e.target.value)} onKeyDown={e => e.key === 'Enter' && ask()} placeholder="Ask a question from any subject..." />
+        <button onClick={ask} aria-label="Send question" disabled={!input.trim() || materialsStatus === 'loading'}><Send size={18} /></button>
       </div>
     </div>
   </div>
