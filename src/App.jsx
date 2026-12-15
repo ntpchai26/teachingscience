@@ -749,6 +749,7 @@ function ChapterPage({ chapter, openChapter, progress, setProgress, navigate, op
   const complete = !!progress[chapter.id]
   const markComplete = () => setProgress(p => ({ ...p, [chapter.id]: true }))
   const nextChapter = curriculum.chapters[Math.min(chapter.number, 9)]
+  const pageProgress = Math.round(((pageIndex + 1) / chapter.pages.length) * 100)
 
   useEffect(() => {
     let active = true
@@ -769,6 +770,9 @@ function ChapterPage({ chapter, openChapter, progress, setProgress, navigate, op
   }, [chapter.id])
 
   const uploadedPage = learnContent.pages.find(page => page.pageIndex === pageIndex)
+  const uploadedText = uploadedPage?.text.trim()
+  const wordCount = uploadedText ? uploadedText.split(/\s+/).length : 0
+  const readingMinutes = wordCount ? Math.max(1, Math.ceil(wordCount / 220)) : null
 
   return (
     <div className="content chapter-layout">
@@ -811,15 +815,39 @@ function ChapterPage({ chapter, openChapter, progress, setProgress, navigate, op
             : <ChapterVisualPages chapter={chapter} />)}
         {tab === 'concepts' && <ConceptGuide chapter={chapter} />}
         {tab === 'learn' && <>
-          <div className="lesson-meta"><span>STANDARD X SCIENCE</span><span>Page {source.bookPage}</span></div>
+          <div className="lesson-meta"><span>STANDARD X SCIENCE · CHAPTER {String(chapter.number).padStart(2, '0')}</span><span>{complete ? 'CHAPTER COMPLETED' : 'TEXTBOOK LESSON'}</span></div>
           <h1>{chapter.title}</h1>
+          <section className="reader-progress-card" aria-label="Reading progress">
+            <div className="reader-progress-heading">
+              <span>YOUR READING PROGRESS</span>
+              <strong>Page {pageIndex + 1} of {chapter.pages.length}</strong>
+            </div>
+            <div
+              className="reader-progress-track"
+              role="progressbar"
+              aria-label="Chapter reading progress"
+              aria-valuemin={1}
+              aria-valuemax={chapter.pages.length}
+              aria-valuenow={pageIndex + 1}
+              aria-valuetext={`Page ${pageIndex + 1} of ${chapter.pages.length}`}
+            >
+              <span style={{ width: `${pageProgress}%` }} />
+            </div>
+            <div className="reader-page-details">
+              <span><b>TEXTBOOK PAGE</b>{source.bookPage}</span>
+              <span><b>PDF SOURCE</b>{source.pdfPage}</span>
+              <span><b>READING TIME</b>{readingMinutes ? `~${readingMinutes} min` : '—'}</span>
+            </div>
+          </section>
           <div className="lead-note"><Sparkles size={18} /><div><b>Learning goal</b><p>{chapter.objectives.join(' · ')}</p></div></div>
-          {learnContent.status === 'loading' && <div className="learn-empty">Loading published lesson text…</div>}
-          {learnContent.status === 'error' && <div className="learn-empty learn-error">{learnContent.error}</div>}
-          {learnContent.status === 'ready' && uploadedPage && <SourceText text={uploadedPage.text} />}
-          {learnContent.status === 'ready' && !uploadedPage && (
-            <div className="learn-empty">Lesson text for this page has not been uploaded yet.</div>
-          )}
+          <div className="reader-content">
+            {learnContent.status === 'loading' && <div className="learn-empty"><span className="reader-state-icon"><BookOpen size={20} /></span><strong>Preparing your lesson</strong><span>Loading published textbook text…</span></div>}
+            {learnContent.status === 'error' && <div className="learn-empty learn-error"><strong>Lesson text couldn’t be loaded</strong><span>{learnContent.error}</span><button className="text-button" onClick={() => setTab('source')}>View original PDF page <ChevronRight size={15} /></button></div>}
+            {learnContent.status === 'ready' && uploadedPage && <SourceText text={uploadedPage.text} />}
+            {learnContent.status === 'ready' && !uploadedPage && (
+              <div className="learn-empty"><span className="reader-state-icon"><BookOpen size={20} /></span><strong>Text for this page isn’t published yet</strong><span>Continue studying from the original textbook page.</span><button className="text-button" onClick={() => setTab('source')}>View original PDF page <ChevronRight size={15} /></button></div>
+            )}
+          </div>
           <div className="lesson-footer">
             <button className="secondary" disabled={pageIndex === 0} onClick={() => setPageIndex(v => v - 1)}>← Previous page</button>
             {pageIndex < chapter.pages.length - 1

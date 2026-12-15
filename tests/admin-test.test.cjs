@@ -73,4 +73,19 @@ test('admin test generation samples 15 questions per source file and keeps shuff
       assert.equal(question.options[question.correctIndex], source.options[source.correctIndex])
     }
   }
+
+  const hindiFileName = 'maharashtra_ssc_hindi_300_mcqs.json'
+  assert.ok(fileNames.includes(hindiFileName), 'Hindi question bank should be discovered')
+  const hindiSource = JSON.parse(
+    fs.readFileSync(path.join(bankDirectory, hindiFileName), 'utf8'),
+  )
+  const hindiTest = result.body.tests.find(generatedTest => generatedTest.title === hindiSource.title)
+  assert.ok(hindiTest, 'Hindi question bank should generate a test')
+  assert.equal(hindiTest.subject, 'हिंदी')
+  assert.equal(hindiTest.questions.length, 15)
+  for (const question of hindiTest.questions) {
+    const source = hindiSource.questions[Number(question.id)]
+    assert.equal(question.question, source.question)
+    assert.equal(question.options[question.correctIndex], source.options[source.correctIndex])
+  }
 })
