@@ -263,6 +263,113 @@
         "symbols": "The chapter describes trends in properties, not a numerical equation for them."
       }
     ],
+    "electric": [
+      {
+        "category": "Electric charge and current",
+        "title": "Electric current",
+        "equation": "I = Q/t",
+        "description": "Electric current is the rate of flow of electric charge.",
+        "symbols": "I is current in amperes (A); Q is charge in coulombs (C); t is time in seconds (s)."
+      },
+      {
+        "category": "Electric charge and current",
+        "title": "Charge flow",
+        "equation": "Q = It",
+        "description": "The charge passing through a conductor equals current multiplied by time.",
+        "symbols": "Q is charge; I is current; t is time."
+      },
+      {
+        "category": "Potential difference and resistance",
+        "title": "Potential difference",
+        "equation": "V = W/Q",
+        "description": "Potential difference is work done or electrical energy transferred per unit charge.",
+        "symbols": "V is potential difference in volts (V); W is work or energy in joules (J); Q is charge in coulombs (C)."
+      },
+      {
+        "category": "Potential difference and resistance",
+        "title": "Ohm’s law",
+        "equation": "V = IR",
+        "description": "At constant temperature, the potential difference across a conductor is proportional to the current through it.",
+        "symbols": "V is potential difference; I is current; R is resistance in ohms (Ω)."
+      },
+      {
+        "category": "Potential difference and resistance",
+        "title": "Resistance",
+        "equation": "R = V/I",
+        "description": "Resistance is the ratio of potential difference to current.",
+        "symbols": "R is resistance; V is potential difference; I is current."
+      },
+      {
+        "category": "Electrical work and power",
+        "title": "Electrical work",
+        "equation": "W = VQ = VIt",
+        "description": "Electrical work or energy transferred equals potential difference times charge.",
+        "symbols": "W is work or energy; V is potential difference; Q is charge; I is current; t is time."
+      },
+      {
+        "category": "Electrical work and power",
+        "title": "Electrical power",
+        "equation": "P = W/t = VI = I²R = V²/R",
+        "description": "Electrical power is the rate of electrical energy transfer. The alternative forms follow from Ohm’s law.",
+        "symbols": "P is power in watts (W); W is work or energy; t is time; V is voltage; I is current; R is resistance."
+      },
+      {
+        "category": "Electrical work and power",
+        "title": "Electrical energy",
+        "equation": "E = Pt = VIt",
+        "description": "The energy consumed by an appliance is power multiplied by operating time.",
+        "symbols": "E is energy in joules or kilowatt-hours; P is power; t is time; V is voltage; I is current."
+      },
+      {
+        "category": "Electrical work and power",
+        "title": "Kilowatt-hour",
+        "equation": "1 kWh = 1 kW × 1 h = 1000 W × 3600 s = 3.6 × 10⁶ J",
+        "description": "The kilowatt-hour is the practical unit used on electricity bills. It is commonly counted as one unit of electrical energy.",
+        "symbols": "kWh is kilowatt-hour; W is watt; J is joule."
+      },
+      {
+        "category": "Heating effect",
+        "title": "Joule’s law of heating",
+        "equation": "H = I²Rt = VIt = V²t/R",
+        "description": "Heat produced in a resistor depends on current, resistance and time. These forms are equivalent by Ohm’s law.",
+        "symbols": "H is heat in joules (J); I is current; R is resistance; t is time; V is potential difference."
+      },
+      {
+        "category": "Heating effect",
+        "title": "Heat produced per second",
+        "equation": "P = H/t = V²/R",
+        "description": "The heating power of a resistance at a fixed potential difference is V² divided by R.",
+        "symbols": "P is heating power; H is heat; t is time; V is voltage; R is resistance."
+      },
+      {
+        "category": "Magnetic effect and induction",
+        "title": "Magnetic field of a solenoid",
+        "equation": "B is uniform inside a long solenoid · B increases with I and with number of turns",
+        "description": "A current-carrying solenoid produces a bar-magnet-like field. More current or more turns in the coil increases the field strength.",
+        "symbols": "B is magnetic field strength; I is current. The chapter gives qualitative relationships rather than the numerical solenoid formula."
+      },
+      {
+        "category": "Magnetic effect and induction",
+        "title": "Faraday’s law of induction",
+        "equation": "Induced current occurs whenever the magnetic flux through a coil changes",
+        "description": "A changing magnetic field, relative motion between a coil and magnet, or a changing current produces induced current.",
+        "symbols": "This is the qualitative form presented in the textbook."
+      },
+      {
+        "category": "Alternating current",
+        "title": "AC frequency",
+        "equation": "f = 50 cycles/s = 50 Hz",
+        "description": "In India, the alternating current supply completes 50 cycles every second.",
+        "symbols": "f is frequency; Hz means cycles per second."
+      },
+      {
+        "category": "Electricity consumption",
+        "title": "Monthly electrical cost",
+        "equation": "Cost = energy in kWh × tariff per unit",
+        "description": "Electricity bills charge for energy use, with 1 kWh counted as 1 unit.",
+        "symbols": "Use appliance power in kW and operating time in hours to obtain kWh."
+      }
+    ],
     "reactions": [
       {
         "category": "Writing and balancing",

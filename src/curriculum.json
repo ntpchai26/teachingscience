@@ -729,7 +729,7 @@
           "why": "It carries energy to lamps, motors and electronic devices.",
           "how": "A voltage source provides energy that moves charges around a circuit.",
           "example": "A battery sends current through a torch bulb.",
-          "formula": ""
+          "formula": "I = Q/t"
         },
         {
           "title": "Potential difference and resistance",
@@ -737,7 +737,7 @@
           "why": "These ideas explain why circuits use more or less current.",
           "how": "Use Ohm’s law: V = IR.",
           "example": "A 6 V battery across a 3 Ω resistor gives I = 2 A.",
-          "formula": ""
+          "formula": "V = W/Q; V = IR; R = V/I"
         },
         {
           "title": "Electric power",
@@ -745,7 +745,7 @@
           "why": "It tells us how much energy an appliance uses quickly.",
           "how": "Power P = VI = I²R = V²/R.",
           "example": "A 100 W lamp uses more power than a 40 W lamp.",
-          "formula": ""
+          "formula": "P = W/t = VI = I²R = V²/R"
         },
         {
           "title": "Heating effect",
@@ -753,7 +753,7 @@
           "why": "It is useful in heaters and irons but unwanted in damaged wires.",
           "how": "The heat produced is H = I²Rt.",
           "example": "An electric iron becomes hot when current passes through its coil.",
-          "formula": ""
+          "formula": "H = I²Rt = VIt = V²t/R"
         },
         {
           "title": "Magnetic effect",
@@ -761,7 +761,7 @@
           "why": "It is the basis of electromagnets, motors and speakers.",
           "how": "A straight wire creates circular field lines; a coil concentrates the field.",
           "example": "An electric bell uses an electromagnet.",
-          "formula": ""
+          "formula": "Magnetic field strength increases with current and number of turns"
         },
         {
           "title": "Electromagnets",
@@ -769,7 +769,7 @@
           "why": "It can be switched on and off and used for lifting or switching.",
           "how": "Pass current through a coil around an iron core.",
           "example": "A scrapyard crane may use a strong electromagnet.",
-          "formula": ""
+          "formula": "More current or more turns produces a stronger magnetic field"
         },
         {
           "title": "Electromagnetic induction",
@@ -777,7 +777,7 @@
           "why": "It explains how generators and transformers produce electricity.",
           "how": "Move a magnet near a coil or change the field through the coil.",
           "example": "A bicycle dynamo produces current as the wheel turns.",
-          "formula": ""
+          "formula": "Induced current occurs when magnetic flux through a coil changes"
         },
         {
           "title": "Electric motor",
@@ -785,7 +785,7 @@
           "why": "It powers fans, pumps and many machines.",
           "how": "Current through a coil in a magnetic field creates a rotating force.",
           "example": "A fan motor turns blades when switched on.",
-          "formula": ""
+          "formula": "Electrical energy is converted into mechanical motion"
         }
       ],
       "exercisePages": [
