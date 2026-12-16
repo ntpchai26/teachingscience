@@ -474,6 +474,120 @@
         "description": "Oxidation of food containing oils or fats can cause unpleasant odour and taste. Antioxidants and limiting exposure to air help prevent it.",
         "symbols": "This is a qualitative relationship, not a stoichiometric equation."
       }
+    ],
+    "electric": [
+      {
+        "category": "Current and potential difference",
+        "title": "Electric current",
+        "equation": "I = Q/t",
+        "description": "Electric current is the charge flowing through a conductor per unit time.",
+        "symbols": "I is current in amperes; Q is charge in coulombs; t is time in seconds."
+      },
+      {
+        "category": "Current and potential difference",
+        "title": "Potential difference",
+        "equation": "V = W/Q",
+        "description": "Potential difference is the work done or electrical energy transferred per unit charge.",
+        "symbols": "V is potential difference in volts; W is work or energy in joules; Q is charge in coulombs."
+      },
+      {
+        "category": "Current and potential difference",
+        "title": "Ohm’s law",
+        "equation": "V = IR",
+        "description": "At constant temperature, the potential difference across an ohmic conductor is proportional to the current through it.",
+        "symbols": "V is voltage in volts; I is current in amperes; R is resistance in ohms."
+      },
+      {
+        "category": "Electric power and energy",
+        "title": "Electrical power",
+        "equation": "P = VI = I²R = V²/R",
+        "description": "Electrical power is the rate of electrical energy use and can be calculated in three equivalent forms.",
+        "symbols": "P is power in watts; V is voltage; I is current; R is resistance."
+      },
+      {
+        "category": "Electric power and energy",
+        "title": "Electrical energy",
+        "equation": "E = Pt = VIt",
+        "description": "Electrical energy supplied or consumed is power multiplied by the time for which it is used.",
+        "symbols": "E is energy in joules or kilowatt-hours; P is power; t is time; V is voltage; I is current."
+      },
+      {
+        "category": "Electric power and energy",
+        "title": "Kilowatt-hour",
+        "equation": "1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J",
+        "description": "A kilowatt-hour is the unit used on electricity bills for one unit of electrical energy.",
+        "symbols": "1 kWh is equal to 1 unit of electrical energy."
+      },
+      {
+        "category": "Electric power and energy",
+        "title": "Electricity bill",
+        "equation": "Cost = energy used in kWh × tariff per unit",
+        "description": "The monthly charge is obtained by multiplying the number of units used by the electricity tariff.",
+        "symbols": "Tariff is the cost charged per kWh or unit."
+      },
+      {
+        "category": "Heating effect",
+        "title": "Joule’s law of heating",
+        "equation": "H = I²Rt = VIt = V²t/R",
+        "description": "Heat produced in a resistor is proportional to the square of current, resistance and the time for which current flows.",
+        "symbols": "H is heat in joules; I is current; R is resistance; t is time; V is voltage."
+      },
+      {
+        "category": "Magnetic effect",
+        "title": "Straight conductor field",
+        "equation": "B ∝ I/r",
+        "description": "The magnetic field around a straight current-carrying conductor increases with current and decreases with distance from the wire.",
+        "symbols": "B is magnetic field strength; I is current; r is perpendicular distance from the conductor."
+      },
+      {
+        "category": "Magnetic effect",
+        "title": "Circular loop and solenoid field",
+        "equation": "B ∝ nI   ·   B inside a solenoid is nearly uniform",
+        "description": "Each turn of a loop or solenoid contributes to the magnetic field. More turns or current produces a stronger field.",
+        "symbols": "B is magnetic field strength; n is the number of turns; I is current."
+      },
+      {
+        "category": "Force on conductors",
+        "title": "Force on a current-carrying conductor",
+        "equation": "F = BIL sin θ",
+        "description": "A conductor carrying current in a magnetic field experiences a force perpendicular to both the field and current.",
+        "symbols": "F is force; B is magnetic field; I is current; L is conductor length; θ is the angle between I and B."
+      },
+      {
+        "category": "Force on conductors",
+        "title": "Maximum motor force",
+        "equation": "F = BIL  (θ = 90°)",
+        "description": "The force is maximum when the conductor is perpendicular to the magnetic field.",
+        "symbols": "sin 90° = 1, so the angle term in F = BIL sin θ becomes one."
+      },
+      {
+        "category": "Electromagnetic induction",
+        "title": "Magnetic flux",
+        "equation": "Φ = BA cos θ",
+        "description": "Magnetic flux is the magnetic field passing through a given area.",
+        "symbols": "Φ is flux; B is magnetic field; A is area; θ is the angle between the field and the area’s normal."
+      },
+      {
+        "category": "Electromagnetic induction",
+        "title": "Faraday’s law",
+        "equation": "ε = −N ΔΦ/Δt",
+        "description": "Changing magnetic flux through a coil induces an emf. The minus sign shows that the induced effect opposes the change, as explained by Lenz’s law.",
+        "symbols": "ε is induced emf; N is number of turns; ΔΦ is change in magnetic flux; Δt is the time interval."
+      },
+      {
+        "category": "Alternating current",
+        "title": "Frequency and period",
+        "equation": "f = 1/T",
+        "description": "AC frequency is the number of cycles per second. In India, the domestic AC frequency is 50 Hz.",
+        "symbols": "f is frequency in hertz; T is time for one cycle in seconds."
+      },
+      {
+        "category": "Alternating current",
+        "title": "Ideal rotating-coil emf",
+        "equation": "ε = NBAω sin(ωt)",
+        "description": "The induced emf in a coil rotating uniformly in a magnetic field is sinusoidal.",
+        "symbols": "N is turns; B is magnetic field; A is coil area; ω is angular speed; t is time."
+      }
     ]
   }
 }
