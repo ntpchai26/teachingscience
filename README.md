@@ -1,6 +1,6 @@
 # Science X — Interactive Textbook
 
-A responsive React learning platform for the Maharashtra State Board Standard X curriculum. Science 1 currently has chapter content; other subjects are ready to be populated later.
+A responsive React learning platform for the Maharashtra State Board Standard X curriculum. Science 1 and Science 2 include chapter learning content; other subjects are ready to be populated later.
 
 ## Run locally
 
@@ -21,11 +21,11 @@ npm test
 npm run preview
 ```
 
-The app includes chapter learning pages, source PDF viewing, progress tracking, a local AI Teacher, chapter revision notes, assessments, a Gravitation question bank with worked explanations, dark mode, and interactive simulations. The AI Teacher does not call an external model: it searches bundled question banks and assessments, published course MCQs across subjects, curated explanations, and available Science 1 textbook text. Subject filtering is optional.
+The app includes chapter learning pages, source PDF viewing, progress tracking, a local AI Teacher, chapter revision notes, assessments, a Gravitation question bank with worked explanations, dark mode, and interactive simulations. Science 2 provides all ten chapters with original English/Hindi summaries, concept checks, revision notes, practice questions, and the complete source books in both languages. The AI Teacher does not call an external model: it searches bundled question banks and assessments, published course MCQs across subjects, curated explanations, available Science 1 textbook text, and Science 2 practice questions. Subject filtering is optional.
 
-The textbook PDF is stored in `resource/science.pdf` and served by the app at `/resource/science.pdf`.
+The Science 1 textbook PDF is stored in `resource/science.pdf` and served at `/resource/science.pdf`. Science 2 source books are stored in `resource/science2.pdf` and `resource/science2hindi.pdf`, and served at `/resource/science2.pdf` and `/resource/science2hindi.pdf`.
 
-Home and Library list the course subjects. Dashboard, Simulation Lab, Assessments, Question Bank, and Revision ask learners to choose a subject before opening that section. The AI Teacher searches all bundled question banks and assessments plus published course MCQs across subjects by default; its subject filter is optional. Science 1 is populated; the other subjects are placeholders for future textbook chapters.
+Home and Library list the course subjects. Dashboard, Simulation Lab, Assessments, Question Bank, and Revision ask learners to choose a subject before opening that section. The AI Teacher searches all bundled question banks and assessments plus published course MCQs across subjects by default; its subject filter is optional. Science 1 and Science 2 are populated; the other subjects are placeholders for future textbook chapters.
 
 ## Admin lesson uploads (Vercel + MongoDB Atlas)
 

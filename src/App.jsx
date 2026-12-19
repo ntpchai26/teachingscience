@@ -6,10 +6,16 @@ import {
   RotateCcw, Search, Send, Sparkles, Sun, Trophy, X, ZoomIn, ZoomOut
 } from 'lucide-react'
 import curriculum from './curriculum.json'
+import science2Curriculum from './science2Curriculum.json'
 import contentSections from './contentSections.json'
 import formulaLibrary from './formulas.json'
 import { gravitationHindiPages, gravitationText } from './gravitationHindi'
 import gravitationQuestions from './gravitationQuestions'
+import Science2ChapterPage, {
+  Science2ActivityPage,
+  Science2QuestionBankPage,
+  Science2QuizPage,
+} from './Science2ChapterPage'
 import { getTeacherAnswer } from './teacherKnowledge.mjs'
 import subjects from './subjects'
 import './account-content.css'
@@ -28,6 +34,22 @@ const navItems = [
 ]
 
 const CONTENT_SECTION_IDS = new Set(contentSections.map(section => section.id))
+const science2Chapters = science2Curriculum.chapters.map((chapter, index, chapters) => {
+  const lastBookPage = (chapters[index + 1]?.pageStart || 121) - 1
+  return {
+    ...chapter,
+    pages: Array.from({ length: lastBookPage - chapter.pageStart + 1 }, (_, pageIndex) => {
+      const bookPage = chapter.pageStart + pageIndex
+      return { bookPage, pdfPage: bookPage + 10 }
+    }),
+  }
+})
+
+const chaptersForSubject = subjectId => subjectId === 'science2'
+  ? science2Chapters
+  : subjectId === 'science1'
+    ? curriculum.chapters
+    : []
 
 const quizData = {
   gravitation: [
@@ -118,9 +140,23 @@ const assessmentMaterials = Object.entries(quizData).map(([chapterId, questions]
   }
 })
 
+const science2AssessmentMaterials = science2Chapters.map(chapter => ({
+  subjectId: 'science2',
+  title: `${chapter.title} assessment`,
+  payload: {
+    questions: chapter.topics.map(topic => ({
+      question: topic.question,
+      options: [topic.answer, ...topic.distractors],
+      correctIndex: 0,
+      explanation: topic.explanation,
+    })),
+  },
+}))
+
 const builtInTeacherMaterials = [
   ...localQuestionBankMaterials,
   ...assessmentMaterials,
+  ...science2AssessmentMaterials,
   {
     subjectId: 'science1',
     title: 'Gravitation Question Bank',
@@ -438,10 +474,11 @@ function App() {
     return () => { active = false }
   }, [])
 
-  const chapter = curriculum.chapters.find(c => c.id === chapterId) || curriculum.chapters[0]
+  const chapters = chaptersForSubject(subjectId)
+  const chapter = chapters.find(c => c.id === chapterId) || chapters[0] || curriculum.chapters[0]
   const subject = subjects.find(item => item.id === subjectId) || subjects.find(item => item.id === 'science1')
-  const subjectHasContent = subject.id === 'science1'
-  const completed = Object.values(progress).filter(Boolean).length
+  const subjectHasContent = chapters.length > 0
+  const completed = chapters.filter(item => progress[item.id]).length
   const navigate = (next) => {
     setPage(next)
     setSidebar(false)
@@ -473,8 +510,18 @@ function App() {
       setSigningOut(false)
     }
   }
-  const openChapter = (id) => { setChapterId(id); navigate('chapter') }
-  const openSubject = (id, destination = 'subject') => { setSubjectId(id); navigate(destination) }
+  const openChapter = (id) => {
+    if (science2Chapters.some(item => item.id === id)) setSubjectId('science2')
+    else if (curriculum.chapters.some(item => item.id === id)) setSubjectId('science1')
+    setChapterId(id)
+    navigate('chapter')
+  }
+  const openSubject = (id, destination = 'subject') => {
+    setSubjectId(id)
+    const firstChapter = chaptersForSubject(id)[0]
+    if (firstChapter) setChapterId(firstChapter.id)
+    navigate(destination)
+  }
   const openSection = (section) => {
     if (section === 'teacher') {
       navigate(section)
@@ -560,14 +607,31 @@ function App() {
         {page === 'subject' && <SubjectPage subject={subject} navigate={navigate} openChapter={openChapter} />}
         {page === 'subject-picker' && <SubjectPicker subjects={subjects} sectionTitle={sectionTitle} openSubject={openSubject} destination={sectionToOpen} />}
         {page !== 'home' && page !== 'library' && page !== 'formulas' && page !== 'subject' && page !== 'subject-picker' && page !== 'teacher' && <CourseContext subject={subject} navigate={navigate} />}
-        {page === 'dashboard' && (subjectHasContent ? <DashboardPage openChapter={openChapter} progress={progress} completed={completed} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
-        {page === 'chapter' && subjectHasContent && <ChapterPage key={chapter.id} chapter={chapter} openChapter={openChapter} progress={progress} setProgress={setProgress} navigate={navigate} openSection={openSection} />}
+        {page === 'dashboard' && (subjectHasContent ? <DashboardPage chapters={chapters} openChapter={openChapter} progress={progress} completed={completed} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+        {page === 'chapter' && subjectHasContent && (subject.id === 'science2'
+          ? <Science2ChapterPage
+            key={chapter.id}
+            chapter={chapter}
+            chapters={chapters}
+            complete={!!progress[chapter.id]}
+            onComplete={() => setProgress(current => ({ ...current, [chapter.id]: true }))}
+            openChapter={openChapter}
+            navigate={navigate}
+            openSection={openSection}
+          />
+          : <ChapterPage key={chapter.id} chapter={chapter} openChapter={openChapter} progress={progress} setProgress={setProgress} navigate={navigate} openSection={openSection} />)}
         {page === 'formulas' && <FormulaLibraryPage subjects={subjects} />}
         {page === 'teacher' && <TeacherPage />}
-        {page === 'lab' && (subjectHasContent ? <LabPage /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
-        {page === 'quiz' && (subjectHasContent ? <QuizPage chapter={chapter} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
-        {page === 'question-bank' && (subjectHasContent ? <QuestionBankPage chapter={chapter} openChapter={openChapter} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
-        {page === 'revision' && (subjectHasContent ? <RevisionPage openChapter={openChapter} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+        {page === 'lab' && (subject.id === 'science2'
+          ? <Science2ActivityPage chapters={chapters} openChapter={openChapter} />
+          : subjectHasContent ? <LabPage /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+        {page === 'quiz' && (subject.id === 'science2'
+          ? <Science2QuizPage chapter={chapter} />
+          : subjectHasContent ? <QuizPage chapter={chapter} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+        {page === 'question-bank' && (subject.id === 'science2'
+          ? <Science2QuestionBankPage chapter={chapter} />
+          : subjectHasContent ? <QuestionBankPage chapter={chapter} openChapter={openChapter} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+        {page === 'revision' && (subjectHasContent ? <RevisionPage chapters={chapters} openChapter={openChapter} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'account' && <AccountPage account={account} adminSession={adminSession} setAccount={setAccount} setAdminSession={setAdminSession} navigate={navigate} />}
         {page === 'reset-password' && <PasswordSetupPage navigate={navigate} />}
         {CONTENT_SECTION_IDS.has(page === 'chapter' ? 'library' : page) && (
@@ -614,7 +678,7 @@ function HomePage({ completed, navigate, openSection, subjects, openSubject }) {
         <div><span className="eyebrow">COURSE CONTENT</span><h2>Explore subjects</h2></div>
         <button className="text-button" onClick={() => navigate('library')}>View all subjects <ChevronRight size={16} /></button>
       </section>
-      <p className="subject-intro">Select a subject to see its chapters. Science 1 is ready; more subject content can be added later.</p>
+      <p className="subject-intro">Select a subject to see its chapters. Science 1 and Science 2 are ready; more subjects can be added later.</p>
       <div className="subject-grid">
         {subjects.map((item, index) => <SubjectCard key={item.id} subject={item} index={index} openSubject={openSubject} />)}
       </div>
@@ -657,9 +721,9 @@ function LibraryPage({ subjects, search, setSearch, openSubject }) {
   const query = search.trim().toLowerCase()
   const filteredSubjects = subjects.filter(subject =>
     !query || `${subject.name} ${subject.description}`.toLowerCase().includes(query) ||
-    (subject.id === 'science1' && curriculum.chapters.some(chapter =>
-      `${chapter.title} ${chapter.subtitle} ${chapter.objectives.join(' ')}`.toLowerCase().includes(query)
-    ))
+    chaptersForSubject(subject.id).some(chapter =>
+      `${chapter.title} ${chapter.titleHindi || ''} ${chapter.subtitle} ${chapter.subtitleHindi || ''} ${chapter.objectives.join(' ')} ${chapter.objectivesHindi?.join(' ') || ''} ${chapter.topics?.map(topic => `${topic.title} ${topic.titleHindi} ${topic.explanation} ${topic.explanationHindi}`).join(' ') || ''}`.toLowerCase().includes(query)
+    )
   )
   return (
     <div className="content">
@@ -680,14 +744,14 @@ function FormulaLibraryPage({ subjects }) {
   const [selectedSubjectId, setSelectedSubjectId] = useState('science1')
   const [selectedChapterId, setSelectedChapterId] = useState('gravitation')
   const selectedSubject = subjects.find(item => item.id === selectedSubjectId)
-  const chapters = selectedSubjectId === 'science1' ? curriculum.chapters : []
+  const chapters = chaptersForSubject(selectedSubjectId)
   const selectedChapter = chapters.find(chapter => chapter.id === selectedChapterId)
   const formulas = formulaLibrary[selectedSubjectId]?.[selectedChapterId] || []
   const categories = [...new Set(formulas.map(formula => formula.category))]
 
   function selectSubject(id) {
     setSelectedSubjectId(id)
-    setSelectedChapterId(id === 'science1' ? curriculum.chapters[0]?.id || '' : '')
+    setSelectedChapterId(chaptersForSubject(id)[0]?.id || '')
   }
 
   return <div className="content formula-library-page">
@@ -723,12 +787,13 @@ function FormulaLibraryPage({ subjects }) {
             </div>
           </section>)}
         </>
-        : <div className="panel formula-empty"><Calculator size={22} /><h2>Formulas for this chapter are coming soon</h2><p>Science 1, Chapters 1 to 4 are available now.</p></div>}
+        : <div className="panel formula-empty"><Calculator size={22} /><h2>{selectedSubjectId === 'science2' ? 'No quick-reference formulas for this chapter' : 'Formulas for this chapter are coming soon'}</h2><p>{selectedSubjectId === 'science2' ? 'Use the chapter lessons and bilingual source book for its key ideas.' : 'Science 1, Chapters 1 to 4 are available now.'}</p></div>}
   </div>
 }
 
 function SubjectPage({ subject, navigate, openChapter }) {
-  const hasContent = subject.id === 'science1'
+  const chapters = chaptersForSubject(subject.id)
+  const hasContent = chapters.length > 0
   return (
     <div className="content">
       <button className="back-library" onClick={() => navigate('library')}>← All subjects</button>
@@ -738,7 +803,7 @@ function SubjectPage({ subject, navigate, openChapter }) {
         text={hasContent ? `${subject.name} · ${subject.description}` : `${subject.description} · Subject content will be added later.`}
       />
       {hasContent
-        ? <div className="chapter-grid">{curriculum.chapters.map((chapter, index) => <ChapterCard key={chapter.id} chapter={chapter} index={index} openChapter={openChapter} />)}</div>
+        ? <div className="chapter-grid">{chapters.map((chapter, index) => <ChapterCard key={chapter.id} chapter={chapter} index={index} openChapter={openChapter} />)}</div>
         : <section className="subject-placeholder">
           <span>CONTENT COMING SOON</span>
           <h2>{subject.name} chapters will be added later.</h2>
@@ -753,7 +818,7 @@ function SubjectPicker({ subjects, sectionTitle, openSubject, destination }) {
   return (
     <div className="content">
       <PageHeading eyebrow="COURSE CONTENT" title="Explore subjects" text={`Choose a subject to open ${sectionTitle}.`} />
-      <p className="subject-intro">Science 1 is ready. Other subjects will open when their learning content is added.</p>
+      <p className="subject-intro">Science 1 and Science 2 are ready. Other subjects will open when their learning content is added.</p>
       <div className="subject-grid">
         {subjects.map((subject, index) => (
           <SubjectCard
@@ -6672,25 +6737,25 @@ function Overview({ chapter, openSection }) {
   </>
 }
 
-function DashboardPage({ openChapter, progress, completed }) {
+function DashboardPage({ chapters, openChapter, progress, completed }) {
   return <div className="content">
     <PageHeading eyebrow="YOUR LEARNING" title="Dashboard" text="Keep building momentum, one concept at a time." />
     <div className="stats-grid">
-      <Stat label="Chapters completed" value={completed} total="/ 10" />
-      <Stat label="Book progress" value={completed * 10} total="%" />
-      <Stat label="Source chapters" value="10" total="" />
+      <Stat label="Chapters completed" value={completed} total={`/ ${chapters.length}`} />
+      <Stat label="Book progress" value={Math.round(completed / chapters.length * 100)} total="%" />
+      <Stat label="Source chapters" value={chapters.length} total="" />
       <Stat label="Revision ready" value={completed} total="" />
     </div>
     <section className="dashboard-grid">
       <div className="panel progress-panel">
         <div className="panel-head"><div><span className="eyebrow">COURSE</span><h3>Learning progress</h3></div></div>
-        {curriculum.chapters.map(c => <button key={c.id} className="progress-row" onClick={() => openChapter(c.id)}>
+        {chapters.map(c => <button key={c.id} className="progress-row" onClick={() => openChapter(c.id)}>
           <span>{String(c.number).padStart(2, '0')}</span><b>{c.title}</b><div className="track"><div style={{ width: progress[c.id] ? '100%' : '8%' }} /></div><small>{progress[c.id] ? 'Completed' : 'Start'}</small>
         </button>)}
       </div>
       <div className="panel streak-panel">
         <span className="eyebrow">TODAY’S GOAL</span><h3>Build consistency</h3>
-        <div className="progress-ring" style={{ '--pct': `${completed * 10}%` }}><span>{completed}<small>/10</small></span></div>
+        <div className="progress-ring" style={{ '--pct': `${completed / chapters.length * 100}%` }}><span>{completed}<small>/{chapters.length}</small></span></div>
         <p>Complete chapters to increase your course progress.</p>
       </div>
     </section>
@@ -6752,7 +6817,7 @@ function TeacherPage() {
       subjectId: subjectFilter === 'all' ? undefined : subjectFilter,
       subjectName: selectedSubject?.name,
       materials: [...materials, ...builtInTeacherMaterials],
-      chapters: curriculum.chapters,
+      chapters: [...curriculum.chapters, ...science2Chapters],
       mode,
     })
     setMessages(m => [...m, { role: 'user', text: question }, { role: 'assistant', text: answer }])
@@ -7016,14 +7081,23 @@ function QuestionBankPage({ chapter, openChapter }) {
   </div>
 }
 
-function RevisionPage({ openChapter }) {
+function RevisionPage({ chapters, openChapter }) {
+  const [language, setLanguage] = useState('English')
   return <div className="content">
     <PageHeading eyebrow="QUICK REVISION" title="Revision Notes" text="Review the key objectives for all ten chapters." />
+    <label className="science2-quiz-language">
+      <Languages size={16} />
+      <span>Revision language</span>
+      <select value={language} onChange={event => setLanguage(event.target.value)} aria-label="Revision language">
+        <option>English</option>
+        <option>Hindi</option>
+      </select>
+    </label>
     <div className="revision-grid">
-      {curriculum.chapters.map(c => <article key={c.id} className="revision-card">
+      {chapters.map(c => <article key={c.id} className="revision-card">
         <span style={{ color: c.accent }}>CHAPTER {String(c.number).padStart(2, '0')}</span>
-        <h3>{c.title}</h3>
-        <ul>{c.objectives.slice(0, 3).map(o => <li key={o}><Check size={14} /> {o}</li>)}</ul>
+        <h3>{language === 'Hindi' ? c.titleHindi || c.title : c.title}</h3>
+        <ul>{(language === 'Hindi' ? c.objectivesHindi || c.objectives : c.objectives).slice(0, 3).map(o => <li key={o}><Check size={14} /> {o}</li>)}</ul>
         <button onClick={() => openChapter(c.id)}>Open revision <ChevronRight size={15} /></button>
       </article>)}
     </div>

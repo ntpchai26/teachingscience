@@ -301,3 +301,39 @@ html body .visual-book .hand-note{transform:none;font-style:normal}
 @media(max-width:700px){.topbar{height:62px}.global-search kbd,.continue-button{display:none}.global-search{width:auto;flex:1}.top-actions{margin-left:8px}.content{padding:24px 16px 50px}.hero{grid-template-columns:1fr;min-height:430px}.hero>div:first-child{padding:38px 28px}.hero-visual{position:absolute;inset:auto 0 0 0;height:180px;opacity:.65}.atom-core{top:38px;width:90px;height:90px}.orbit{opacity:.8}.floating-card{display:none}.chapter-grid,.revision-grid{grid-template-columns:1fr}.section-head{height:78px}.chapter-layout{display:block}.chapter-sidebar{min-height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px}.chapter-pages{display:flex;overflow-x:auto;max-height:none}.chapter-pages button{width:120px;flex:none}.lesson{padding:28px 18px}.lesson>h1{font-size:28px}.stats-grid{grid-template-columns:1fr 1fr}.dashboard-grid{grid-template-columns:1fr}.progress-row{grid-template-columns:32px 1fr 70px}.progress-row small{display:none}.chat-panel{height:590px}.lab-layout{height:auto;display:grid;grid-template-columns:1fr}.lab-tabs{border-right:0;border-bottom:1px solid var(--line);display:flex}.lab-tabs button{height:48px}.lab-stage{height:430px}.lab-controls{border-left:0;border-top:1px solid var(--line)}.model-wrap{height:360px}.orbit-model{transform:scale(.75)}.heat-model{grid-template-columns:100px 80px 100px}.quiz-layout{grid-template-columns:1fr}.quiz-info{height:auto}.question-bank-tools{grid-template-columns:1fr}.question-filters{overflow-x:auto;flex-wrap:nowrap}.question-filters button{flex:none}.question-bank-count{white-space:normal}.bank-question summary{align-items:flex-start;padding:12px 10px;gap:9px}.bank-solution{padding:12px}.row-pages{display:none}.library-tools{margin-top:10px}.inline-search input{width:180px}.pdf-panel iframe{height:500px}}
 @media(max-width:700px){.reader-progress-card{padding:13px}.reader-page-details{gap:7px}.reader-page-details span{font-size:10px}.reader-content .uploaded-source-text{padding:18px 16px;font-size:14px;line-height:1.8}}
 @media(max-width:700px){.teacher-subject-select{align-items:stretch;flex-direction:column;gap:7px}.teacher-subject-select select{width:100%;min-width:0}}
+.science2-language,.science2-quiz-language{display:flex;align-items:center;gap:8px;color:#778196;font-size:10px}
+.science2-language{flex-wrap:wrap;margin:0 0 12px}
+.science2-language select,.science2-quiz-language select{height:32px;border:1px solid var(--line);border-radius:7px;background:#fff;color:#59657a;padding:0 8px;font-size:10px}
+.science2-quiz-language{justify-content:flex-end;margin:0 0 14px}
+.science2-visual .visual-top{margin-bottom:20px}
+.science2-visual>h1,.science2-concepts>h1,.science2-overview>h1,.science2-learn>h1{font-size:30px;line-height:1.25;margin:18px 0 10px}
+.science2-visual-intro{color:#7b8599;font-size:12px;line-height:1.7}
+.science2-flow{display:flex;align-items:stretch;justify-content:center;gap:8px;margin:26px 0}
+.science2-flow-item{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.science2-flow-step{position:relative;display:grid;place-items:center;min-height:110px;width:100%;border:1px solid #e6e2fb;border-radius:12px;background:linear-gradient(145deg,#faf9ff,#f1efff);padding:16px 12px;text-align:center;color:#5147a7;font-size:13px;font-weight:700;line-height:1.5}
+.science2-flow-step small{position:absolute;top:8px;left:9px;color:#998fe0;font-size:9px}
+.science2-flow-arrow{flex:none;color:#a49bd7}
+.science2-explanation,.science2-check{border:1px solid var(--line);border-radius:11px;background:#fff;padding:16px;margin-top:12px}
+.science2-explanation p,.science2-check p{color:#5d687c;font-size:13px;line-height:1.8}
+.science2-check{background:#fbfbff}
+.science2-check>b{color:#6557c8;font-size:10px;letter-spacing:.7px;text-transform:uppercase}
+.science2-check p{margin:8px 0}
+.science2-answer{display:flex;align-items:flex-start;gap:6px;color:#287a5b!important;font-weight:700}
+.science2-concept-card{margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px}
+.science2-concept-card summary{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:13px;font-weight:700;color:#354156}
+.science2-concept-card summary span{width:28px;height:28px;display:grid;place-items:center;border-radius:7px;background:#efeffb;color:#6254c5;font-size:10px}
+.science2-concept-card p{margin:12px 0 0 40px;color:#657187;font-size:12px;line-height:1.75}
+.science2-pdf-inline{margin-top:22px}
+.science2-pdf-inline h2{font-size:15px;margin-bottom:10px}
+.science2-pdf-inline iframe{width:100%;height:600px;border:1px solid var(--line);border-radius:10px}
+.science2-activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.science2-activity-card{padding:18px}
+.science2-activity-card h2{font-size:16px;margin:8px 0 12px}
+.science2-activity-card details{border-top:1px solid var(--line);padding:10px 0}
+.science2-activity-card summary{cursor:pointer;color:#4b5870;font-size:12px;font-weight:700}
+.science2-activity-card details p{color:#68758a;font-size:11px;line-height:1.7}
+.science2-activity-card>.secondary{margin-top:10px}
+[data-theme="dark"] .science2-language select,[data-theme="dark"] .science2-quiz-language select,[data-theme="dark"] .science2-explanation,[data-theme="dark"] .science2-check,[data-theme="dark"] .science2-concept-card,[data-theme="dark"] .science2-activity-card{background:#202735;border-color:#30394a;color:#dce3ef}
+[data-theme="dark"] .science2-flow-step{background:#282638;border-color:#3a3654;color:#d5d0ff}
+[data-theme="dark"] .science2-concept-card summary,[data-theme="dark"] .science2-explanation p,[data-theme="dark"] .science2-check p,[data-theme="dark"] .science2-activity-card summary,[data-theme="dark"] .science2-activity-card details p{color:#ccd4e2}
+@media(max-width:700px){.science2-flow{flex-direction:column;align-items:stretch}.science2-flow-item{flex-direction:column}.science2-flow-step{min-height:74px}.science2-flow-arrow{transform:rotate(90deg)}.science2-activity-grid{grid-template-columns:1fr}.science2-visual>h1,.science2-concepts>h1,.science2-overview>h1,.science2-learn>h1{font-size:25px}.science2-pdf-inline iframe{height:480px}.science2-quiz-language{justify-content:flex-start}}
