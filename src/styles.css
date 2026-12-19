@@ -133,6 +133,12 @@ main { margin-left: 236px; min-height: 100vh; }
 .admin-login label,.admin-upload label,.admin-draft-picker label,.admin-page-head label{display:grid;gap:7px;color:#58657a;font-size:11px;font-weight:700}
 .admin-login input,.admin-upload select,.admin-upload input,.admin-draft-picker select,.admin-page-head select,.admin-page-review textarea{width:100%;border:1px solid #dfe4ee;border-radius:8px;background:#fff;color:#354156;padding:10px;font-size:12px}
 .admin-login input:focus,.admin-upload select:focus,.admin-draft-picker select:focus,.admin-page-head select:focus,.admin-page-review textarea:focus{outline:2px solid #dedaf9;border-color:#8578df}
+.password-field{position:relative;display:flex;align-items:center}
+.admin-login .password-field input{padding-right:42px}
+.password-visibility-toggle{position:absolute;right:4px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:6px;background:transparent;color:#7d889a}
+.password-visibility-toggle:hover,.password-visibility-toggle:focus-visible{background:#f1f0fc;color:#6254c5}
+.password-visibility-toggle:focus-visible{outline:2px solid #8578df}
+.password-visibility-toggle svg{width:17px;height:17px}
 .admin-upload{padding:20px;display:grid;gap:15px}
 .admin-upload input[type="file"]{padding:8px}
 .admin-upload .primary{justify-self:start}
