@@ -13,6 +13,8 @@ npm run dev:vercel
 
 `npm run dev:vercel` runs the Vercel development server so the frontend and `/api` functions are served together. `npm run dev` starts Vite only; authentication and other API-backed features will not work with that command.
 
+See [HELPING_COMMANDS.md](./HELPING_COMMANDS.md) for the Git commands to publish updates from this fork and open a pull request to the original repository.
+
 ## Production build
 
 ```bash
