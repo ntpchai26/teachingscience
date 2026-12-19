@@ -8,6 +8,7 @@ import {
 import curriculum from './curriculum.json'
 import contentSections from './contentSections.json'
 import formulaLibrary from './formulas.json'
+import { gravitationHindiPages, gravitationText } from './gravitationHindi'
 import gravitationQuestions from './gravitationQuestions'
 import { getTeacherAnswer } from './teacherKnowledge.mjs'
 import subjects from './subjects'
@@ -5924,6 +5925,39 @@ function ElectricDiagram({ kind, values = electricDefaults, metrics = getElectri
   )
 }
 
+function LearningHint({ as: Element = 'span', language, explanation, children, className = '' }) {
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [pinned, setPinned] = useState(false)
+  const visible = hovered || focused || pinned
+
+  function togglePinned(event) {
+    if (event.type === 'keydown') {
+      if (event.key !== 'Enter' && event.key !== ' ') return
+      event.preventDefault()
+    }
+    setPinned(value => !value)
+  }
+
+  return <Element
+    className={`learning-hint ${className}`.trim()}
+    role="button"
+    tabIndex={0}
+    aria-expanded={visible}
+    onMouseEnter={() => setHovered(true)}
+    onMouseLeave={() => setHovered(false)}
+    onFocus={() => setFocused(true)}
+    onBlur={() => setFocused(false)}
+    onClick={togglePinned}
+    onKeyDown={togglePinned}
+  >
+    {children}
+    {visible && <span className="learning-hint-popover" role="tooltip">
+      {language === 'Hindi' ? 'समझें: ' : 'Learn: '}{explanation}
+    </span>}
+  </Element>
+}
+
 function GravitationVisualPages() {
   const [page, setPage] = useState(0)
   const [language, setLanguage] = useState('English')
@@ -5938,6 +5972,7 @@ function GravitationVisualPages() {
       body: 'Gravitation is the invisible pull between every pair of objects. Earth pulls us down, and we also pull Earth.',
       kind: 'apple',
       points: ['Every object attracts every other object.', 'More mass creates a stronger pull.', 'Greater distance creates a weaker pull.', 'Example: an apple falls toward Earth.'],
+      explanation: 'Every object with mass attracts other objects. Earth’s large mass makes its pull easy to notice.',
       formula: 'F = Gm₁m₂/r²',
     },
     {
@@ -5946,6 +5981,7 @@ function GravitationVisualPages() {
       body: 'A force can start motion, stop motion, speed it up or change its direction.',
       kind: 'motion',
       points: ['A moving object continues unless a force acts.', 'A force can change speed.', 'A force can also change direction.', 'Example: brakes slow a bicycle.'],
+      explanation: 'A net force changes motion. For the same mass, a stronger force creates more acceleration.',
       formula: 'F = ma',
     },
     {
@@ -5954,6 +5990,7 @@ function GravitationVisualPages() {
       body: 'An inward force keeps an object moving along a circular path. It is called centripetal force.',
       kind: 'orbit',
       points: ['The force always points toward the centre.', 'Release the string and the stone travels straight.', 'Earth’s gravity acts as centripetal force for the Moon.', 'Example: a stone tied to a string.'],
+      explanation: 'An object naturally moves forward, but a continuous inward force bends its path into a circle.',
       formula: 'F = mv²/r',
     },
     {
@@ -5962,6 +5999,7 @@ function GravitationVisualPages() {
       body: 'Johannes Kepler found three patterns that describe every planet’s journey around the Sun.',
       kind: 'kepler',
       points: ['1st law: planet orbits are ellipses.', '2nd law: equal areas are swept in equal times.', '3rd law: T² is proportional to r³.', 'Example: Earth follows an almost circular ellipse.'],
+      explanation: 'Kepler’s laws connect a planet’s orbit and speed with its distance from the Sun.',
       formula: 'T²/r³ = constant',
     },
     {
@@ -5970,6 +6008,7 @@ function GravitationVisualPages() {
       body: 'Gravity depends on both masses and the square of the distance between their centres.',
       kind: 'formula',
       points: ['Double one mass → force doubles.', 'Double the distance → force becomes one-fourth.', 'G is the universal gravitational constant.', 'Example: Mahendra and Virat attract each other.'],
+      explanation: 'The force grows with either mass, but drops quickly as the distance between objects increases.',
       formula: 'F = Gm₁m₂/r²',
     },
     {
@@ -5978,6 +6017,7 @@ function GravitationVisualPages() {
       body: 'Near Earth, gravity gives every falling object the same downward acceleration.',
       kind: 'acceleration',
       points: ['The value near Earth is about g = 9.8 m/s².', 'Speed increases by about 9.8 m/s each second.', 'Air resistance can make real objects fall differently.', 'Example: a stone dropped from a tower.'],
+      explanation: 'Ignoring air resistance, gravity changes a falling object’s speed by about 9.8 m/s every second near Earth.',
       formula: 'F = mg',
     },
     {
@@ -5986,6 +6026,7 @@ function GravitationVisualPages() {
       body: 'Free fall is motion where gravity alone controls the object.',
       kind: 'freefall',
       points: ['Initial velocity may be zero.', 'Weightlessness occurs in free-falling spacecraft.', 'Height alone does not explain weightlessness.', 'Example: v = u + gt.'],
+      explanation: 'In free fall, gravity is the only force controlling the motion; air resistance is ignored.',
       formula: 'v = u + gt',
     },
     {
@@ -5994,6 +6035,7 @@ function GravitationVisualPages() {
       body: 'Escape velocity is the minimum starting speed needed to leave Earth without falling back.',
       kind: 'escape',
       points: ['Earth’s gravity pulls at all heights.', 'A rocket needs enough upward energy.', 'Earth’s escape velocity is about 11.2 km/s.', 'Example: a spacecraft leaving Earth.'],
+      explanation: 'An object launched at escape velocity has enough energy to keep moving away instead of returning to Earth.',
       formula: 'vₑ = √(2GM/R)',
     },
     {
@@ -6002,6 +6044,7 @@ function GravitationVisualPages() {
       body: 'Astronauts and spacecraft fall together around Earth. This shared free fall makes them appear weightless.',
       kind: 'weightless',
       points: ['Gravity is not zero in a spacecraft.', 'At space-station height, g is only slightly less.', 'Objects and spacecraft fall together.', 'Everything appears to float because there is no support force.'],
+      explanation: 'Weightlessness is the feeling of having no support force while you and your spacecraft fall together.',
       formula: 'Apparent weight = 0 in continuous free fall',
     },
     {
@@ -6010,14 +6053,18 @@ function GravitationVisualPages() {
       body: 'The Moon’s gravity pulls sea water. The Sun also contributes; coastlines and Earth’s rotation shape the observed pattern.',
       kind: 'tides',
       points: ['Water beneath the Moon bulges upward.', 'A high tide occurs near the Moon-facing coast.', 'Low tides occur at roughly right angles.', 'Coastlines make exact tide times and heights differ.'],
+      explanation: 'The Moon’s and Sun’s gravity shift ocean water. Earth’s rotation and coastline shape when local tides occur.',
       formula: 'Moon position + Sun position + rotation',
     },
   ]
   const current = pages[page]
+  const localized = language === 'Hindi'
+    ? { ...current, ...gravitationHindiPages[current.kind] }
+    : current
   const speak = () => {
     if (!('speechSynthesis' in window)) return
     window.speechSynthesis.cancel()
-    const utterance = new SpeechSynthesisUtterance(`${current.title}. ${current.body}`)
+    const utterance = new SpeechSynthesisUtterance(`${localized.title}. ${localized.body}`)
     utterance.lang = language === 'Hindi' ? 'hi-IN' : 'en-IN'
     utterance.rate = 0.82
     window.speechSynthesis.speak(utterance)
@@ -6034,59 +6081,61 @@ function GravitationVisualPages() {
   return (
     <div className="visual-book">
       <div className="visual-top">
-        <span>{current.label}</span>
+        <span>{localized.label}</span>
         <div>{page + 1} / {pages.length}</div>
       </div>
-      <h1>{current.title}</h1>
+      <LearningHint as="h1" language={language} explanation={localized.explanation || current.explanation}>{localized.title}</LearningHint>
       <div className="kid-tools">
-        <button onClick={speak} className="listen-button">🔊 Listen</button>
-        <div className="language-toggle" aria-label="Language">
-          {['English', 'Hindi'].map(l => <button key={l} className={language === l ? 'active' : ''} onClick={() => setLanguage(l)}>{l}</button>)}
+        <button onClick={speak} className="listen-button">🔊 {gravitationText('Listen', language)}</button>
+        <div className="language-toggle" aria-label={language === 'Hindi' ? 'भाषा' : 'Language'}>
+          {['English', 'Hindi'].map(l => <button key={l} className={language === l ? 'active' : ''} onClick={() => setLanguage(l)}>{gravitationText(l, language)}</button>)}
         </div>
-        <div className="star-count">⭐ {Object.keys(stars).length} stars</div>
+        <div className="star-count">⭐ {Object.keys(stars).length} {gravitationText('stars', language)}</div>
       </div>
       <div className="visual-slide">
-        <div className="visual-art">
-          {current.kind === 'apple' && <AppleDiagram />}
-          {current.kind === 'motion' && <MotionDiagram />}
-          {current.kind === 'orbit' && <OrbitDiagram />}
-          {current.kind === 'kepler' && <KeplerDiagram />}
-          {current.kind === 'formula' && <FormulaDiagram />}
-          {current.kind === 'derivation' && <DerivationDiagram />}
-          {current.kind === 'acceleration' && <AccelerationDiagram />}
-          {current.kind === 'freefall' && <FreeFallDiagram />}
-          {current.kind === 'escape' && <EscapeDiagram />}
-          {current.kind === 'weightless' && <WeightlessDiagram />}
-          {current.kind === 'tides' && <TidesDiagram />}
-        </div>
+        <LearningHint as="div" className="visual-art" language={language} explanation={localized.explanation || current.explanation}>
+          {current.kind === 'apple' && <AppleDiagram language={language} />}
+          {current.kind === 'motion' && <MotionDiagram language={language} />}
+          {current.kind === 'orbit' && <OrbitDiagram language={language} />}
+          {current.kind === 'kepler' && <KeplerDiagram language={language} />}
+          {current.kind === 'formula' && <FormulaDiagram language={language} />}
+          {current.kind === 'derivation' && <DerivationDiagram language={language} />}
+          {current.kind === 'acceleration' && <AccelerationDiagram language={language} />}
+          {current.kind === 'freefall' && <FreeFallDiagram language={language} />}
+          {current.kind === 'escape' && <EscapeDiagram language={language} />}
+          {current.kind === 'weightless' && <WeightlessDiagram language={language} />}
+          {current.kind === 'tides' && <TidesDiagram language={language} />}
+        </LearningHint>
         <aside className="visual-caption">
-          <span className="hand-note">Let us understand!</span>
-          <p>{current.body}</p>
-          <ul>{current.points.map(point => <li key={point}>{point}</li>)}</ul>
-          <div className="picture-formula"><b>Formula / rule</b><code>{current.formula}</code></div>
+          <span className="hand-note">{gravitationText('Let us understand!', language)}</span>
+          <LearningHint as="p" language={language} explanation={localized.explanation || current.explanation}>{localized.body}</LearningHint>
+          <ul>{localized.points.map(point => <LearningHint as="li" language={language} explanation={localized.explanation || current.explanation} key={point}>{point}</LearningHint>)}</ul>
+          <LearningHint as="div" className="picture-formula" language={language} explanation={localized.explanation || current.explanation}>
+            <b>{localized.formulaLabel || gravitationText('Formula / rule', language)}</b><code>{localized.formula}</code>
+          </LearningHint>
         </aside>
       </div>
-      <GravitationConceptSimulation kind={current.kind} />
+      <GravitationConceptSimulation kind={current.kind} language={language} />
       <div className="mini-check">
         <div className="mini-mascot">🧑‍🔬</div>
         <div className="mini-question">
-          <span>QUICK CHECK · GRAVITATION PAGE {page + 1}</span>
-          <b>Can you explain this main idea in your own words?</b>
-          <button className="mini-self-check" onClick={earnStar}>{miniAnswered ? '⭐ Star earned — great work!' : 'I explained it — give me a star'}</button>
+          <span>{gravitationText('QUICK CHECK · GRAVITATION PAGE', language)} {page + 1}</span>
+          <b>{gravitationText('Can you explain this main idea in your own words?', language)}</b>
+          <button className="mini-self-check" onClick={earnStar}>{miniAnswered ? gravitationText('⭐ Star earned — great work!', language) : gravitationText('I explained it — give me a star', language)}</button>
         </div>
       </div>
       <div className="visual-nav">
-        <button className="secondary" disabled={page === 0} onClick={() => { setMiniAnswered(false); setPage(v => v - 1) }}>← Previous page</button>
+        <button className="secondary" disabled={page === 0} onClick={() => { setMiniAnswered(false); setPage(v => v - 1) }}>{gravitationText('← Previous page', language)}</button>
         <div className="page-dots">
-          {pages.map((_, i) => <button key={i} aria-label={`Open page ${i + 1}`} className={i === page ? 'active' : ''} onClick={() => setPage(i)} />)}
+          {pages.map((_, i) => <button key={i} aria-label={`${language === 'Hindi' ? 'पृष्ठ खोलें' : 'Open page'} ${i + 1}`} className={i === page ? 'active' : ''} onClick={() => setPage(i)} />)}
         </div>
-        <button className="primary" disabled={page === pages.length - 1} onClick={() => { setMiniAnswered(false); setPage(v => v + 1) }}>Next page →</button>
+        <button className="primary" disabled={page === pages.length - 1} onClick={() => { setMiniAnswered(false); setPage(v => v + 1) }}>{gravitationText('Next page →', language)}</button>
       </div>
     </div>
   )
 }
 
-function GravitationConceptSimulation({ kind }) {
+function GravitationConceptSimulation({ kind, language }) {
   const [params, setParams] = useState({
     mass1: 75, mass2: 80, distance: 1,
     force: 10, mass: 2, speed: 7.8, radius: 7,
@@ -6104,6 +6153,7 @@ function GravitationConceptSimulation({ kind }) {
   }, [kind])
 
   const set = (name, value) => setParams(p => ({ ...p, [name]: Number(value) }))
+  const localize = text => gravitationText(text, language)
   const G = 6.67e-11
   const acceleration = params.force / params.mass
   const gravitationalForce = G * params.mass1 * params.mass2 / (params.distance * params.distance)
@@ -6137,243 +6187,243 @@ function GravitationConceptSimulation({ kind }) {
   return (
     <section className="concept-simulation">
       <div className="simulation-head">
-        <div><span>TRY THIS CONCEPT</span><h3>{config.title}</h3></div>
-        <button className="simulation-badge" onClick={() => setParams(p => ({ ...p }))}>CHAPTER 1</button>
+        <div><span>{localize('TRY THIS CONCEPT')}</span><h3>{localize(config.title)}</h3></div>
+        <button className="simulation-badge" onClick={() => setParams(p => ({ ...p }))}>{localize('CHAPTER 1')}</button>
       </div>
       <div className="simulation-stage">
         {kind === 'motion' ? (
-          <svg viewBox="0 0 620 220" role="img" aria-label="Force and acceleration model">
+          <svg viewBox="0 0 620 220" role="img" aria-label={localize('Force and acceleration model')}>
             <rect x="80" y="115" width={80 + params.mass * 18} height="55" rx="10" fill="#86b6dc" stroke="#4d719e" strokeWidth="4" />
             <path d={`M${170 + params.mass * 18} 142H${260 + params.force * 10}`} fill="none" stroke="#6758c9" strokeWidth="7" markerEnd="url(#gravity-arrow)" />
             <text x="310" y="45" textAnchor="middle" className="svg-formula">F = ma → a = F/m</text>
-            <text x="310" y="205" textAnchor="middle" className="svg-small">Force {params.force} N · mass {params.mass} kg · acceleration {acceleration.toFixed(2)} m/s²</text>
+            <text x="310" y="205" textAnchor="middle" className="svg-small">{localize('Force')} {params.force} N · {localize('mass')} {params.mass} kg · {localize('acceleration')} {acceleration.toFixed(2)} m/s²</text>
             <defs><marker id="gravity-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6758c9" /></marker></defs>
           </svg>
         ) : kind === 'orbit' ? (
-          <svg viewBox="0 0 620 220" role="img" aria-label="Centripetal orbit model">
+          <svg viewBox="0 0 620 220" role="img" aria-label={localize('Centripetal orbit model')}>
             <circle cx="310" cy="110" r="76" fill="none" stroke="#9aa2bc" strokeWidth="3" strokeDasharray="8 7" />
             <circle cx="310" cy="110" r="28" fill="#75a9db" stroke="#4b719d" strokeWidth="4" />
             <circle cx={310 + 76 * Math.cos(params.speed / 12)} cy={110 + 76 * Math.sin(params.speed / 12)} r="16" fill="#e2b45a" stroke="#9d7a31" strokeWidth="3" />
             <path d={`M${310 + 76 * Math.cos(params.speed / 12)} ${110 + 76 * Math.sin(params.speed / 12)}L310 110`} stroke="#6758c9" strokeWidth="4" markerEnd="url(#gravity-arrow)" />
-            <text x="310" y="205" textAnchor="middle" className="svg-small">speed {params.speed} km/s · radius {params.radius} Earth radii</text>
+            <text x="310" y="205" textAnchor="middle" className="svg-small">{localize('speed')} {params.speed} km/s · {localize('radius')} {params.radius} {language === 'Hindi' ? 'पृथ्वी की त्रिज्या' : 'Earth radii'}</text>
             <defs><marker id="gravity-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6758c9" /></marker></defs>
           </svg>
         ) : kind === 'kepler' ? (
-          <svg viewBox="0 0 620 220" role="img" aria-label="Kepler third law model">
+          <svg viewBox="0 0 620 220" role="img" aria-label={localize('Kepler third law model')}>
             <ellipse cx="310" cy="110" rx={75 + params.orbitRadius * 28} ry={55 + params.orbitRadius * 8} fill="#f7f4e8" stroke="#6c78a3" strokeWidth="4" />
             <circle cx="230" cy="110" r="16" fill="#f2c94c" />
             <circle cx={310 + 75 + params.orbitRadius * 28} cy="110" r="12" fill="#75a9db" />
-            <text x="310" y="205" textAnchor="middle" className="svg-small">r = {params.orbitRadius.toFixed(1)} AU · T = {keplerYear.toFixed(2)} Earth years</text>
+            <text x="310" y="205" textAnchor="middle" className="svg-small">r = {params.orbitRadius.toFixed(1)} AU · T = {keplerYear.toFixed(2)} {language === 'Hindi' ? 'पृथ्वी वर्ष' : 'Earth years'}</text>
           </svg>
         ) : kind === 'apple' ? (
-          <svg viewBox="0 0 620 220" role="img" aria-label="Gravitation and weight model">
+          <svg viewBox="0 0 620 220" role="img" aria-label={localize('Gravitation and weight model')}>
             <circle cx="310" cy="175" r="48" fill="#75a9db" stroke="#4b719d" strokeWidth="4" />
             <circle cx="310" cy={45 + params.height / 100} r="16" fill="#df6262" stroke="#9c4141" strokeWidth="3" />
             <path d={`M310 ${65 + params.height / 100}V145`} stroke="#6758c9" strokeWidth="5" markerEnd="url(#gravity-arrow)" />
-            <text x="310" y="205" textAnchor="middle" className="svg-small">height {params.height} m · g {gAtAppleHeight.toFixed(3)} m/s² · weight {objectWeight.toFixed(2)} N</text>
+            <text x="310" y="205" textAnchor="middle" className="svg-small">{localize('height')} {params.height} m · g {gAtAppleHeight.toFixed(3)} m/s² · {localize('weight')} {objectWeight.toFixed(2)} N</text>
             <defs><marker id="gravity-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6758c9" /></marker></defs>
           </svg>
         ) : kind === 'formula' ? (
-          <svg viewBox="0 0 620 220" role="img" aria-label="Universal gravitation force calculator">
+          <svg viewBox="0 0 620 220" role="img" aria-label={localize('Universal gravitation force calculator')}>
             <circle cx="145" cy="110" r={28 + params.mass1 / 8} fill="#77a3d1" stroke="#4d719e" strokeWidth="4" />
             <circle cx="475" cy="110" r={28 + params.mass2 / 8} fill="#86bd98" stroke="#558c66" strokeWidth="4" />
             <path d="M185 110H435" stroke="#6758c9" strokeWidth="5" strokeDasharray="8 6" />
             <text x="310" y="44" textAnchor="middle" className="svg-formula">F = Gm₁m₂/r²</text>
-            <text x="310" y="92" textAnchor="middle" className="svg-small">distance {params.distance} m</text>
-            <text x="310" y="205" textAnchor="middle" className="svg-small">Force = {gravitationalForce.toExponential(3)} N</text>
+            <text x="310" y="92" textAnchor="middle" className="svg-small">{localize('distance')} {params.distance} m</text>
+            <text x="310" y="205" textAnchor="middle" className="svg-small">{localize('Force')} = {gravitationalForce.toExponential(3)} N</text>
           </svg>
         ) : kind === 'acceleration' ? (
-          <svg viewBox="0 0 620 220" role="img" aria-label="Acceleration due to gravity model">
+          <svg viewBox="0 0 620 220" role="img" aria-label={language === 'Hindi' ? 'गुरुत्वजनित त्वरण का मॉडल' : 'Acceleration due to gravity model'}>
             <circle cx="310" cy={55 + params.fallTime * 20} r="22" fill="#df6262" stroke="#9c4141" strokeWidth="4" />
             <path d="M310 75V180" stroke="#6758c9" strokeWidth="5" markerEnd="url(#gravity-arrow)" />
             <text x="310" y="205" textAnchor="middle" className="svg-small">t = {params.fallTime} s · v = {(9.8 * params.fallTime).toFixed(1)} m/s · g = 9.8 m/s²</text>
             <defs><marker id="gravity-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6758c9" /></marker></defs>
           </svg>
         ) : kind === 'freefall' ? (
-          <svg viewBox="0 0 620 220" role="img" aria-label="Free-fall model">
+          <svg viewBox="0 0 620 220" role="img" aria-label={localize('Free-fall model')}>
             <line x1="310" y1="30" x2="310" y2="180" stroke="#b7becd" strokeWidth="3" strokeDasharray="8 7" />
             {[0,1,2,3,4].map(n => <circle key={n} cx="310" cy={35 + n * 28} r="10" fill={n <= params.fallTime * 2 ? '#df6262' : '#dde2ea'} />)}
-            <text x="310" y="205" textAnchor="middle" className="svg-small">time {params.fallTime} s · distance {fallDistance.toFixed(1)} m · speed {fallVelocity.toFixed(1)} m/s</text>
+            <text x="310" y="205" textAnchor="middle" className="svg-small">{localize('time')} {params.fallTime} s · {localize('distance')} {fallDistance.toFixed(1)} m · {localize('speed')} {fallVelocity.toFixed(1)} m/s</text>
           </svg>
         ) : kind === 'escape' ? (
-          <svg viewBox="0 0 620 220" role="img" aria-label="Escape velocity model">
+          <svg viewBox="0 0 620 220" role="img" aria-label={localize('Escape velocity model')}>
             <circle cx="310" cy="175" r="70" fill="#75a9db" stroke="#4b719d" strokeWidth="4" />
             <path d="M310 105Q310 45 450 35" fill="none" stroke={params.escapeSpeed >= 11.2 ? '#4b9e70' : '#dc665d'} strokeWidth="6" markerEnd="url(#gravity-arrow)" />
-            <text x="310" y="205" textAnchor="middle" className="svg-small">{params.escapeSpeed >= 11.2 ? 'Escapes Earth' : 'Falls back'} · speed {params.escapeSpeed} km/s · threshold 11.2 km/s</text>
+            <text x="310" y="205" textAnchor="middle" className="svg-small">{localize(params.escapeSpeed >= 11.2 ? 'Escapes Earth' : 'Falls back')} · {localize('speed')} {params.escapeSpeed} km/s · {language === 'Hindi' ? 'सीमा' : 'threshold'} 11.2 km/s</text>
             <defs><marker id="gravity-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6758c9" /></marker></defs>
           </svg>
         ) : kind === 'weightless' ? (
-          <svg viewBox="0 0 620 220" role="img" aria-label="Weightlessness at orbital altitude">
+          <svg viewBox="0 0 620 220" role="img" aria-label={localize('Weightlessness at orbital altitude')}>
             <circle cx="310" cy="155" r="55" fill="#75a9db" stroke="#4b719d" strokeWidth="4" />
             <circle cx="310" cy="155" r="92" fill="none" stroke="#9aa2bc" strokeWidth="3" strokeDasharray="8 7" />
             <circle cx={310 + 92 * Math.cos(params.altitude / 150)} cy={155 + 92 * Math.sin(params.altitude / 150)} r="12" fill="#edf0f6" />
-            <text x="310" y="205" textAnchor="middle" className="svg-small">altitude {params.altitude} km · g ≈ {gAtAltitude.toFixed(2)} m/s² · orbital speed ≈ {orbitalSpeed.toFixed(2)} km/s</text>
+            <text x="310" y="205" textAnchor="middle" className="svg-small">{language === 'Hindi' ? 'ऊँचाई' : 'altitude'} {params.altitude} km · g ≈ {gAtAltitude.toFixed(2)} m/s² · {language === 'Hindi' ? 'कक्षीय वेग' : 'orbital speed'} ≈ {orbitalSpeed.toFixed(2)} km/s</text>
           </svg>
         ) : kind === 'tides' ? (
-          <svg viewBox="0 0 620 220" role="img" aria-label="Moon tide model">
+          <svg viewBox="0 0 620 220" role="img" aria-label={localize('Moon tide model')}>
             <circle cx="310" cy="110" r="68" fill="#75b4dd" stroke="#4b719d" strokeWidth="4" />
             <ellipse cx="310" cy="110" rx="82" ry="56" fill="none" stroke="#b8dbea" strokeWidth="14" />
             <circle cx={310 + 125 * Math.cos(params.moonAngle * Math.PI / 180)} cy={110 + 125 * Math.sin(params.moonAngle * Math.PI / 180)} r="18" fill="#e3e6ec" stroke="#7d8799" strokeWidth="3" />
-            <text x="310" y="205" textAnchor="middle" className="svg-small">Moon angle {params.moonAngle}° · high tide near Moon · low tide near 90°</text>
+            <text x="310" y="205" textAnchor="middle" className="svg-small">{language === 'Hindi' ? 'चंद्रमा का कोण' : 'Moon angle'} {params.moonAngle}° · {language === 'Hindi' ? 'चंद्रमा के पास उच्च ज्वार · 90° के पास निम्न ज्वार' : 'high tide near Moon · low tide near 90°'}</text>
           </svg>
         ) : (
-          <svg viewBox="0 0 620 220" role="img" aria-label="Universal gravitation pull model">
+          <svg viewBox="0 0 620 220" role="img" aria-label={localize('Universal gravitation pull model')}>
             <circle cx="310" cy="110" r="55" fill="#75a9db" stroke="#4b719d" strokeWidth="4" />
             <circle cx="310" cy="42" r="18" fill="#df6262" stroke="#9c4141" strokeWidth="3" />
             <path d="M310 65V92" stroke="#6758c9" strokeWidth="6" markerEnd="url(#gravity-arrow)" />
-            <text x="310" y="205" textAnchor="middle" className="svg-small">Earth pulls the object toward its centre</text>
+            <text x="310" y="205" textAnchor="middle" className="svg-small">{localize('Earth pulls the object toward its centre')}</text>
             <defs><marker id="gravity-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6758c9" /></marker></defs>
           </svg>
         )}
       </div>
       <div className="simulation-controls">
         {kind === 'apple' && <>
-          <label><span><b>Object mass</b><em>{params.mass} kg</em></span><input type="range" min="1" max="10" value={params.mass} onChange={e => set('mass', e.target.value)} /></label>
-          <label><span><b>Height above Earth</b><em>{params.height} m</em></span><input type="range" min="0" max="1000" step="10" value={params.height} onChange={e => set('height', e.target.value)} /></label>
-          <p>Weight W = mg. The pull changes little over short heights.</p>
+          <label><span><b>{localize('Object mass')}</b><em>{params.mass} kg</em></span><input type="range" min="1" max="10" value={params.mass} onChange={e => set('mass', e.target.value)} /></label>
+          <label><span><b>{localize('Height above Earth')}</b><em>{params.height} m</em></span><input type="range" min="0" max="1000" step="10" value={params.height} onChange={e => set('height', e.target.value)} /></label>
+          <p>{localize('Weight W = mg. The pull changes little over short heights.')}</p>
         </>}
         {kind === 'formula' && <>
-          <label><span><b>Mass 1</b><em>{params.mass1} kg</em></span><input type="range" min="10" max="150" value={params.mass1} onChange={e => set('mass1', e.target.value)} /></label>
-          <label><span><b>Mass 2</b><em>{params.mass2} kg</em></span><input type="range" min="10" max="150" value={params.mass2} onChange={e => set('mass2', e.target.value)} /></label>
-          <label><span><b>Distance</b><em>{params.distance} m</em></span><input type="range" min="1" max="10" value={params.distance} onChange={e => set('distance', e.target.value)} /></label>
+          <label><span><b>{localize('Mass 1')}</b><em>{params.mass1} kg</em></span><input type="range" min="10" max="150" value={params.mass1} onChange={e => set('mass1', e.target.value)} /></label>
+          <label><span><b>{localize('Mass 2')}</b><em>{params.mass2} kg</em></span><input type="range" min="10" max="150" value={params.mass2} onChange={e => set('mass2', e.target.value)} /></label>
+          <label><span><b>{localize('Distance')}</b><em>{params.distance} m</em></span><input type="range" min="1" max="10" value={params.distance} onChange={e => set('distance', e.target.value)} /></label>
         </>}
         {kind === 'motion' && <>
-          <label><span><b>Applied force</b><em>{params.force} N</em></span><input type="range" min="0" max="50" value={params.force} onChange={e => set('force', e.target.value)} /></label>
-          <label><span><b>Object mass</b><em>{params.mass} kg</em></span><input type="range" min="1" max="10" value={params.mass} onChange={e => set('mass', e.target.value)} /></label>
+          <label><span><b>{localize('Applied force')}</b><em>{params.force} N</em></span><input type="range" min="0" max="50" value={params.force} onChange={e => set('force', e.target.value)} /></label>
+          <label><span><b>{localize('Object mass')}</b><em>{params.mass} kg</em></span><input type="range" min="1" max="10" value={params.mass} onChange={e => set('mass', e.target.value)} /></label>
         </>}
-        {kind === 'orbit' && <label><span><b>Orbital speed</b><em>{params.speed} km/s</em></span><input type="range" min="1" max="12" value={params.speed} onChange={e => set('speed', e.target.value)} /></label>}
-        {kind === 'kepler' && <label><span><b>Mean orbital radius</b><em>{params.orbitRadius.toFixed(1)} AU</em></span><input type="range" min="1" max="10" step="0.1" value={params.orbitRadius} onChange={e => set('orbitRadius', e.target.value)} /></label>}
-        {kind === 'acceleration' && <label><span><b>Fall time</b><em>{params.fallTime} s</em></span><input type="range" min="1" max="5" value={params.fallTime} onChange={e => set('fallTime', e.target.value)} /></label>}
-        {kind === 'freefall' && <><label><span><b>Fall time</b><em>{params.fallTime} s</em></span><input type="range" min="1" max="6" value={params.fallTime} onChange={e => set('fallTime', e.target.value)} /></label><p>Using u = 0: v = gt and s = ½gt²</p></>}
-        {kind === 'escape' && <><label><span><b>Starting speed</b><em>{params.escapeSpeed} km/s</em></span><input type="range" min="5" max="15" step="0.1" value={params.escapeSpeed} onChange={e => set('escapeSpeed', e.target.value)} /></label><p>{params.escapeSpeed >= 11.2 ? 'This is enough to escape Earth.' : 'This is below Earth’s escape velocity.'}</p></>}
-        {kind === 'weightless' && <><label><span><b>Orbital altitude</b><em>{params.altitude} km</em></span><input type="range" min="200" max="2000" step="50" value={params.altitude} onChange={e => set('altitude', e.target.value)} /></label><p>Gravity is not zero; altitude changes g and orbital speed.</p></>}
-        {kind === 'tides' && <><label><span><b>Moon angle</b><em>{params.moonAngle}°</em></span><input type="range" min="0" max="360" step="15" value={params.moonAngle} onChange={e => set('moonAngle', e.target.value)} /></label><p>High tide follows the Moon-facing side; low tide occurs about 90° away.</p></>}
-        {kind === 'apple' && <><label><span><b>Earth’s surface gravity</b><em>{9.8} m/s²</em></span><input type="range" min="1" max="1" value="1" readOnly /></label><p>Earth pulls toward its centre. In the formula G is 6.67 × 10⁻¹¹.</p></>}
+        {kind === 'orbit' && <label><span><b>{localize('Orbital speed')}</b><em>{params.speed} km/s</em></span><input type="range" min="1" max="12" value={params.speed} onChange={e => set('speed', e.target.value)} /></label>}
+        {kind === 'kepler' && <label><span><b>{localize('Mean orbital radius')}</b><em>{params.orbitRadius.toFixed(1)} AU</em></span><input type="range" min="1" max="10" step="0.1" value={params.orbitRadius} onChange={e => set('orbitRadius', e.target.value)} /></label>}
+        {kind === 'acceleration' && <label><span><b>{localize('Fall time')}</b><em>{params.fallTime} s</em></span><input type="range" min="1" max="5" value={params.fallTime} onChange={e => set('fallTime', e.target.value)} /></label>}
+        {kind === 'freefall' && <><label><span><b>{localize('Fall time')}</b><em>{params.fallTime} s</em></span><input type="range" min="1" max="6" value={params.fallTime} onChange={e => set('fallTime', e.target.value)} /></label><p>{localize('Using u = 0: v = gt and s = ½gt²')}</p></>}
+        {kind === 'escape' && <><label><span><b>{localize('Starting speed')}</b><em>{params.escapeSpeed} km/s</em></span><input type="range" min="5" max="15" step="0.1" value={params.escapeSpeed} onChange={e => set('escapeSpeed', e.target.value)} /></label><p>{localize(params.escapeSpeed >= 11.2 ? 'This is enough to escape Earth.' : 'This is below Earth’s escape velocity.')}</p></>}
+        {kind === 'weightless' && <><label><span><b>{localize('Orbital altitude')}</b><em>{params.altitude} km</em></span><input type="range" min="200" max="2000" step="50" value={params.altitude} onChange={e => set('altitude', e.target.value)} /></label><p>{localize('Gravity is not zero; altitude changes g and orbital speed.')}</p></>}
+        {kind === 'tides' && <><label><span><b>{localize('Moon angle')}</b><em>{params.moonAngle}°</em></span><input type="range" min="0" max="360" step="15" value={params.moonAngle} onChange={e => set('moonAngle', e.target.value)} /></label><p>{localize('High tide follows the Moon-facing side; low tide occurs about 90° away.')}</p></>}
+        {kind === 'apple' && <><label><span><b>{localize('Earth’s surface gravity')}</b><em>{9.8} m/s²</em></span><input type="range" min="1" max="1" value="1" readOnly /></label><p>{localize('Earth pulls toward its centre. In the formula G is 6.67 × 10⁻¹¹.')}</p></>}
         <button className="simulation-reset" onClick={() => setParams(p => ({
           ...p,
           mass1:75,mass2:80,distance:1,force:10,mass:2,speed:7.8,radius:7,
           orbitRadius:1,height:20,fallTime:2,escapeSpeed:11.2,altitude:400,moonAngle:0
-        }))}>Reset</button>
+        }))}>{localize('Reset')}</button>
       </div>
     </section>
   )
 }
 
-function MotionDiagram() {
-  return <svg viewBox="0 0 620 360" role="img" aria-label="Force changes motion"><circle cx="130" cy="180" r="38" fill="#df8b55"/><path d="M170 180H430" stroke="#6758c9" strokeWidth="8" markerEnd="url(#arrow)"/><path d="M280 180q80-110 170 0" fill="none" stroke="#56a092" strokeWidth="5" markerEnd="url(#arrow)"/><text x="300" y="70" textAnchor="middle" className="svg-formula">Force changes speed or direction</text><text x="310" y="300" textAnchor="middle" className="svg-small">F = ma · pushes and pulls are forces</text></svg>
+function MotionDiagram({ language }) {
+  return <svg viewBox="0 0 620 360" role="img" aria-label={gravitationText('Force changes motion', language)}><circle cx="130" cy="180" r="38" fill="#df8b55"/><path d="M170 180H430" stroke="#6758c9" strokeWidth="8" markerEnd="url(#arrow)"/><path d="M280 180q80-110 170 0" fill="none" stroke="#56a092" strokeWidth="5" markerEnd="url(#arrow)"/><text x="300" y="70" textAnchor="middle" className="svg-formula">{gravitationText('Force changes speed or direction', language)}</text><text x="310" y="300" textAnchor="middle" className="svg-small">{gravitationText('F = ma · pushes and pulls are forces', language)}</text></svg>
 }
 
-function AccelerationDiagram() {
-  return <svg viewBox="0 0 620 360" role="img" aria-label="Acceleration due to gravity"><circle cx="310" cy="70" r="24" fill="#df6262"/><path d="M310 94V280" stroke="#6758c9" strokeWidth="6" markerEnd="url(#arrow)"/><text x="330" y="130" className="svg-small">9.8 m/s each second</text><text x="310" y="320" textAnchor="middle" className="svg-formula">g ≈ 9.8 m/s²</text></svg>
+function AccelerationDiagram({ language }) {
+  return <svg viewBox="0 0 620 360" role="img" aria-label={language === 'Hindi' ? 'गुरुत्वजनित त्वरण' : 'Acceleration due to gravity'}><circle cx="310" cy="70" r="24" fill="#df6262"/><path d="M310 94V280" stroke="#6758c9" strokeWidth="6" markerEnd="url(#arrow)"/><text x="330" y="130" className="svg-small">{gravitationText('9.8 m/s each second', language)}</text><text x="310" y="320" textAnchor="middle" className="svg-formula">g ≈ 9.8 m/s²</text></svg>
 }
 
-function FreeFallDiagram() {
-  return <svg viewBox="0 0 620 360" role="img" aria-label="Free fall motion"><circle cx="310" cy="55" r="20" fill="#df6262"/><circle cx="310" cy="145" r="20" fill="#df6262"/><circle cx="310" cy="235" r="20" fill="#df6262"/><path d="M310 75V125M310 165V215M310 255V300" stroke="#6758c9" strokeWidth="5" markerEnd="url(#arrow)"/><text x="340" y="120" className="svg-small">speed = 9.8 m/s</text><text x="340" y="210" className="svg-small">speed = 19.6 m/s</text><text x="310" y="335" textAnchor="middle" className="svg-formula">Free fall: gravity alone</text></svg>
+function FreeFallDiagram({ language }) {
+  return <svg viewBox="0 0 620 360" role="img" aria-label={language === 'Hindi' ? 'मुक्त पतन की गति' : 'Free fall motion'}><circle cx="310" cy="55" r="20" fill="#df6262"/><circle cx="310" cy="145" r="20" fill="#df6262"/><circle cx="310" cy="235" r="20" fill="#df6262"/><path d="M310 75V125M310 165V215M310 255V300" stroke="#6758c9" strokeWidth="5" markerEnd="url(#arrow)"/><text x="340" y="120" className="svg-small">{gravitationText('speed = 9.8 m/s', language)}</text><text x="340" y="210" className="svg-small">{gravitationText('speed = 19.6 m/s', language)}</text><text x="310" y="335" textAnchor="middle" className="svg-formula">{gravitationText('Free fall: gravity alone', language)}</text></svg>
 }
 
-function EscapeDiagram() {
-  return <svg viewBox="0 0 620 360" role="img" aria-label="Escape velocity from Earth"><circle cx="310" cy="275" r="95" fill="#75a9db"/><path d="M310 180Q310 70 440 38" fill="none" stroke="#6758c9" strokeWidth="6" markerEnd="url(#arrow)"/><path d="M310 180Q310 105 370 70" fill="none" stroke="#df6262" strokeWidth="4" markerEnd="url(#arrow)"/><text x="330" y="70" className="svg-small">escape path</text><text x="310" y="335" textAnchor="middle" className="svg-formula">Earth escape velocity ≈ 11.2 km/s</text></svg>
+function EscapeDiagram({ language }) {
+  return <svg viewBox="0 0 620 360" role="img" aria-label={language === 'Hindi' ? 'पृथ्वी से पलायन वेग' : 'Escape velocity from Earth'}><circle cx="310" cy="275" r="95" fill="#75a9db"/><path d="M310 180Q310 70 440 38" fill="none" stroke="#6758c9" strokeWidth="6" markerEnd="url(#arrow)"/><path d="M310 180Q310 105 370 70" fill="none" stroke="#df6262" strokeWidth="4" markerEnd="url(#arrow)"/><text x="330" y="70" className="svg-small">{gravitationText('escape path', language)}</text><text x="310" y="335" textAnchor="middle" className="svg-formula">{gravitationText('Earth escape velocity ≈ 11.2 km/s', language)}</text></svg>
 }
 
-function WeightlessDiagram() {
-  return <svg viewBox="0 0 620 360" role="img" aria-label="Weightlessness in a free-falling spacecraft"><circle cx="310" cy="210" r="115" fill="#75a9db" stroke="#4b719d" strokeWidth="4"/><rect x="240" y="70" width="140" height="68" rx="12" fill="#edf0f6" stroke="#69768d" strokeWidth="4"/><circle cx="286" cy="104" r="16" fill="#e5a95b"/><circle cx="334" cy="104" r="16" fill="#82bda0"/><path d="M310 138Q310 175 310 205" stroke="#6758c9" strokeWidth="5" strokeDasharray="8 7" markerEnd="url(#arrow)"/><text x="310" y="320" textAnchor="middle" className="svg-formula">Shared free fall → apparent weightlessness</text></svg>
+function WeightlessDiagram({ language }) {
+  return <svg viewBox="0 0 620 360" role="img" aria-label={language === 'Hindi' ? 'मुक्त पतन करते अंतरिक्षयान में भारहीनता' : 'Weightlessness in a free-falling spacecraft'}><circle cx="310" cy="210" r="115" fill="#75a9db" stroke="#4b719d" strokeWidth="4"/><rect x="240" y="70" width="140" height="68" rx="12" fill="#edf0f6" stroke="#69768d" strokeWidth="4"/><circle cx="286" cy="104" r="16" fill="#e5a95b"/><circle cx="334" cy="104" r="16" fill="#82bda0"/><path d="M310 138Q310 175 310 205" stroke="#6758c9" strokeWidth="5" strokeDasharray="8 7" markerEnd="url(#arrow)"/><text x="310" y="320" textAnchor="middle" className="svg-formula">{gravitationText('Shared free fall → apparent weightlessness', language)}</text></svg>
 }
 
-function TidesDiagram() {
-  return <svg viewBox="0 0 620 360" role="img" aria-label="Moon and tides"><circle cx="310" cy="215" r="125" fill="#75b4dd" stroke="#4b719d" strokeWidth="4"/><ellipse cx="310" cy="215" rx="145" ry="105" fill="none" stroke="#a9d6ea" strokeWidth="20"/><circle cx="510" cy="95" r="38" fill="#e3e6ec" stroke="#7d8799" strokeWidth="4"/><path d="M470 125Q400 160 354 192" stroke="#6758c9" strokeWidth="5" markerEnd="url(#arrow)"/><text x="310" y="345" textAnchor="middle" className="svg-formula">Moon pull → high tide and low tide</text></svg>
+function TidesDiagram({ language }) {
+  return <svg viewBox="0 0 620 360" role="img" aria-label={language === 'Hindi' ? 'चंद्रमा और ज्वार-भाटा' : 'Moon and tides'}><circle cx="310" cy="215" r="125" fill="#75b4dd" stroke="#4b719d" strokeWidth="4"/><ellipse cx="310" cy="215" rx="145" ry="105" fill="none" stroke="#a9d6ea" strokeWidth="20"/><circle cx="510" cy="95" r="38" fill="#e3e6ec" stroke="#7d8799" strokeWidth="4"/><path d="M470 125Q400 160 354 192" stroke="#6758c9" strokeWidth="5" markerEnd="url(#arrow)"/><text x="310" y="345" textAnchor="middle" className="svg-formula">{gravitationText('Moon pull → high tide and low tide', language)}</text></svg>
 }
 
-function AppleDiagram() {
+function AppleDiagram({ language }) {
   return (
-    <svg viewBox="0 0 620 360" role="img" aria-label="Earth pulls an apple and the Moon">
+    <svg viewBox="0 0 620 360" role="img" aria-label={language === 'Hindi' ? 'पृथ्वी सेब और चंद्रमा को खींचती है' : 'Earth pulls an apple and the Moon'}>
       <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#6758cf" /></marker></defs>
       <circle cx="310" cy="330" r="132" fill="#75a9db" stroke="#3d6699" strokeWidth="4" />
       <path d="M205 275c34-18 63-8 82-31M339 264c35-22 67-20 92-2M285 320c20-18 46-18 68-4" fill="none" stroke="#b8d18c" strokeWidth="14" strokeLinecap="round" />
       <path d="M310 198c-18-19-40-16-49 2-10 21 11 43 49 48 38-5 59-27 49-48-9-18-31-21-49-2z" fill="#dd6260" stroke="#a94343" strokeWidth="4" />
       <path d="M310 198c-1-18 8-30 22-37" fill="none" stroke="#6b7844" strokeWidth="6" strokeLinecap="round" />
       <path d="M310 198 L310 278" stroke="#6758cf" strokeWidth="5" strokeDasharray="8 7" markerEnd="url(#arrow)" />
-      <text x="286" y="232" className="svg-note">apple</text>
-      <text x="322" y="258" className="svg-small">pull</text>
+      <text x="286" y="232" className="svg-note">{gravitationText('apple', language)}</text>
+      <text x="322" y="258" className="svg-small">{gravitationText('pull', language)}</text>
       <circle cx="310" cy="330" r="7" fill="#3d6699" />
-      <text x="324" y="344" className="svg-small">Earth’s centre</text>
+      <text x="324" y="344" className="svg-small">{gravitationText('Earth’s centre', language)}</text>
       <circle cx="540" cy="76" r="28" fill="#e5e8ef" stroke="#8590a3" strokeWidth="3" />
       <path d="M478 130 Q510 112 536 92" fill="none" stroke="#6758cf" strokeWidth="4" markerEnd="url(#arrow)" />
-      <text x="442" y="154" className="svg-small">Earth pulls Moon</text>
+      <text x="442" y="154" className="svg-small">{gravitationText('Earth pulls Moon', language)}</text>
       <path d="M90 72c35-16 69-16 104 0M72 92c44-20 88-20 132 0" fill="none" stroke="#70a867" strokeWidth="10" strokeLinecap="round" />
     </svg>
   )
 }
 
-function OrbitDiagram() {
+function OrbitDiagram({ language }) {
   return (
-    <svg viewBox="0 0 620 360" role="img" aria-label="A stone moving in a circle with inward force">
+    <svg viewBox="0 0 620 360" role="img" aria-label={language === 'Hindi' ? 'अंदर की ओर बल के साथ वृत्त में चलता पत्थर' : 'A stone moving in a circle with inward force'}>
       <circle cx="310" cy="180" r="116" fill="none" stroke="#7c83a8" strokeWidth="3" strokeDasharray="9 8" />
       <circle cx="310" cy="180" r="9" fill="#5a50b5" />
-      <text x="298" y="204" className="svg-small">centre</text>
+      <text x="298" y="204" className="svg-small">{gravitationText('centre', language)}</text>
       <circle cx="426" cy="180" r="22" fill="#df8b55" stroke="#a85e36" strokeWidth="4" />
-      <text x="410" y="225" className="svg-small">stone</text>
+      <text x="410" y="225" className="svg-small">{gravitationText('stone', language)}</text>
       <path d="M403 180 L329 180" stroke="#6758cf" strokeWidth="5" markerEnd="url(#arrow)" />
-      <text x="332" y="166" className="svg-note">centre-seeking force</text>
+      <text x="332" y="166" className="svg-note">{gravitationText('centre-seeking force', language)}</text>
       <path d="M426 158 Q480 112 520 62" fill="none" stroke="#ea7166" strokeWidth="4" markerEnd="url(#arrow)" />
-      <text x="477" y="53" className="svg-small">release</text>
-      <text x="512" y="70" className="svg-small">stone goes straight</text>
+      <text x="477" y="53" className="svg-small">{gravitationText('release', language)}</text>
+      <text x="512" y="70" className="svg-small">{gravitationText('stone goes straight', language)}</text>
       <path d="M170 78 Q210 45 260 64" fill="none" stroke="#56a092" strokeWidth="4" markerEnd="url(#arrow)" />
-      <text x="95" y="72" className="svg-small">hold string</text>
+      <text x="95" y="72" className="svg-small">{gravitationText('hold string', language)}</text>
     </svg>
   )
 }
 
-function KeplerDiagram() {
+function KeplerDiagram({ language }) {
   return (
-    <svg viewBox="0 0 620 360" role="img" aria-label="Ellipse and Kepler laws">
+    <svg viewBox="0 0 620 360" role="img" aria-label={language === 'Hindi' ? 'दीर्घवृत्त और केप्लर के नियम' : 'Ellipse and Kepler laws'}>
       <ellipse cx="310" cy="175" rx="190" ry="120" fill="#f7f4e8" stroke="#6c78a3" strokeWidth="4" />
       <circle cx="232" cy="175" r="18" fill="#f2c94c" stroke="#c29a26" strokeWidth="3" />
-      <text x="214" y="220" className="svg-small">Sun</text>
+      <text x="214" y="220" className="svg-small">{gravitationText('Sun', language)}</text>
       <circle cx="450" cy="122" r="12" fill="#6d8eaf" />
       <circle cx="190" cy="244" r="12" fill="#6d8eaf" />
       <path d="M232 175 L450 122 L190 244 Z" fill="#b5d7ef" fillOpacity=".32" stroke="#508ab2" strokeWidth="2" />
-      <text x="358" y="126" className="svg-note">area A</text>
-      <text x="174" y="275" className="svg-note">area B</text>
+      <text x="358" y="126" className="svg-note">{gravitationText('area A', language)}</text>
+      <text x="174" y="275" className="svg-note">{gravitationText('area B', language)}</text>
       <path d="M90 300 Q310 290 530 300" fill="none" stroke="#6758cf" strokeWidth="3" markerEnd="url(#arrow)" />
-      <text x="60" y="330" className="svg-small">1 Ellipse  •  2 Equal areas  •  3 T² ∝ r³</text>
+      <text x="60" y="330" className="svg-small">{gravitationText('1 Ellipse  •  2 Equal areas  •  3 T² ∝ r³', language)}</text>
     </svg>
   )
 }
 
-function FormulaDiagram() {
+function FormulaDiagram({ language }) {
   return (
-    <svg viewBox="0 0 620 360" role="img" aria-label="Universal gravitation formula and mass distance effects">
+    <svg viewBox="0 0 620 360" role="img" aria-label={language === 'Hindi' ? 'सार्वत्रिक गुरुत्वाकर्षण सूत्र और द्रव्यमान-दूरी का प्रभाव' : 'Universal gravitation formula and mass distance effects'}>
       <circle cx="140" cy="180" r="62" fill="#7ba7d9" stroke="#4b719d" strokeWidth="4" />
       <circle cx="480" cy="180" r="62" fill="#85c09b" stroke="#558c66" strokeWidth="4" />
       <text x="118" y="186" className="svg-note">m₁</text>
       <text x="458" y="186" className="svg-note">m₂</text>
       <path d="M202 180 L418 180" stroke="#6758cf" strokeWidth="5" markerEnd="url(#arrow)" />
       <path d="M418 180 L202 180" stroke="#6758cf" strokeWidth="5" markerEnd="url(#arrow)" />
-      <text x="300" y="158" textAnchor="middle" className="svg-small">distance r</text>
+      <text x="300" y="158" textAnchor="middle" className="svg-small">{gravitationText('distance r', language)}</text>
       <rect x="180" y="42" width="260" height="78" rx="16" fill="#f4f2ff" stroke="#d8d3f4" strokeWidth="2" />
       <text x="310" y="78" textAnchor="middle" className="svg-formula">F = Gm₁m₂/r²</text>
       <text x="310" y="105" textAnchor="middle" className="svg-small">G = 6.67 × 10⁻¹¹</text>
       <path d="M140 260 Q310 330 480 260" fill="none" stroke="#70a867" strokeWidth="3" />
-      <text x="310" y="326" textAnchor="middle" className="svg-small">bigger mass = bigger force • bigger distance = smaller force</text>
+      <text x="310" y="326" textAnchor="middle" className="svg-small">{gravitationText('bigger mass = bigger force • bigger distance = smaller force', language)}</text>
     </svg>
   )
 }
 
-function DerivationDiagram() {
+function DerivationDiagram({ language }) {
   return (
-    <svg viewBox="0 0 620 360" role="img" aria-label="Centripetal force derivation and inverse square relation">
+    <svg viewBox="0 0 620 360" role="img" aria-label={language === 'Hindi' ? 'अभिकेन्द्रीय बल की व्युत्पत्ति और व्युत्क्रम-वर्ग संबंध' : 'Centripetal force derivation and inverse square relation'}>
       <rect x="48" y="44" width="246" height="88" rx="16" fill="#edf7ff" stroke="#bdd1e3" />
-      <text x="171" y="80" textAnchor="middle" className="svg-small">Circle speed</text>
+      <text x="171" y="80" textAnchor="middle" className="svg-small">{gravitationText('Circle speed', language)}</text>
       <text x="171" y="112" textAnchor="middle" className="svg-formula">v = 2πr/T</text>
       <rect x="326" y="44" width="246" height="88" rx="16" fill="#fff4ee" stroke="#eccdbb" />
-      <text x="449" y="80" textAnchor="middle" className="svg-small">Centripetal force</text>
+      <text x="449" y="80" textAnchor="middle" className="svg-small">{gravitationText('Centripetal force', language)}</text>
       <text x="449" y="112" textAnchor="middle" className="svg-formula">F = mv²/r</text>
       <path d="M294 88 L326 88" stroke="#6758cf" strokeWidth="4" markerEnd="url(#arrow)" />
       <rect x="128" y="188" width="364" height="88" rx="16" fill="#f3f1ff" stroke="#dad5f5" />
-      <text x="310" y="220" textAnchor="middle" className="svg-small">Kepler gives T²/r³ = constant</text>
-      <text x="310" y="254" textAnchor="middle" className="svg-formula">Therefore: F ∝ 1/r²</text>
+      <text x="310" y="220" textAnchor="middle" className="svg-small">{gravitationText('Kepler gives T²/r³ = constant', language)}</text>
+      <text x="310" y="254" textAnchor="middle" className="svg-formula">{gravitationText('Therefore: F ∝ 1/r²', language)}</text>
       <path d="M449 132 L310 188" stroke="#6758cf" strokeWidth="4" markerEnd="url(#arrow)" />
-      <text x="310" y="318" textAnchor="middle" className="svg-note">Gravity is identified as the centripetal force!</text>
+      <text x="310" y="318" textAnchor="middle" className="svg-note">{gravitationText('Gravity is identified as the centripetal force!', language)}</text>
     </svg>
   )
 }
