@@ -1,6 +1,6 @@
 # Science X — Interactive Textbook
 
-A responsive React learning platform for the Maharashtra State Board Standard X curriculum. Science 1 currently has chapter content; other subjects are ready to be populated later.
+A responsive React learning platform for the Maharashtra State Board Standard X curriculum. Science 1 and Science 2 include chapter learning content; other subjects are ready to be populated later.
 
 ## Run locally
 
@@ -21,15 +21,21 @@ npm test
 npm run preview
 ```
 
-The app includes chapter learning pages, source PDF viewing, progress tracking, a local AI Teacher, chapter revision notes, assessments, a Gravitation question bank with worked explanations, dark mode, and interactive simulations. The AI Teacher does not call an external model: it searches bundled question banks and assessments, published course MCQs across subjects, curated explanations, and available Science 1 textbook text. Subject filtering is optional.
+The app includes chapter learning pages, source PDF viewing, progress tracking, a local AI Teacher, chapter revision notes, assessments, a Gravitation question bank with worked explanations, dark mode, and interactive simulations. Science 2 provides all ten chapters with original English/Hindi summaries, concept checks, revision notes, practice questions, formula references, study activities, and the complete source books in both languages. The AI Teacher does not call an external model: it searches bundled question banks and assessments, published course MCQs across subjects, curated explanations, available Science 1 textbook text, and Science 2 practice questions. Subject filtering is optional.
 
-The textbook PDF is stored in `resource/science.pdf` and served by the app at `/resource/science.pdf`.
+The Science 1 textbook PDF is stored in `resource/science.pdf` and served at `/resource/science.pdf`. Science 2 source books are stored in `resource/science2.pdf` and `resource/science2hindi.pdf`, and served at `/resource/science2.pdf` and `/resource/science2hindi.pdf`.
 
-Home and Library list the course subjects. Dashboard, Simulation Lab, Assessments, Question Bank, and Revision ask learners to choose a subject before opening that section. The AI Teacher searches all bundled question banks and assessments plus published course MCQs across subjects by default; its subject filter is optional. Science 1 is populated; the other subjects are placeholders for future textbook chapters.
+## Course learning features
+
+- Science 2 has ten chapters with English/Hindi lesson summaries and objectives, concept cards with hover/click explanations, listen support, chapter-page navigation, quick checks, assessments, revision notes, and question banks. The Learn and PDF Source views open the original English or Hindi textbook at the selected book page.
+- The Science 1 Gravitation picture lesson includes English/Hindi explanations and browser speech playback. Its learning hints can be opened by hovering or clicking.
+- Account and admin password fields include a visibility control so users can reveal or hide what they typed.
+
+Home and Library list the course subjects. Dashboard, Simulation Lab, Assessments, Question Bank, and Revision ask learners to choose a subject before opening that section. The AI Teacher searches all bundled question banks and assessments plus published course MCQs across subjects by default; its subject filter is optional. Science 1 and Science 2 are populated; the other subjects are placeholders for future textbook chapters.
 
 ## Admin lesson uploads (Vercel + MongoDB Atlas)
 
-The Learn tab displays only published page text from Atlas. Picture Pages, Concepts, Overview, PDF Source, and chapter navigation remain unchanged. The Admin panel accepts a text-based PDF export, extracts its text into a draft, and lets an administrator review the text and map each PDF page to a chapter page before publishing. Administrators can also edit or unpublish individual live pages.
+For Science 1, the Learn tab displays only published page text from Atlas; Picture Pages, Concepts, Overview, PDF Source, and chapter navigation remain unchanged. The Admin panel accepts a text-based PDF export, extracts its text into a draft, and lets an administrator review the text and map each PDF page to a chapter page before publishing. Administrators can also edit or unpublish individual live pages.
 
 PDFs are sent in 1 MB chunks to avoid Vercel's request-body limit, then stored in MongoDB Atlas GridFS. Uploads are limited to 25 MB and 100 PDF pages. Image-only/scanned PDFs are not OCR'd; export slides with selectable text or run OCR before uploading.
 

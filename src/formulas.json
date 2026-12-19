@@ -589,5 +589,32 @@
         "symbols": "N is turns; B is magnetic field; A is coil area; ω is angular speed; t is time."
       }
     ]
+  },
+  "science2": {
+    "science2-life-processes-1": [
+      {
+        "category": "Life processes",
+        "title": "Photosynthesis",
+        "equation": "6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂",
+        "description": "Green plants use light energy to make glucose from carbon dioxide and water, releasing oxygen.",
+        "symbols": "CO₂ is carbon dioxide; H₂O is water; C₆H₁₂O₆ is glucose; light and chlorophyll are required."
+      },
+      {
+        "category": "Life processes",
+        "title": "Aerobic cellular respiration",
+        "equation": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy",
+        "description": "Cells release usable energy as glucose is broken down in the presence of oxygen.",
+        "symbols": "C₆H₁₂O₆ is glucose; O₂ is oxygen; CO₂ is carbon dioxide; H₂O is water."
+      }
+    ],
+    "science2-green-energy": [
+      {
+        "category": "Energy use",
+        "title": "Energy efficiency",
+        "equation": "Efficiency = (useful output energy ÷ input energy) × 100%",
+        "description": "Efficiency compares the useful energy output with the total energy supplied to a system.",
+        "symbols": "Use the same energy units for input and output; efficiency is commonly expressed as a percentage."
+      }
+    ]
   }
 }

@@ -5,7 +5,7 @@
   { "id": "math1", "name": "Mathematics 1", "description": "Mathematics Part 1" },
   { "id": "math2", "name": "Mathematics 2", "description": "Mathematics Part 2" },
   { "id": "science1", "name": "Science 1", "description": "Science & Technology — Part 1", "available": true },
-  { "id": "science2", "name": "Science 2", "description": "Science & Technology — Part 2" },
+  { "id": "science2", "name": "Science 2", "description": "Science & Technology — Part 2", "available": true },
   { "id": "history", "name": "History", "description": "History and historical studies" },
   { "id": "civics", "name": "Civics", "description": "Civics and political science" },
   { "id": "geography", "name": "Geography", "description": "Geography and environmental studies" },

@@ -1,0 +1,527 @@
+{
+  "bookTitle": "Science & Technology — Part 2",
+  "pdfEnglish": "/resource/science2.pdf",
+  "pdfHindi": "/resource/science2hindi.pdf",
+  "chapters": [
+    {
+      "id": "science2-heredity",
+      "number": 1,
+      "title": "Heredity and Evolution",
+      "titleHindi": "आनुवंशिकता और उत्क्रांति",
+      "subtitle": "How inherited variation shapes living populations",
+      "subtitleHindi": "वंशानुगत विविधता जीव-जंतुओं की आबादी को कैसे आकार देती है",
+      "pageStart": 1,
+      "accent": "#8b5cf6",
+      "summary": "Heredity passes biological information from parents to offspring. Small differences arise through variation, and across many generations natural selection can change how common traits are in a population.",
+      "summaryHindi": "आनुवंशिकता माता-पिता से संतानों तक जैविक जानकारी पहुँचाती है। विविधता के कारण छोटे अंतर उत्पन्न होते हैं और कई पीढ़ियों में प्राकृतिक चयन से आबादी में लक्षणों का अनुपात बदल सकता है।",
+      "objectives": [
+        "Distinguish inherited traits from traits acquired during life.",
+        "Explain how variation can arise and be passed to offspring.",
+        "Describe natural selection as one process that contributes to evolution."
+      ],
+      "objectivesHindi": [
+        "वंशानुगत लक्षणों और जीवन में अर्जित लक्षणों में अंतर समझना।",
+        "समझाना कि विविधता कैसे उत्पन्न होती है और संतानों तक पहुँच सकती है।",
+        "प्राकृतिक चयन को उत्क्रांति में योगदान देने वाली प्रक्रिया के रूप में बताना।"
+      ],
+      "topics": [
+        {
+          "title": "Genes and inherited traits",
+          "titleHindi": "जीन और वंशानुगत लक्षण",
+          "explanation": "Genes are sections of DNA that contribute to inherited characteristics. Offspring receive genetic information from both parents, so they resemble their family without being exact copies.",
+          "explanationHindi": "जीन DNA के ऐसे भाग हैं जो वंशानुगत विशेषताओं में योगदान देते हैं। संतान को दोनों माता-पिता से आनुवंशिक जानकारी मिलती है, इसलिए वह परिवार जैसी होती है, पर उसकी हूबहू प्रतिलिपि नहीं होती।",
+          "flow": ["DNA / genes", "Inherited information", "Family traits"],
+          "flowHindi": ["DNA / जीन", "वंशानुगत जानकारी", "पारिवारिक लक्षण"],
+          "question": "What carries inherited biological information?",
+          "questionHindi": "वंशानुगत जैविक जानकारी किसमें होती है?",
+          "answer": "DNA, including genes",
+          "answerHindi": "DNA, जिसमें जीन शामिल हैं",
+          "distractors": ["Digestive enzymes", "Sunlight"],
+          "distractorsHindi": ["पाचक एंजाइम", "सूर्यप्रकाश"]
+        },
+        {
+          "title": "Variation and natural selection",
+          "titleHindi": "विविधता और प्राकृतिक चयन",
+          "explanation": "Individuals in a population differ. When an inherited difference helps survival or reproduction in a particular environment, that trait may become more common over generations.",
+          "explanationHindi": "एक आबादी के जीवों में अंतर होते हैं। किसी विशेष वातावरण में यदि वंशानुगत अंतर जीवित रहने या प्रजनन में सहायता करे, तो कई पीढ़ियों में वह लक्षण अधिक सामान्य हो सकता है।",
+          "flow": ["Inherited variation", "Different survival", "Population changes"],
+          "flowHindi": ["वंशानुगत विविधता", "जीवित रहने में अंतर", "आबादी में बदलाव"],
+          "question": "What can make a helpful inherited trait more common over generations?",
+          "questionHindi": "पीढ़ियों में उपयोगी वंशानुगत लक्षण को अधिक सामान्य क्या बना सकता है?",
+          "answer": "Natural selection",
+          "answerHindi": "प्राकृतिक चयन",
+          "distractors": ["A single individual's effort", "Daily weather alone"],
+          "distractorsHindi": ["एक जीव का व्यक्तिगत प्रयास", "केवल रोज़ का मौसम"]
+        }
+      ]
+    },
+    {
+      "id": "science2-life-processes-1",
+      "number": 2,
+      "title": "Life Processes in Living Organisms Part 1",
+      "titleHindi": "सजीवों में जीवन प्रक्रियाएँ भाग 1",
+      "subtitle": "Nutrition, energy release and transport in organisms",
+      "subtitleHindi": "जीवों में पोषण, ऊर्जा-मुक्ति और परिवहन",
+      "pageStart": 12,
+      "accent": "#0f9f8f",
+      "summary": "Living organisms obtain and use materials to stay alive. This chapter connects nutrition and cellular energy release with the transport systems that move useful substances through plants and animals.",
+      "summaryHindi": "सजीव जीवित रहने के लिए पदार्थ प्राप्त करते और उनका उपयोग करते हैं। यह अध्याय पोषण और कोशिकीय ऊर्जा-मुक्ति को उन परिवहन प्रणालियों से जोड़ता है जो पौधों और प्राणियों में उपयोगी पदार्थ पहुँचाती हैं।",
+      "objectives": [
+        "Compare how plants and animals obtain nutrients.",
+        "Relate cellular respiration to the release of usable energy.",
+        "Describe how transport systems move materials around an organism."
+      ],
+      "objectivesHindi": [
+        "पौधों और प्राणियों में पोषक पदार्थ प्राप्त करने के तरीकों की तुलना करना।",
+        "कोशिकीय श्वसन का उपयोगी ऊर्जा-मुक्ति से संबंध बताना।",
+        "जीव में पदार्थों के परिवहन की भूमिका समझाना।"
+      ],
+      "topics": [
+        {
+          "title": "Nutrition supplies materials",
+          "titleHindi": "पोषण से पदार्थों की पूर्ति",
+          "explanation": "Nutrition provides organisms with materials needed for growth, repair and energy. Green plants make sugars using light, while animals obtain nutrients by consuming food.",
+          "explanationHindi": "पोषण से जीवों को वृद्धि, मरम्मत और ऊर्जा के लिए आवश्यक पदार्थ मिलते हैं। हरे पौधे प्रकाश की सहायता से शर्करा बनाते हैं, जबकि प्राणी भोजन ग्रहण करके पोषक पदार्थ पाते हैं।",
+          "flow": ["Food / raw materials", "Digestion or synthesis", "Nutrients for cells"],
+          "flowHindi": ["भोजन / कच्चे पदार्थ", "पाचन या संश्लेषण", "कोशिकाओं के लिए पोषक पदार्थ"],
+          "question": "Which process lets green plants make sugars using light?",
+          "questionHindi": "हरे पौधे प्रकाश की सहायता से शर्करा किस प्रक्रिया द्वारा बनाते हैं?",
+          "answer": "Photosynthesis",
+          "answerHindi": "प्रकाश-संश्लेषण",
+          "distractors": ["Excretion", "Fermentation only"],
+          "distractorsHindi": ["उत्सर्जन", "केवल किण्वन"]
+        },
+        {
+          "title": "Transport and respiration",
+          "titleHindi": "परिवहन और श्वसन",
+          "explanation": "Circulatory systems carry materials such as oxygen and nutrients. Cells use respiration to release energy from food molecules; this is different from breathing air in and out.",
+          "explanationHindi": "परिसंचरण तंत्र ऑक्सीजन और पोषक पदार्थों जैसे पदार्थों का परिवहन करता है। कोशिकाएँ भोजन के अणुओं से ऊर्जा मुक्त करने के लिए श्वसन करती हैं; यह हवा अंदर-बाहर लेने से अलग प्रक्रिया है।",
+          "flow": ["Oxygen + nutrients", "Transport to cells", "Energy released"],
+          "flowHindi": ["ऑक्सीजन + पोषक पदार्थ", "कोशिकाओं तक परिवहन", "ऊर्जा मुक्त"],
+          "question": "Where is usable energy released from food molecules?",
+          "questionHindi": "भोजन के अणुओं से उपयोगी ऊर्जा कहाँ मुक्त होती है?",
+          "answer": "In cells during cellular respiration",
+          "answerHindi": "कोशिकीय श्वसन के दौरान कोशिकाओं में",
+          "distractors": ["Only in the lungs", "Only in the bloodstream"],
+          "distractorsHindi": ["केवल फेफड़ों में", "केवल रक्तप्रवाह में"]
+        }
+      ]
+    },
+    {
+      "id": "science2-life-processes-2",
+      "number": 3,
+      "title": "Life Processes in Living Organisms Part 2",
+      "titleHindi": "सजीवों में जीवन प्रक्रियाएँ भाग 2",
+      "subtitle": "Excretion, control, response and reproduction",
+      "subtitleHindi": "उत्सर्जन, नियंत्रण, प्रतिक्रिया और प्रजनन",
+      "pageStart": 22,
+      "accent": "#4f78d1",
+      "summary": "Organisms maintain internal balance by removing wastes and coordinating their activities. Nervous and hormonal signals support responses, while reproduction allows life to continue across generations.",
+      "summaryHindi": "जीव अपशिष्ट हटाकर और अपनी गतिविधियों का समन्वय करके आंतरिक संतुलन बनाए रखते हैं। तंत्रिका और हार्मोनल संकेत प्रतिक्रियाओं में सहायता करते हैं, जबकि प्रजनन से जीवन पीढ़ियों तक जारी रहता है।",
+      "objectives": [
+        "Explain why organisms remove metabolic wastes.",
+        "Compare rapid nervous responses with hormonal coordination.",
+        "Identify how reproduction supports continuity of a species."
+      ],
+      "objectivesHindi": [
+        "समझाना कि जीवों के लिए चयापचयी अपशिष्ट हटाना क्यों आवश्यक है।",
+        "तेज़ तंत्रिका प्रतिक्रियाओं और हार्मोनल समन्वय की तुलना करना।",
+        "बताना कि प्रजनन किसी प्रजाति की निरंतरता में कैसे सहायता करता है।"
+      ],
+      "topics": [
+        {
+          "title": "Excretion maintains balance",
+          "titleHindi": "उत्सर्जन से संतुलन बना रहता है",
+          "explanation": "Metabolism creates waste products that can become harmful if they accumulate. Excretory organs remove wastes and help regulate water and dissolved substances.",
+          "explanationHindi": "चयापचय से ऐसे अपशिष्ट बनते हैं जो जमा होने पर हानिकारक हो सकते हैं। उत्सर्जी अंग अपशिष्ट हटाते हैं और जल तथा घुले पदार्थों का नियमन करते हैं।",
+          "flow": ["Cellular waste", "Filtering / processing", "Removal from body"],
+          "flowHindi": ["कोशिकीय अपशिष्ट", "छनन / प्रक्रिया", "शरीर से निष्कासन"],
+          "question": "Why must metabolic wastes be removed?",
+          "questionHindi": "चयापचयी अपशिष्टों को हटाना क्यों आवश्यक है?",
+          "answer": "They can harm the organism if they build up",
+          "answerHindi": "जमा होने पर वे जीव को हानि पहुँचा सकते हैं",
+          "distractors": ["They provide all body oxygen", "They create inherited genes"],
+          "distractorsHindi": ["वे शरीर की सारी ऑक्सीजन बनाते हैं", "वे वंशानुगत जीन बनाते हैं"]
+        },
+        {
+          "title": "Signals coordinate responses",
+          "titleHindi": "संकेत प्रतिक्रियाओं का समन्वय करते हैं",
+          "explanation": "The nervous system transmits fast electrical signals, while hormones travel through body fluids and often act more slowly. Both help coordinate functions and responses.",
+          "explanationHindi": "तंत्रिका तंत्र तेज़ विद्युत संकेत भेजता है, जबकि हार्मोन शरीर के द्रवों के माध्यम से पहुँचते हैं और अक्सर धीरे कार्य करते हैं। दोनों कार्यों और प्रतिक्रियाओं के समन्वय में मदद करते हैं।",
+          "flow": ["Stimulus", "Nerve or hormone signal", "Coordinated response"],
+          "flowHindi": ["उद्दीपन", "तंत्रिका या हार्मोन संकेत", "समन्वित प्रतिक्रिया"],
+          "question": "Which system commonly carries fast electrical signals?",
+          "questionHindi": "तेज़ विद्युत संकेत सामान्यतः कौन-सा तंत्र पहुँचाता है?",
+          "answer": "The nervous system",
+          "answerHindi": "तंत्रिका तंत्र",
+          "distractors": ["The digestive system", "The skeletal system"],
+          "distractorsHindi": ["पाचन तंत्र", "कंकाल तंत्र"]
+        }
+      ]
+    },
+    {
+      "id": "science2-environment",
+      "number": 4,
+      "title": "Environmental Management",
+      "titleHindi": "पर्यावरणीय प्रबंधन",
+      "subtitle": "Protecting ecosystems through informed choices",
+      "subtitleHindi": "जागरूक निर्णयों से पारिस्थितिक तंत्रों की रक्षा",
+      "pageStart": 36,
+      "accent": "#4d9b61",
+      "summary": "Environmental management considers the links between organisms, resources and human activity. Monitoring ecosystems, reducing waste and using resources responsibly help protect biodiversity and community health.",
+      "summaryHindi": "पर्यावरणीय प्रबंधन जीवों, संसाधनों और मानवीय गतिविधियों के संबंधों को ध्यान में रखता है। पारिस्थितिक तंत्रों की निगरानी, कचरा कम करना और संसाधनों का जिम्मेदारी से उपयोग जैव-विविधता तथा सामुदायिक स्वास्थ्य की रक्षा में सहायक हैं।",
+      "objectives": [
+        "Describe how organisms and their environment form an ecosystem.",
+        "Recognize how human activities can affect biodiversity and resources.",
+        "Suggest practical actions that reduce environmental harm."
+      ],
+      "objectivesHindi": [
+        "समझाना कि जीव और उनका पर्यावरण मिलकर पारिस्थितिक तंत्र बनाते हैं।",
+        "पहचानना कि मानवीय गतिविधियाँ जैव-विविधता और संसाधनों को कैसे प्रभावित कर सकती हैं।",
+        "पर्यावरणीय हानि कम करने के व्यावहारिक उपाय सुझाना।"
+      ],
+      "topics": [
+        {
+          "title": "Ecosystems are connected",
+          "titleHindi": "पारिस्थितिक तंत्र परस्पर जुड़े हैं",
+          "explanation": "An ecosystem includes living communities and the non-living conditions around them. Changes to one part, such as water quality or habitat, can affect many organisms.",
+          "explanationHindi": "पारिस्थितिक तंत्र में जीव समुदाय और उनके आसपास की निर्जीव परिस्थितियाँ शामिल होती हैं। जल की गुणवत्ता या आवास में बदलाव अनेक जीवों को प्रभावित कर सकता है।",
+          "flow": ["Living organisms", "Interact with habitat", "Ecosystem balance"],
+          "flowHindi": ["सजीव जीव", "आवास से अंतःक्रिया", "पारिस्थितिक संतुलन"],
+          "question": "What does an ecosystem include?",
+          "questionHindi": "पारिस्थितिक तंत्र में क्या शामिल होता है?",
+          "answer": "Living communities and non-living conditions",
+          "answerHindi": "जीव समुदाय और निर्जीव परिस्थितियाँ",
+          "distractors": ["Only one animal", "Only the weather"],
+          "distractorsHindi": ["केवल एक प्राणी", "केवल मौसम"]
+        },
+        {
+          "title": "Manage resources responsibly",
+          "titleHindi": "संसाधनों का जिम्मेदारी से प्रबंधन",
+          "explanation": "Reducing, reusing and recycling can limit waste and demand for new resources. Conservation plans work best when local communities participate and results are monitored.",
+          "explanationHindi": "कम उपयोग, पुनः उपयोग और पुनर्चक्रण से कचरा तथा नए संसाधनों की माँग घट सकती है। स्थानीय समुदाय की भागीदारी और परिणामों की निगरानी से संरक्षण योजनाएँ अधिक प्रभावी होती हैं।",
+          "flow": ["Use resources wisely", "Reduce waste", "Protect ecosystems"],
+          "flowHindi": ["संसाधनों का सोच-समझकर उपयोग", "कचरा कम", "पारिस्थितिक तंत्र की रक्षा"],
+          "question": "Which set of actions can reduce waste?",
+          "questionHindi": "कौन-से उपाय कचरा कम कर सकते हैं?",
+          "answer": "Reduce, reuse and recycle",
+          "answerHindi": "कम उपयोग, पुनः उपयोग और पुनर्चक्रण",
+          "distractors": ["Use once and discard", "Mix all waste together"],
+          "distractorsHindi": ["एक बार उपयोग करके फेंकना", "सारा कचरा मिलाना"]
+        }
+      ]
+    },
+    {
+      "id": "science2-green-energy",
+      "number": 5,
+      "title": "Towards Green Energy",
+      "titleHindi": "हरित ऊर्जा की ओर",
+      "subtitle": "Choosing energy systems with lower environmental impact",
+      "subtitleHindi": "कम पर्यावरणीय प्रभाव वाली ऊर्जा प्रणालियों का चयन",
+      "pageStart": 47,
+      "accent": "#d49228",
+      "summary": "Energy choices affect air quality, climate and resource use. Renewable sources such as sunlight, wind and flowing water can provide energy with lower direct emissions, while efficiency reduces the amount we need.",
+      "summaryHindi": "ऊर्जा के विकल्प वायु गुणवत्ता, जलवायु और संसाधनों के उपयोग को प्रभावित करते हैं। सूर्यप्रकाश, हवा और बहते पानी जैसे नवीकरणीय स्रोत कम प्रत्यक्ष उत्सर्जन के साथ ऊर्जा दे सकते हैं, जबकि दक्षता ऊर्जा की आवश्यकता घटाती है।",
+      "objectives": [
+        "Distinguish renewable energy sources from finite fuels.",
+        "Compare energy choices by availability, emissions and local effects.",
+        "Explain how energy efficiency supports a more sustainable system."
+      ],
+      "objectivesHindi": [
+        "नवीकरणीय ऊर्जा स्रोतों और सीमित ईंधनों में अंतर करना।",
+        "उपलब्धता, उत्सर्जन और स्थानीय प्रभाव के आधार पर ऊर्जा विकल्पों की तुलना करना।",
+        "समझाना कि ऊर्जा दक्षता टिकाऊ व्यवस्था में कैसे सहायक है।"
+      ],
+      "topics": [
+        {
+          "title": "Renewable sources",
+          "titleHindi": "नवीकरणीय स्रोत",
+          "explanation": "Sunlight, wind and moving water are naturally replenished. Their usefulness depends on local conditions, storage and reliable connections to energy users.",
+          "explanationHindi": "सूर्यप्रकाश, हवा और बहता पानी प्राकृतिक रूप से फिर उपलब्ध होते रहते हैं। उनका उपयोग स्थानीय परिस्थितियों, भंडारण और उपभोक्ताओं तक विश्वसनीय पहुँच पर निर्भर करता है।",
+          "flow": ["Sun / wind / water", "Renewable energy system", "Useful electricity"],
+          "flowHindi": ["सूर्य / हवा / पानी", "नवीकरणीय ऊर्जा प्रणाली", "उपयोगी विद्युत"],
+          "question": "Which source is renewable?",
+          "questionHindi": "कौन-सा स्रोत नवीकरणीय है?",
+          "answer": "Sunlight",
+          "answerHindi": "सूर्यप्रकाश",
+          "distractors": ["Coal", "Petroleum"],
+          "distractorsHindi": ["कोयला", "पेट्रोलियम"]
+        },
+        {
+          "title": "Efficiency reduces demand",
+          "titleHindi": "दक्षता से माँग घटती है",
+          "explanation": "Efficient appliances and thoughtful habits provide the same service with less energy. Lower demand can reduce fuel use, emissions and pressure on electricity systems.",
+          "explanationHindi": "दक्ष उपकरण और सोच-समझकर अपनाई गई आदतें कम ऊर्जा में वही सुविधा देती हैं। कम माँग से ईंधन का उपयोग, उत्सर्जन और विद्युत प्रणालियों पर दबाव घट सकता है।",
+          "flow": ["Useful service", "Less energy needed", "Lower demand"],
+          "flowHindi": ["उपयोगी सेवा", "कम ऊर्जा की आवश्यकता", "कम माँग"],
+          "question": "What is a benefit of an energy-efficient appliance?",
+          "questionHindi": "ऊर्जा-दक्ष उपकरण का एक लाभ क्या है?",
+          "answer": "It can provide a service using less energy",
+          "answerHindi": "यह कम ऊर्जा में सुविधा दे सकता है",
+          "distractors": ["It creates unlimited energy", "It removes the need for safety"],
+          "distractorsHindi": ["यह असीमित ऊर्जा बनाता है", "यह सुरक्षा की आवश्यकता हटाता है"]
+        }
+      ]
+    },
+    {
+      "id": "science2-animal-classification",
+      "number": 6,
+      "title": "Animal Classification",
+      "titleHindi": "प्राणी वर्गीकरण",
+      "subtitle": "Organizing animal diversity by shared characteristics",
+      "subtitleHindi": "साझा विशेषताओं के आधार पर प्राणी-विविधता का वर्गीकरण",
+      "pageStart": 61,
+      "accent": "#d86e63",
+      "summary": "Classification organizes the diversity of animals into groups that can be studied and compared. Scientists use shared structural and developmental features, while recognizing that classification reflects evidence and relationships.",
+      "summaryHindi": "वर्गीकरण प्राणियों की विविधता को ऐसे समूहों में व्यवस्थित करता है जिनका अध्ययन और तुलना की जा सके। वैज्ञानिक साझा संरचनात्मक और विकासात्मक विशेषताओं का उपयोग करते हैं तथा उपलब्ध प्रमाणों और संबंधों को ध्यान में रखते हैं।",
+      "objectives": [
+        "Explain why organisms are classified into groups.",
+        "Use observable features to compare major animal groups.",
+        "Relate similarities to biological relationships without relying on one feature alone."
+      ],
+      "objectivesHindi": [
+        "समझाना कि जीवों को समूहों में क्यों वर्गीकृत किया जाता है।",
+        "प्रमुख प्राणी समूहों की तुलना के लिए दिखाई देने वाली विशेषताओं का उपयोग करना।",
+        "केवल एक लक्षण पर निर्भर हुए बिना समानताओं को जैविक संबंधों से जोड़ना।"
+      ],
+      "topics": [
+        {
+          "title": "Shared features guide grouping",
+          "titleHindi": "साझा लक्षण समूह बनाने में मदद करते हैं",
+          "explanation": "Body plan, symmetry, segmentation and the presence of a backbone are among features used to compare animals. Looking at several characteristics gives a more useful classification.",
+          "explanationHindi": "शरीर की बनावट, सममिति, खंडीकरण और रीढ़ की उपस्थिति प्राणियों की तुलना के कुछ लक्षण हैं। कई विशेषताओं को देखने से अधिक उपयोगी वर्गीकरण बनता है।",
+          "flow": ["Observe features", "Compare organisms", "Place in groups"],
+          "flowHindi": ["लक्षणों का निरीक्षण", "जीवों की तुलना", "समूहों में स्थान"],
+          "question": "Why do scientists use several features in classification?",
+          "questionHindi": "वर्गीकरण में वैज्ञानिक कई लक्षणों का उपयोग क्यों करते हैं?",
+          "answer": "Together they provide a more reliable comparison",
+          "answerHindi": "मिलकर वे अधिक विश्वसनीय तुलना देते हैं",
+          "distractors": ["One feature always tells everything", "Features are never useful"],
+          "distractorsHindi": ["एक लक्षण हमेशा सब कुछ बताता है", "लक्षण कभी उपयोगी नहीं होते"]
+        },
+        {
+          "title": "Backbone as a major distinction",
+          "titleHindi": "रीढ़ एक प्रमुख भेद",
+          "explanation": "Vertebrates have a backbone; invertebrates do not. This is a useful first distinction, but each group contains many different forms and adaptations.",
+          "explanationHindi": "कशेरुकी प्राणियों में रीढ़ होती है; अकशेरुकी प्राणियों में नहीं। यह प्रारंभिक भेद उपयोगी है, पर प्रत्येक समूह में अनेक रूप और अनुकूलन पाए जाते हैं।",
+          "flow": ["Animal", "Backbone present?", "Vertebrate / invertebrate"],
+          "flowHindi": ["प्राणी", "क्या रीढ़ है?", "कशेरुकी / अकशेरुकी"],
+          "question": "What is a defining feature of vertebrates?",
+          "questionHindi": "कशेरुकी प्राणियों का पहचानने योग्य लक्षण क्या है?",
+          "answer": "A backbone",
+          "answerHindi": "रीढ़ की हड्डी",
+          "distractors": ["Wings in every species", "Living only in water"],
+          "distractorsHindi": ["हर प्रजाति में पंख", "केवल पानी में रहना"]
+        }
+      ]
+    },
+    {
+      "id": "science2-microbiology",
+      "number": 7,
+      "title": "Introduction to Microbiology",
+      "titleHindi": "सूक्ष्मजीव विज्ञान का परिचय",
+      "subtitle": "Understanding microscopic life and its many effects",
+      "subtitleHindi": "सूक्ष्म जीवन और उसके अनेक प्रभावों को समझना",
+      "pageStart": 77,
+      "accent": "#2b9ba8",
+      "summary": "Microbiology studies organisms and biological agents too small to see clearly without instruments. Microbes occur in many environments; some cause disease, while others support food production, ecosystems and biotechnology.",
+      "summaryHindi": "सूक्ष्मजीव विज्ञान उन जीवों और जैविक कारकों का अध्ययन करता है जिन्हें उपकरणों के बिना स्पष्ट नहीं देखा जा सकता। सूक्ष्मजीव अनेक वातावरणों में मिलते हैं; कुछ रोग करते हैं, जबकि अन्य खाद्य निर्माण, पारिस्थितिक तंत्र और जैव-प्रौद्योगिकी में सहायक होते हैं।",
+      "objectives": [
+        "Identify major groups studied in microbiology.",
+        "Give examples of useful and disease-causing microbes.",
+        "Explain how hygiene and safe practices limit the spread of infection."
+      ],
+      "objectivesHindi": [
+        "सूक्ष्मजीव विज्ञान में अध्ययन किए जाने वाले प्रमुख समूह पहचानना।",
+        "उपयोगी और रोग पैदा करने वाले सूक्ष्मजीवों के उदाहरण देना।",
+        "समझाना कि स्वच्छता और सुरक्षित व्यवहार संक्रमण का प्रसार कैसे सीमित करते हैं।"
+      ],
+      "topics": [
+        {
+          "title": "Microbes are diverse",
+          "titleHindi": "सूक्ष्मजीव विविध होते हैं",
+          "explanation": "Bacteria, microscopic fungi and protozoa are examples of microbes; viruses are also studied in microbiology. They differ in structure, reproduction and the ways they interact with hosts.",
+          "explanationHindi": "जीवाणु, सूक्ष्म कवक और प्रोटोजोआ सूक्ष्मजीवों के उदाहरण हैं; विषाणुओं का अध्ययन भी सूक्ष्मजीव विज्ञान में किया जाता है। उनकी संरचना, प्रजनन और पोषकों से अंतःक्रिया अलग-अलग होती है।",
+          "flow": ["Microscopic life", "Different groups", "Different properties"],
+          "flowHindi": ["सूक्ष्म जीवन", "विभिन्न समूह", "विभिन्न विशेषताएँ"],
+          "question": "Which is an example of a microscopic organism?",
+          "questionHindi": "सूक्ष्म जीव का उदाहरण कौन-सा है?",
+          "answer": "Bacterium",
+          "answerHindi": "जीवाणु",
+          "distractors": ["Oak tree", "Adult frog"],
+          "distractorsHindi": ["बलूत का पेड़", "वयस्क मेंढक"]
+        },
+        {
+          "title": "Microbes can help or harm",
+          "titleHindi": "सूक्ष्मजीव लाभ या हानि पहुँचा सकते हैं",
+          "explanation": "Some microbes help make foods or recycle nutrients, while others cause infections. Handwashing, safe food handling and appropriate medical guidance reduce avoidable risks.",
+          "explanationHindi": "कुछ सूक्ष्मजीव भोजन बनाने या पोषक पदार्थों के पुनर्चक्रण में मदद करते हैं, जबकि अन्य संक्रमण पैदा करते हैं। हाथ धोना, भोजन को सुरक्षित रखना और उचित चिकित्सकीय सलाह अनावश्यक जोखिम कम करते हैं।",
+          "flow": ["Microbe", "Interaction with people", "Helpful or harmful effect"],
+          "flowHindi": ["सूक्ष्मजीव", "मनुष्यों से अंतःक्रिया", "लाभकारी या हानिकारक प्रभाव"],
+          "question": "Which everyday action helps reduce the spread of many infections?",
+          "questionHindi": "कौन-सी दैनिक आदत अनेक संक्रमणों का प्रसार घटाने में मदद करती है?",
+          "answer": "Washing hands with soap",
+          "answerHindi": "साबुन से हाथ धोना",
+          "distractors": ["Sharing unwashed utensils", "Ignoring food safety"],
+          "distractorsHindi": ["बिना धुले बर्तन साझा करना", "खाद्य सुरक्षा की अनदेखी"]
+        }
+      ]
+    },
+    {
+      "id": "science2-cell-biotechnology",
+      "number": 8,
+      "title": "Cell Biology and Biotechnology",
+      "titleHindi": "कोशिका विज्ञान और जैव-प्रौद्योगिकी",
+      "subtitle": "Cells as living systems and tools for useful applications",
+      "subtitleHindi": "जीवित प्रणालियों के रूप में कोशिकाएँ और उपयोगी अनुप्रयोगों के साधन",
+      "pageStart": 88,
+      "accent": "#8756b2",
+      "summary": "Cells are the basic structural and functional units of living organisms. Biotechnology applies knowledge of cells and biological processes to areas such as medicine, agriculture and industry, with careful attention to safety and ethics.",
+      "summaryHindi": "कोशिकाएँ जीवों की मूल संरचनात्मक और क्रियात्मक इकाइयाँ हैं। जैव-प्रौद्योगिकी कोशिकाओं और जैविक प्रक्रियाओं के ज्ञान का उपयोग चिकित्सा, कृषि और उद्योग में करती है तथा सुरक्षा और नैतिकता का ध्यान रखती है।",
+      "objectives": [
+        "Relate basic cell structures to their functions.",
+        "Describe biotechnology as the use of biological systems for useful purposes.",
+        "Consider benefits, safety and ethical questions in biotechnology."
+      ],
+      "objectivesHindi": [
+        "कोशिका की मूल संरचनाओं को उनके कार्यों से जोड़ना।",
+        "जैव-प्रौद्योगिकी को उपयोगी उद्देश्यों के लिए जैविक प्रणालियों के उपयोग के रूप में बताना।",
+        "जैव-प्रौद्योगिकी में लाभ, सुरक्षा और नैतिक प्रश्नों पर विचार करना।"
+      ],
+      "topics": [
+        {
+          "title": "Cells have specialized structures",
+          "titleHindi": "कोशिकाओं में विशेष संरचनाएँ होती हैं",
+          "explanation": "The cell membrane controls exchange with the surroundings, while the nucleus stores genetic information in many cells. Other structures support tasks such as energy conversion and protein production.",
+          "explanationHindi": "कोशिका झिल्ली आसपास के साथ पदार्थों के आदान-प्रदान को नियंत्रित करती है, जबकि अनेक कोशिकाओं में केंद्रक आनुवंशिक जानकारी रखता है। अन्य संरचनाएँ ऊर्जा-परिवर्तन और प्रोटीन-निर्माण जैसे कार्य करती हैं।",
+          "flow": ["Cell structures", "Specialized functions", "Living cell"],
+          "flowHindi": ["कोशिका संरचनाएँ", "विशेष कार्य", "जीवित कोशिका"],
+          "question": "Which structure controls exchange between a cell and its surroundings?",
+          "questionHindi": "कोशिका और उसके आसपास के बीच आदान-प्रदान कौन-सी संरचना नियंत्रित करती है?",
+          "answer": "Cell membrane",
+          "answerHindi": "कोशिका झिल्ली",
+          "distractors": ["Cell wall only", "Chlorophyll in every cell"],
+          "distractorsHindi": ["केवल कोशिका भित्ति", "हर कोशिका में क्लोरोफिल"]
+        },
+        {
+          "title": "Biotechnology uses biological systems",
+          "titleHindi": "जैव-प्रौद्योगिकी जैविक प्रणालियों का उपयोग करती है",
+          "explanation": "Biotechnology uses organisms, cells or biological molecules to make products or solve problems. Applications can be valuable, and should be assessed for evidence, safety, fairness and environmental effects.",
+          "explanationHindi": "जैव-प्रौद्योगिकी उत्पाद बनाने या समस्याएँ सुलझाने के लिए जीवों, कोशिकाओं या जैविक अणुओं का उपयोग करती है। इसके उपयोग लाभकारी हो सकते हैं और उनका मूल्यांकन प्रमाण, सुरक्षा, न्यायसंगतता तथा पर्यावरणीय प्रभावों के आधार पर होना चाहिए।",
+          "flow": ["Biological system", "Carefully designed process", "Useful application"],
+          "flowHindi": ["जैविक प्रणाली", "सावधानी से बनाई प्रक्रिया", "उपयोगी अनुप्रयोग"],
+          "question": "What does biotechnology apply to practical problems?",
+          "questionHindi": "व्यावहारिक समस्याओं के लिए जैव-प्रौद्योगिकी किसका उपयोग करती है?",
+          "answer": "Organisms, cells or biological molecules",
+          "answerHindi": "जीव, कोशिकाएँ या जैविक अणु",
+          "distractors": ["Only rocks and minerals", "Only mechanical tools"],
+          "distractorsHindi": ["केवल चट्टानें और खनिज", "केवल यांत्रिक औज़ार"]
+        }
+      ]
+    },
+    {
+      "id": "science2-social-health",
+      "number": 9,
+      "title": "Social Health",
+      "titleHindi": "सामाजिक स्वास्थ्य",
+      "subtitle": "Well-being supported by relationships and communities",
+      "subtitleHindi": "संबंधों और समुदायों से समर्थित कल्याण",
+      "pageStart": 101,
+      "accent": "#d15f8b",
+      "summary": "Health includes physical, mental and social well-being. Respectful communication, supportive relationships, inclusion and access to reliable help can strengthen individual and community well-being.",
+      "summaryHindi": "स्वास्थ्य में शारीरिक, मानसिक और सामाजिक कल्याण शामिल हैं। सम्मानपूर्ण संवाद, सहायक संबंध, समावेशन और विश्वसनीय सहायता तक पहुँच व्यक्ति तथा समुदाय के कल्याण को मजबूत कर सकती है।",
+      "objectives": [
+        "Describe social health as part of overall well-being.",
+        "Recognize how inclusion and supportive relationships help people.",
+        "Identify safe ways to seek help for health or social concerns."
+      ],
+      "objectivesHindi": [
+        "सामाजिक स्वास्थ्य को समग्र कल्याण के एक भाग के रूप में बताना।",
+        "पहचानना कि समावेशन और सहायक संबंध लोगों की मदद कैसे करते हैं।",
+        "स्वास्थ्य या सामाजिक चिंता के लिए सहायता लेने के सुरक्षित तरीके पहचानना।"
+      ],
+      "topics": [
+        {
+          "title": "Well-being has many dimensions",
+          "titleHindi": "कल्याण के अनेक आयाम हैं",
+          "explanation": "Physical, mental and social well-being influence one another. Feeling connected, respected and safe can support health, while difficulties may require help from trusted people or professionals.",
+          "explanationHindi": "शारीरिक, मानसिक और सामाजिक कल्याण एक-दूसरे को प्रभावित करते हैं। जुड़ाव, सम्मान और सुरक्षा की अनुभूति स्वास्थ्य को सहारा देती है; कठिनाई में विश्वसनीय व्यक्ति या पेशेवर से मदद लेना उचित है।",
+          "flow": ["Person", "Relationships and support", "Social well-being"],
+          "flowHindi": ["व्यक्ति", "संबंध और सहयोग", "सामाजिक कल्याण"],
+          "question": "Which is one part of overall health?",
+          "questionHindi": "समग्र स्वास्थ्य का एक भाग कौन-सा है?",
+          "answer": "Social well-being",
+          "answerHindi": "सामाजिक कल्याण",
+          "distractors": ["Only physical strength", "Popularity alone"],
+          "distractorsHindi": ["केवल शारीरिक शक्ति", "केवल लोकप्रियता"]
+        },
+        {
+          "title": "Respect and help-seeking",
+          "titleHindi": "सम्मान और सहायता लेना",
+          "explanation": "Listening without judgment and treating people fairly helps create supportive communities. When a concern is serious or persistent, speak with a trusted adult, teacher or qualified health professional.",
+          "explanationHindi": "बिना आलोचना सुना जाना और सबके साथ न्यायपूर्ण व्यवहार सहायक समुदाय बनाता है। चिंता गंभीर हो या बनी रहे, तो विश्वसनीय वयस्क, शिक्षक या योग्य स्वास्थ्यकर्मी से बात करें।",
+          "flow": ["Listen respectfully", "Connect with trusted help", "Support well-being"],
+          "flowHindi": ["सम्मान से सुनना", "विश्वसनीय सहायता से जुड़ना", "कल्याण को सहारा"],
+          "question": "Who is a sensible person to approach for a serious, ongoing concern?",
+          "questionHindi": "गंभीर और लगातार बनी चिंता के लिए किससे संपर्क करना उचित है?",
+          "answer": "A trusted adult or qualified professional",
+          "answerHindi": "विश्वसनीय वयस्क या योग्य पेशेवर",
+          "distractors": ["An unknown online account", "No one at all"],
+          "distractorsHindi": ["कोई अनजान ऑनलाइन खाता", "किसी से भी नहीं"]
+        }
+      ]
+    },
+    {
+      "id": "science2-disaster-management",
+      "number": 10,
+      "title": "Disaster Management",
+      "titleHindi": "आपदा प्रबंधन",
+      "subtitle": "Preparing communities to reduce disaster risk and harm",
+      "subtitleHindi": "आपदा के जोखिम और हानि को घटाने के लिए समुदायों की तैयारी",
+      "pageStart": 109,
+      "accent": "#dc7148",
+      "summary": "Disaster management includes preparation, safe response and recovery. Risk can be reduced through early warnings, practiced plans, accessible communication, first aid training and cooperation with local emergency services.",
+      "summaryHindi": "आपदा प्रबंधन में तैयारी, सुरक्षित प्रतिक्रिया और पुनर्प्राप्ति शामिल हैं। पूर्व चेतावनी, अभ्यास किए हुए योजनाक्रम, सुलभ संचार, प्राथमिक उपचार प्रशिक्षण और स्थानीय आपात सेवाओं के सहयोग से जोखिम घटाया जा सकता है।",
+      "objectives": [
+        "Distinguish hazards from the risks they create for people and communities.",
+        "Identify practical steps for preparedness and safe response.",
+        "Explain why coordinated recovery and reliable information matter."
+      ],
+      "objectivesHindi": [
+        "खतरों और उनसे लोगों तथा समुदायों के लिए बनने वाले जोखिम में अंतर करना।",
+        "तैयारी और सुरक्षित प्रतिक्रिया के व्यावहारिक कदम पहचानना।",
+        "समझाना कि समन्वित पुनर्प्राप्ति और विश्वसनीय जानकारी क्यों महत्त्वपूर्ण हैं।"
+      ],
+      "topics": [
+        {
+          "title": "Preparedness reduces risk",
+          "titleHindi": "तैयारी से जोखिम घटता है",
+          "explanation": "A hazard can become a disaster when people and essential systems are exposed and vulnerable. Local risk maps, warning systems and practiced evacuation plans help people act sooner and more safely.",
+          "explanationHindi": "जब लोग और आवश्यक प्रणालियाँ किसी खतरे के संपर्क में हों और असुरक्षित हों, तो वह आपदा बन सकता है। स्थानीय जोखिम मानचित्र, चेतावनी प्रणालियाँ और अभ्यास किए हुए निकासी-योजनाक्रम समय पर सुरक्षित कदम उठाने में मदद करते हैं।",
+          "flow": ["Identify local hazards", "Prepare and practise", "Reduce harm"],
+          "flowHindi": ["स्थानीय खतरे पहचानें", "तैयारी और अभ्यास", "हानि कम करें"],
+          "question": "What helps people respond safely before an emergency?",
+          "questionHindi": "आपात स्थिति से पहले कौन-सी तैयारी सुरक्षित प्रतिक्रिया में मदद करती है?",
+          "answer": "A practiced plan and reliable warning",
+          "answerHindi": "अभ्यास किया हुआ योजनाक्रम और विश्वसनीय चेतावनी",
+          "distractors": ["Waiting for rumours", "Blocking emergency routes"],
+          "distractorsHindi": ["अफवाहों की प्रतीक्षा", "आपात रास्ते रोकना"]
+        },
+        {
+          "title": "Response and recovery",
+          "titleHindi": "प्रतिक्रिया और पुनर्प्राप्ति",
+          "explanation": "During an emergency, follow official instructions and contact local emergency services. Recovery includes restoring essential services and supporting affected people; first aid should be given only within one's training.",
+          "explanationHindi": "आपात स्थिति में आधिकारिक निर्देशों का पालन करें और स्थानीय आपात सेवाओं से संपर्क करें। पुनर्प्राप्ति में आवश्यक सेवाएँ बहाल करना और प्रभावित लोगों की सहायता करना शामिल है; प्राथमिक उपचार केवल अपने प्रशिक्षण की सीमा में दें।",
+          "flow": ["Emergency response", "Coordinate assistance", "Recover safely"],
+          "flowHindi": ["आपात प्रतिक्रिया", "सहायता का समन्वय", "सुरक्षित पुनर्प्राप्ति"],
+          "question": "What should you do when immediate expert help is needed?",
+          "questionHindi": "तुरंत विशेषज्ञ सहायता की आवश्यकता होने पर क्या करना चाहिए?",
+          "answer": "Contact local emergency services and follow official guidance",
+          "answerHindi": "स्थानीय आपात सेवाओं से संपर्क करें और आधिकारिक निर्देश मानें",
+          "distractors": ["Enter a dangerous area alone", "Share unverified claims"],
+          "distractorsHindi": ["अकेले खतरनाक क्षेत्र में जाना", "बिना जाँची बातें फैलाना"]
+        }
+      ]
+    }
+  ]
+}
