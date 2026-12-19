@@ -7,21 +7,19 @@ export default function Science2ChapterPage({
   chapter,
   chapters,
   complete,
+  canSaveProgress,
   onComplete,
   openChapter,
   openSection,
   navigate,
+  language,
+  setLanguage,
+  initialPageIndex = 0,
+  onPageChange,
 }) {
   const [tab, setTab] = useState('visual')
-  const [pageIndex, setPageIndex] = useState(0)
+  const [pageIndex, setPageIndex] = useState(initialPageIndex)
   const [topicIndex, setTopicIndex] = useState(0)
-  const [language, setLanguage] = useState(() => {
-    try {
-      return localStorage.getItem('science2-language') === 'Hindi' ? 'Hindi' : 'English'
-    } catch {
-      return 'English'
-    }
-  })
   const [answerVisible, setAnswerVisible] = useState(false)
   const source = chapter.pages[pageIndex]
   const topic = chapter.topics[topicIndex]
@@ -29,19 +27,12 @@ export default function Science2ChapterPage({
   const nextChapter = chapters[chapter.number]
 
   useEffect(() => {
-    try {
-      localStorage.setItem('science2-language', language)
-    } catch {
-      // The language selector still works when storage is unavailable.
-    }
-  }, [language])
-
-  useEffect(() => {
     setTopicIndex(0)
-    setPageIndex(0)
     setAnswerVisible(false)
     setTab('visual')
   }, [chapter.id])
+
+  useEffect(() => onPageChange(chapter.id, pageIndex), [chapter.id, pageIndex, onPageChange])
 
   const selectTopic = (nextIndex) => {
     setTopicIndex(nextIndex)
@@ -224,7 +215,11 @@ export default function Science2ChapterPage({
                   {text(language, 'Next book page', 'अगला पुस्तक पृष्ठ')} <ChevronRight size={16} />
                 </button>
                 : <button className="primary" onClick={onComplete}>
-                  {complete ? <><Check size={16} /> {text(language, 'Completed', 'पूरा')}</> : text(language, 'Mark chapter complete', 'अध्याय पूरा करें')}
+                  {complete
+                    ? <><Check size={16} /> {text(language, 'Completed', 'पूरा')}</>
+                    : canSaveProgress
+                      ? text(language, 'Mark chapter complete', 'अध्याय पूरा करें')
+                      : text(language, 'Sign in to save progress', 'प्रगति सहेजने के लिए साइन इन करें')}
                 </button>}
             </div>
           </section>
@@ -266,14 +261,7 @@ export default function Science2ChapterPage({
   )
 }
 
-export function Science2QuizPage({ chapter }) {
-  const [language, setLanguage] = useState(() => {
-    try {
-      return localStorage.getItem('science2-language') === 'Hindi' ? 'Hindi' : 'English'
-    } catch {
-      return 'English'
-    }
-  })
+export function Science2QuizPage({ chapter, language, setLanguage }) {
   const [index, setIndex] = useState(0)
   const [answer, setAnswer] = useState(null)
   const [score, setScore] = useState(0)
@@ -371,15 +359,7 @@ export function Science2QuizPage({ chapter }) {
   )
 }
 
-export function Science2QuestionBankPage({ chapter }) {
-  const [language, setLanguage] = useState(() => {
-    try {
-      return localStorage.getItem('science2-language') === 'Hindi' ? 'Hindi' : 'English'
-    } catch {
-      return 'English'
-    }
-  })
-
+export function Science2QuestionBankPage({ chapter, language, setLanguage }) {
   return (
     <div className="content question-bank">
       <PageHeading
@@ -418,15 +398,7 @@ export function Science2QuestionBankPage({ chapter }) {
   )
 }
 
-export function Science2ActivityPage({ chapters, openChapter }) {
-  const [language, setLanguage] = useState(() => {
-    try {
-      return localStorage.getItem('science2-language') === 'Hindi' ? 'Hindi' : 'English'
-    } catch {
-      return 'English'
-    }
-  })
-
+export function Science2ActivityPage({ chapters, openChapter, language, setLanguage }) {
   return (
     <div className="content">
       <PageHeading

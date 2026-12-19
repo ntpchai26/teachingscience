@@ -50,6 +50,52 @@ const chaptersForSubject = subjectId => subjectId === 'science2'
   : subjectId === 'science1'
     ? curriculum.chapters
     : []
+const allCourseChapters = [...curriculum.chapters, ...science2Chapters]
+
+function readResumeLocation() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('science-resume-location'))
+    const chapter = chaptersForSubject(saved?.subjectId).find(item => item.id === saved?.chapterId)
+    if (!chapter) return null
+    const pageIndex = Number.isInteger(saved.pageIndex) ? saved.pageIndex : 0
+    return {
+      subjectId: saved.subjectId,
+      chapterId: saved.chapterId,
+      pageIndex: Math.max(0, Math.min(pageIndex, chapter.pages.length - 1)),
+    }
+  } catch {
+    return null
+  }
+}
+
+function readRecentChapters() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('science-recent-chapters'))
+    return Array.isArray(saved)
+      ? saved.filter(item => chaptersForSubject(item.subjectId).some(chapter => chapter.id === item.chapterId)).slice(0, 4)
+      : []
+  } catch {
+    return []
+  }
+}
+
+function readPreferredLanguage() {
+  try {
+    const saved = localStorage.getItem('science-language') || localStorage.getItem('science2-language')
+    return saved === 'Hindi' ? 'Hindi' : 'English'
+  } catch {
+    return 'English'
+  }
+}
+
+function readPreferredTextSize() {
+  try {
+    const saved = localStorage.getItem('science-text-size')
+    return ['normal', 'large', 'largest'].includes(saved) ? saved : 'normal'
+  } catch {
+    return 'normal'
+  }
+}
 
 const quizData = {
   gravitation: [
@@ -224,7 +270,7 @@ function PublicPage({ children }) {
   </div>
 }
 
-function AuthAccessPage({ account, adminSession, authError, setAccount, setAdminSession, navigate }) {
+function AuthAccessPage({ account, adminSession, authError, setAccount, setAdminSession, onGuestAccess, navigate }) {
   return <div className="auth-access">
     <div className="auth-sign-in-label">SIGN IN</div>
     {authError && <p className="admin-error auth-system-error" role="alert">{authError}</p>}
@@ -235,6 +281,11 @@ function AuthAccessPage({ account, adminSession, authError, setAccount, setAdmin
       setAdminSession={setAdminSession}
       navigate={navigate}
     />
+    <section className="guest-preview">
+      <h2>Just looking around?</h2>
+      <p>Browse the available lessons and textbooks without an account. Sign in to save chapter progress on this device.</p>
+      <button className="secondary" type="button" onClick={onGuestAccess}>Explore as guest</button>
+    </section>
   </div>
 }
 
@@ -422,13 +473,19 @@ function StudentNotificationCenter({ account, openSubject, openChapter }) {
 }
 
 function App() {
+  const [initialStudyLocation] = useState(readResumeLocation)
   const [page, setPage] = useState(getInitialPage)
-  const [subjectId, setSubjectId] = useState('science1')
+  const [subjectId, setSubjectId] = useState(initialStudyLocation?.subjectId || 'science1')
   const [sectionToOpen, setSectionToOpen] = useState('dashboard')
-  const [chapterId, setChapterId] = useState('gravitation')
+  const [chapterId, setChapterId] = useState(initialStudyLocation?.chapterId || 'gravitation')
+  const [resumeLocation, setResumeLocation] = useState(initialStudyLocation)
+  const [recentChapters, setRecentChapters] = useState(readRecentChapters)
   const [progress, setProgress] = useState(readProgress)
+  const [language, setLanguage] = useState(readPreferredLanguage)
+  const [textSize, setTextSize] = useState(readPreferredTextSize)
   const [sidebar, setSidebar] = useState(false)
   const [dark, setDark] = useState(false)
+  const [guestMode, setGuestMode] = useState(false)
   const [search, setSearch] = useState('')
   const [account, setAccount] = useState(null)
   const [adminSession, setAdminSession] = useState(false)
@@ -437,7 +494,26 @@ function App() {
   const [signingOut, setSigningOut] = useState(false)
   const [signOutError, setSignOutError] = useState('')
 
-  useEffect(() => localStorage.setItem('science-progress', JSON.stringify(progress)), [progress])
+  useEffect(() => {
+    if (authStatus === 'authenticated' && !guestMode) {
+      localStorage.setItem('science-progress', JSON.stringify(progress))
+    }
+  }, [progress, authStatus, guestMode])
+  useEffect(() => {
+    try { localStorage.setItem('science-language', language) } catch { /* Optional preference storage. */ }
+  }, [language])
+  useEffect(() => {
+    try { localStorage.setItem('science-text-size', textSize) } catch { /* Optional preference storage. */ }
+    document.documentElement.dataset.textSize = textSize
+  }, [textSize])
+  useEffect(() => {
+    if (resumeLocation) {
+      try { localStorage.setItem('science-resume-location', JSON.stringify(resumeLocation)) } catch { /* Optional preference storage. */ }
+    }
+  }, [resumeLocation])
+  useEffect(() => {
+    try { localStorage.setItem('science-recent-chapters', JSON.stringify(recentChapters)) } catch { /* Optional preference storage. */ }
+  }, [recentChapters])
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   }, [dark])
@@ -463,6 +539,7 @@ function App() {
           setAuthStatus('authenticated')
           return
         }
+        setProgress({})
         const failures = [accountResult, adminResult].filter(result => result.status === 'rejected')
         if (failures.length) {
           setAuthError([...new Set(failures.map(result => result.reason?.message).filter(Boolean))].join(' '))
@@ -479,6 +556,9 @@ function App() {
   const subject = subjects.find(item => item.id === subjectId) || subjects.find(item => item.id === 'science1')
   const subjectHasContent = chapters.length > 0
   const completed = chapters.filter(item => progress[item.id]).length
+  const authenticated = Boolean(account || adminSession)
+  const canSaveProgress = authenticated && !guestMode
+  const resumeChapter = allCourseChapters.find(item => item.id === resumeLocation?.chapterId)
   const navigate = (next) => {
     setPage(next)
     setSidebar(false)
@@ -510,10 +590,16 @@ function App() {
       setSigningOut(false)
     }
   }
-  const openChapter = (id) => {
-    if (science2Chapters.some(item => item.id === id)) setSubjectId('science2')
-    else if (curriculum.chapters.some(item => item.id === id)) setSubjectId('science1')
+  const saveResumePage = useCallback((id, pageIndex) => {
+    const owner = science2Chapters.some(item => item.id === id) ? 'science2' : 'science1'
+    setResumeLocation({ subjectId: owner, chapterId: id, pageIndex })
+  }, [])
+  const openChapter = (id, pageIndex = 0) => {
+    const owner = science2Chapters.some(item => item.id === id) ? 'science2' : 'science1'
+    setSubjectId(owner)
     setChapterId(id)
+    setResumeLocation({ subjectId: owner, chapterId: id, pageIndex })
+    setRecentChapters(current => [{ subjectId: owner, chapterId: id }, ...current.filter(item => item.chapterId !== id)].slice(0, 4))
     navigate('chapter')
   }
   const openSubject = (id, destination = 'subject') => {
@@ -535,12 +621,40 @@ function App() {
     navigate(section)
   }
   const sectionTitle = navItems.find(([id]) => id === sectionToOpen)?.[1] || 'this section'
-  const authenticated = Boolean(account || adminSession)
+  const continueLearning = () => {
+    if (resumeLocation) openChapter(resumeLocation.chapterId, resumeLocation.pageIndex)
+    else openChapter(chapter.id)
+  }
+  const enterGuestMode = () => {
+    setGuestMode(true)
+    setProgress({})
+    navigate('home')
+  }
+  const openSignIn = () => {
+    setGuestMode(false)
+    navigate('account')
+  }
+  const updateAccount = nextAccount => {
+    setAccount(nextAccount)
+    if (nextAccount) {
+      setGuestMode(false)
+      setAuthStatus('authenticated')
+      setProgress(readProgress())
+    } else {
+      setAuthStatus('unauthenticated')
+    }
+  }
+  const changeTextSize = direction => {
+    const sizes = ['normal', 'large', 'largest']
+    const currentIndex = sizes.indexOf(textSize)
+    const nextIndex = Math.max(0, Math.min(sizes.length - 1, currentIndex + direction))
+    setTextSize(sizes[nextIndex])
+  }
 
   if (authStatus === 'checking' && !['admin', 'admin-test', 'reset-password'].includes(page)) {
     return <PublicPage><div className="auth-loading">Checking your sign-in…</div></PublicPage>
   }
-  if (!authenticated && !['admin', 'admin-test'].includes(page)) {
+  if (!authenticated && !guestMode && !['admin', 'admin-test'].includes(page)) {
     if (page === 'reset-password') {
       return <PublicPage><PasswordSetupPage navigate={navigate} /></PublicPage>
     }
@@ -549,8 +663,9 @@ function App() {
         account={account}
         adminSession={adminSession}
         authError={authError}
-        setAccount={setAccount}
+        setAccount={updateAccount}
         setAdminSession={setAdminSession}
+        onGuestAccess={enterGuestMode}
         navigate={navigate}
       />
     </PublicPage>
@@ -565,19 +680,26 @@ function App() {
         </button>
         <nav>
           <p className="nav-label">LEARNING</p>
-          {navItems.map(([id, label, Icon]) => (
+          {(guestMode ? navItems.filter(([id]) => id !== 'account') : navItems).map(([id, label, Icon]) => (
             <button key={id} className={page === id || (page === 'subject-picker' && sectionToOpen === id) ? 'active' : ''} onClick={() => openSection(id)}>
               <Icon size={18} /><span>{label}</span>
             </button>
           ))}
         </nav>
+        <AppPreferences
+          className="sidebar-preferences"
+          language={language}
+          setLanguage={setLanguage}
+          textSize={textSize}
+          changeTextSize={changeTextSize}
+        />
         <div className="sidebar-progress">
-          <div className="progress-head"><span>Course progress</span><b>{Math.round(completed / 10 * 100)}%</b></div>
+          <div className="progress-head"><span>{guestMode ? 'Sign in to save progress' : 'Course progress'}</span><b>{Math.round(completed / 10 * 100)}%</b></div>
           <div className="track"><div style={{ width: `${completed * 10}%` }} /></div>
         </div>
-        <button className="profile" onClick={() => navigate('account')}>
+        <button className="profile" onClick={guestMode ? openSignIn : () => navigate('account')}>
           <span className="avatar"><CircleUserRound size={22} /></span>
-          <span><strong>{account?.name || (adminSession ? 'Administrator' : 'Science Student')}</strong><small>{account?.role || (adminSession ? 'Admin' : 'Std X learner')}</small></span>
+          <span><strong>{account?.name || (adminSession ? 'Administrator' : guestMode ? 'Guest learner' : 'Science Student')}</strong><small>{account?.role || (adminSession ? 'Admin' : guestMode ? 'Preview mode' : 'Std X learner')}</small></span>
           <ChevronRight size={16} />
         </button>
       </aside>
@@ -591,18 +713,40 @@ function App() {
             <input value={search} onChange={e => setSearch(e.target.value)} onKeyDown={e => e.key === 'Enter' && navigate('library')} placeholder="Search subjects and chapters..." />
             <kbd>⌘ K</kbd>
           </div>
+          <AppPreferences
+            className="topbar-preferences"
+            language={language}
+            setLanguage={setLanguage}
+            textSize={textSize}
+            changeTextSize={changeTextSize}
+          />
           {signOutError && <span className="topbar-signout-error" role="alert">{signOutError}</span>}
           <div className="top-actions">
             <button className="icon-button" onClick={() => setDark(v => !v)}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
-            <button className="continue-button" onClick={() => subjectHasContent ? openChapter(chapter.id) : navigate('subject')}><Play size={15} fill="currentColor" /> Continue</button>
+            <button className="continue-button" onClick={continueLearning} aria-label={resumeChapter ? `Continue ${resumeChapter.title}` : 'Start learning'}><Play size={15} fill="currentColor" /> Continue</button>
             {account?.role === 'student' && <StudentNotificationCenter account={account} openSubject={openSubject} openChapter={openChapter} />}
+            {guestMode && <span className="guest-mode-badge">Guest · progress not saved</span>}
+            {guestMode && <button className="secondary top-sign-out" onClick={openSignIn}>Sign in</button>}
             {authenticated && <button className="secondary top-sign-out" onClick={signOutFromTopbar} disabled={signingOut}>
               <LogOut size={15} />{signingOut ? 'Signing out…' : 'Sign out'}
             </button>}
           </div>
         </header>
 
-        {page === 'home' && <HomePage completed={completed} navigate={navigate} openSection={openSection} subjects={subjects} openSubject={openSubject} />}
+        {page === 'home' && <HomePage
+          completed={completed}
+          progress={progress}
+          navigate={navigate}
+          subjects={subjects}
+          openSubject={openSubject}
+          openChapter={openChapter}
+          continueLearning={continueLearning}
+          resumeChapter={resumeChapter}
+          resumeLocation={resumeLocation}
+          recentChapters={recentChapters}
+          allChapters={allCourseChapters}
+          guestMode={guestMode}
+        />}
         {page === 'library' && <LibraryPage subjects={subjects} search={search} setSearch={setSearch} openSubject={openSubject} />}
         {page === 'subject' && <SubjectPage subject={subject} navigate={navigate} openChapter={openChapter} />}
         {page === 'subject-picker' && <SubjectPicker subjects={subjects} sectionTitle={sectionTitle} openSubject={openSubject} destination={sectionToOpen} />}
@@ -614,33 +758,55 @@ function App() {
             chapter={chapter}
             chapters={chapters}
             complete={!!progress[chapter.id]}
-            onComplete={() => setProgress(current => ({ ...current, [chapter.id]: true }))}
+            canSaveProgress={canSaveProgress}
+            initialPageIndex={resumeLocation?.chapterId === chapter.id ? resumeLocation.pageIndex : 0}
+            onPageChange={saveResumePage}
+            onComplete={() => {
+              if (canSaveProgress) setProgress(current => ({ ...current, [chapter.id]: true }))
+              else openSignIn()
+            }}
             openChapter={openChapter}
             navigate={navigate}
             openSection={openSection}
+            language={language}
+            setLanguage={setLanguage}
           />
-          : <ChapterPage key={chapter.id} chapter={chapter} openChapter={openChapter} progress={progress} setProgress={setProgress} navigate={navigate} openSection={openSection} />)}
+          : <ChapterPage
+            key={chapter.id}
+            chapter={chapter}
+            openChapter={openChapter}
+            progress={progress}
+            setProgress={setProgress}
+            canSaveProgress={canSaveProgress}
+            onRequireSignIn={openSignIn}
+            initialPageIndex={resumeLocation?.chapterId === chapter.id ? resumeLocation.pageIndex : 0}
+            onPageChange={saveResumePage}
+            language={language}
+            setLanguage={setLanguage}
+            navigate={navigate}
+            openSection={openSection}
+          />)}
         {page === 'formulas' && <FormulaLibraryPage subjects={subjects} />}
         {page === 'teacher' && <TeacherPage />}
         {page === 'lab' && (subject.id === 'science2'
-          ? <Science2ActivityPage chapters={chapters} openChapter={openChapter} />
+          ? <Science2ActivityPage chapters={chapters} openChapter={openChapter} language={language} setLanguage={setLanguage} />
           : subjectHasContent ? <LabPage /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'quiz' && (subject.id === 'science2'
-          ? <Science2QuizPage chapter={chapter} />
-          : subjectHasContent ? <QuizPage chapter={chapter} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+          ? <Science2QuizPage chapter={chapter} language={language} setLanguage={setLanguage} />
+          : subjectHasContent ? <QuizPage chapter={chapter} language={language} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'question-bank' && (subject.id === 'science2'
-          ? <Science2QuestionBankPage chapter={chapter} />
-          : subjectHasContent ? <QuestionBankPage chapter={chapter} openChapter={openChapter} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
-        {page === 'revision' && (subjectHasContent ? <RevisionPage chapters={chapters} openChapter={openChapter} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
-        {page === 'account' && <AccountPage account={account} adminSession={adminSession} setAccount={setAccount} setAdminSession={setAdminSession} navigate={navigate} />}
+          ? <Science2QuestionBankPage chapter={chapter} language={language} setLanguage={setLanguage} />
+          : subjectHasContent ? <QuestionBankPage chapter={chapter} openChapter={openChapter} language={language} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+        {page === 'revision' && (subjectHasContent ? <RevisionPage chapters={chapters} openChapter={openChapter} language={language} setLanguage={setLanguage} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+        {page === 'account' && !guestMode && <AccountPage account={account} adminSession={adminSession} setAccount={updateAccount} setAdminSession={setAdminSession} navigate={navigate} />}
         {page === 'reset-password' && <PasswordSetupPage navigate={navigate} />}
         {CONTENT_SECTION_IDS.has(page === 'chapter' ? 'library' : page) && (
           <CourseContentPanel
             key={`${page === 'chapter' ? 'library' : page}-${subjectId}`}
             currentSection={page === 'chapter' ? 'library' : page}
             currentSubject={subjectId}
-            account={account}
-            adminSession={adminSession}
+            account={guestMode ? null : account}
+            adminSession={guestMode ? false : adminSession}
           />
         )}
         {page === 'admin' && <AdminPage onAdminSessionChange={setAdminSession} adminSession={adminSession} account={account} navigate={navigate} />}
@@ -648,11 +814,39 @@ function App() {
           ? <AdminTestPage navigate={navigate} />
           : <AdminPage onAdminSessionChange={setAdminSession} adminSession={adminSession} account={account} navigate={navigate} />)}
       </main>
+      <nav className="mobile-bottom-nav" aria-label="Primary navigation">
+        <button className={page === 'home' ? 'active' : ''} onClick={() => navigate('home')}><Home size={18} /><span>Home</span></button>
+        <button className={page === 'library' || page === 'subject' ? 'active' : ''} onClick={() => navigate('library')}><BookOpen size={18} /><span>Courses</span></button>
+        <button onClick={continueLearning}><Play size={18} /><span>Continue</span></button>
+        <button className={page === 'dashboard' ? 'active' : ''} onClick={() => openSection('dashboard')}><LayoutDashboard size={18} /><span>Progress</span></button>
+      </nav>
     </div>
   )
 }
 
-function HomePage({ completed, navigate, openSection, subjects, openSubject }) {
+function HomePage({
+  completed,
+  progress,
+  navigate,
+  subjects,
+  openSubject,
+  openChapter,
+  continueLearning,
+  resumeChapter,
+  resumeLocation,
+  recentChapters,
+  allChapters,
+  guestMode,
+}) {
+  const recent = recentChapters
+    .map(item => ({
+      ...item,
+      chapter: allChapters.find(chapter => chapter.id === item.chapterId),
+      subject: subjects.find(subject => subject.id === item.subjectId),
+    }))
+    .filter(item => item.chapter && item.subject)
+  const resumePage = resumeChapter?.pages?.[resumeLocation?.pageIndex]
+
   return (
     <div className="content">
       <section className="hero">
@@ -661,8 +855,10 @@ function HomePage({ completed, navigate, openSection, subjects, openSubject }) {
           <h1>Learn every subject.<br /><em>Understand the world.</em></h1>
           <p>Choose a subject, explore its chapters, and learn with focused practice and interactive lessons.</p>
           <div className="hero-actions">
-            <button className="primary" onClick={() => navigate('library')}>Explore subjects <ChevronRight size={17} /></button>
-            <button className="secondary" onClick={() => openSection('lab')}>Open simulation lab</button>
+            <button className="primary" onClick={resumeChapter ? continueLearning : () => navigate('library')}>
+              <Play size={15} fill="currentColor" /> {resumeChapter ? 'Continue learning' : 'Explore subjects'}
+            </button>
+            <button className="secondary" onClick={() => navigate('library')}>Browse all courses</button>
           </div>
         </div>
         <div className="hero-visual" aria-label="Science illustration">
@@ -674,13 +870,49 @@ function HomePage({ completed, navigate, openSection, subjects, openSubject }) {
         </div>
       </section>
 
+      {guestMode && <p className="guest-home-notice" role="status">You’re browsing as a guest. Sign in to save chapter progress.</p>}
+
+      {resumeChapter && <section className="resume-panel">
+        <div>
+          <span className="eyebrow">PICK UP WHERE YOU LEFT OFF</span>
+          <h2>{resumeChapter.title}</h2>
+          <p>{subjects.find(item => item.id === resumeLocation.subjectId)?.name}
+            {resumePage ? ` · Book page ${resumePage.bookPage}` : ''}
+          </p>
+        </div>
+        <button className="primary" onClick={continueLearning}><Play size={15} fill="currentColor" /> Continue</button>
+      </section>}
+
+      {recent.length > 0 && <section className="recent-section">
+        <div className="section-head">
+          <div><span className="eyebrow">YOUR ACTIVITY</span><h2>Recently opened</h2></div>
+        </div>
+        <div className="recent-chapter-grid">
+          {recent.map(({ chapter, subject: recentSubject }) => <button
+            className="recent-chapter-card"
+            key={chapter.id}
+            onClick={() => openChapter(chapter.id)}
+          >
+            <span>{recentSubject.name} · CHAPTER {String(chapter.number).padStart(2, '0')}</span>
+            <strong>{chapter.title}</strong>
+            <small>Open chapter <ChevronRight size={14} /></small>
+          </button>)}
+        </div>
+      </section>}
+
       <section className="section-head">
         <div><span className="eyebrow">COURSE CONTENT</span><h2>Explore subjects</h2></div>
         <button className="text-button" onClick={() => navigate('library')}>View all subjects <ChevronRight size={16} /></button>
       </section>
       <p className="subject-intro">Select a subject to see its chapters. Science 1 and Science 2 are ready; more subjects can be added later.</p>
       <div className="subject-grid">
-        {subjects.map((item, index) => <SubjectCard key={item.id} subject={item} index={index} openSubject={openSubject} />)}
+        {subjects.map((item, index) => {
+          const subjectChapters = chaptersForSubject(item.id)
+          const courseProgress = subjectChapters.length
+            ? { completed: subjectChapters.filter(chapter => progress[chapter.id]).length, total: subjectChapters.length }
+            : null
+          return <SubjectCard key={item.id} subject={item} index={index} openSubject={openSubject} courseProgress={courseProgress} />
+        })}
       </div>
     </div>
   )
@@ -700,7 +932,7 @@ function ChapterCard({ chapter, index, openChapter }) {
   )
 }
 
-function SubjectCard({ subject, index, openSubject }) {
+function SubjectCard({ subject, index, openSubject, courseProgress }) {
   const ready = !!subject.available
   return (
     <button className={`subject-card ${ready ? 'ready' : ''}`} onClick={() => openSubject(subject.id)}>
@@ -708,6 +940,10 @@ function SubjectCard({ subject, index, openSubject }) {
       <span className="subject-card-number">SUBJECT {String(index + 1).padStart(2, '0')}</span>
       <strong>{subject.name}</strong>
       <small>{subject.description}</small>
+      {courseProgress && <span className="subject-progress">
+        <span>{courseProgress.completed}/{courseProgress.total} chapters · {Math.round(courseProgress.completed / courseProgress.total * 100)}%</span>
+        <span className="track"><span style={{ width: `${courseProgress.completed / courseProgress.total * 100}%` }} /></span>
+      </span>}
       <span className={`subject-status ${ready ? 'available' : ''}`}>{ready ? 'CONTENT AVAILABLE' : 'COMING SOON'}</span>
     </button>
   )
@@ -859,15 +1095,58 @@ function PageHeading({ eyebrow, title, text }) {
   return <div className="page-heading"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{text && <p>{text}</p>}</div>
 }
 
-function ChapterPage({ chapter, openChapter, progress, setProgress, navigate, openSection }) {
+function AppPreferences({ className = '', language, setLanguage, textSize, changeTextSize }) {
+  const sizes = ['normal', 'large', 'largest']
+  const sizeIndex = sizes.indexOf(textSize)
+  return <div className={`app-preferences ${className}`}>
+    <label className="preference-language">
+      <Languages size={16} aria-hidden="true" />
+      <span className="sr-only">Lesson language, where translations are available</span>
+      <select
+        value={language}
+        onChange={event => setLanguage(event.target.value)}
+        aria-label="Lesson language, where translations are available"
+        title="Choose the language for translated lessons"
+      >
+        <option>English</option>
+        <option>Hindi</option>
+      </select>
+    </label>
+    <div className="text-size-control" role="group" aria-label="Text size">
+      <button type="button" aria-label="Decrease text size" disabled={sizeIndex === 0} onClick={() => changeTextSize(-1)}>A−</button>
+      <span aria-hidden="true">Text</span>
+      <button type="button" aria-label="Increase text size" disabled={sizeIndex === sizes.length - 1} onClick={() => changeTextSize(1)}>A+</button>
+    </div>
+  </div>
+}
+
+function ChapterPage({
+  chapter,
+  openChapter,
+  progress,
+  setProgress,
+  canSaveProgress,
+  onRequireSignIn,
+  initialPageIndex = 0,
+  onPageChange,
+  language,
+  setLanguage,
+  navigate,
+  openSection,
+}) {
   const [tab, setTab] = useState('visual')
-  const [pageIndex, setPageIndex] = useState(0)
+  const [pageIndex, setPageIndex] = useState(initialPageIndex)
   const [learnContent, setLearnContent] = useState({ status: 'loading', pages: [] })
   const source = chapter.pages[pageIndex]
   const complete = !!progress[chapter.id]
-  const markComplete = () => setProgress(p => ({ ...p, [chapter.id]: true }))
+  const markComplete = () => {
+    if (canSaveProgress) setProgress(current => ({ ...current, [chapter.id]: true }))
+    else onRequireSignIn()
+  }
   const nextChapter = curriculum.chapters[Math.min(chapter.number, 9)]
   const pageProgress = Math.round(((pageIndex + 1) / chapter.pages.length) * 100)
+
+  useEffect(() => onPageChange(chapter.id, pageIndex), [chapter.id, pageIndex, onPageChange])
 
   useEffect(() => {
     let active = true
@@ -911,7 +1190,7 @@ function ChapterPage({ chapter, openChapter, progress, setProgress, navigate, op
       </aside>
       <article className="lesson">
         {tab === 'visual' && (chapter.id === 'gravitation'
-          ? <GravitationVisualPages />
+          ? <GravitationVisualPages language={language} setLanguage={setLanguage} />
           : chapter.id === 'periodic'
             ? <PeriodicVisualPages />
             : chapter.id === 'reactions'
@@ -930,7 +1209,7 @@ function ChapterPage({ chapter, openChapter, progress, setProgress, navigate, op
               ? <CarbonVisualPages />
             : chapter.id === 'space'
               ? <SpaceVisualPages />
-            : <ChapterVisualPages chapter={chapter} />)}
+            : <ChapterVisualPages chapter={chapter} language={language} setLanguage={setLanguage} />)}
         {tab === 'concepts' && <ConceptGuide chapter={chapter} />}
         {tab === 'learn' && <>
           <div className="lesson-meta"><span>STANDARD X SCIENCE · CHAPTER {String(chapter.number).padStart(2, '0')}</span><span>{complete ? 'CHAPTER COMPLETED' : 'TEXTBOOK LESSON'}</span></div>
@@ -970,7 +1249,11 @@ function ChapterPage({ chapter, openChapter, progress, setProgress, navigate, op
             <button className="secondary" disabled={pageIndex === 0} onClick={() => setPageIndex(v => v - 1)}>← Previous page</button>
             {pageIndex < chapter.pages.length - 1
               ? <button className="primary" onClick={() => setPageIndex(v => v + 1)}>Next page <ChevronRight size={16} /></button>
-              : <button className="primary" onClick={markComplete}>{complete ? <><Check size={16} /> Completed</> : 'Mark chapter complete'}</button>}
+              : <button className="primary" onClick={markComplete}>
+                {complete
+                  ? <><Check size={16} /> Completed</>
+                  : canSaveProgress ? 'Mark chapter complete' : 'Sign in to save progress'}
+              </button>}
           </div>
         </>}
         {tab === 'overview' && <Overview chapter={chapter} openSection={openSection} />}
@@ -6023,9 +6306,8 @@ function LearningHint({ as: Element = 'span', language, explanation, children, c
   </Element>
 }
 
-function GravitationVisualPages() {
+function GravitationVisualPages({ language, setLanguage }) {
   const [page, setPage] = useState(0)
-  const [language, setLanguage] = useState('English')
   const [stars, setStars] = useState(() => {
     try { return JSON.parse(localStorage.getItem('science-stars-gravitation')) || {} } catch { return {} }
   })
@@ -6493,9 +6775,8 @@ function DerivationDiagram({ language }) {
   )
 }
 
-function ChapterVisualPages({ chapter }) {
+function ChapterVisualPages({ chapter, language, setLanguage }) {
   const [page, setPage] = useState(0)
-  const [language, setLanguage] = useState('English')
   const [stars, setStars] = useState(() => {
     try { return JSON.parse(localStorage.getItem(`science-stars-${chapter.id}`)) || {} } catch { return {} }
   })
@@ -6975,7 +7256,7 @@ function Control({ label, value, min, max, step = 1, onChange }) {
   return <label className="control"><span><b>{label}</b><em>{value}</em></span><input type="range" value={value} min={min} max={max} step={step} onChange={e => onChange(Number(e.target.value))} /></label>
 }
 
-function QuizPage({ chapter }) {
+function QuizPage({ chapter, language }) {
   const [index, setIndex] = useState(0)
   const [answer, setAnswer] = useState(null)
   const [score, setScore] = useState(0)
@@ -6996,6 +7277,7 @@ function QuizPage({ chapter }) {
 
   return <div className="content">
     <PageHeading eyebrow="ASSESSMENT" title="Chapter Practice" text={`Chapter ${chapter.number}: ${chapter.title}`} />
+    {language === 'Hindi' && <p className="language-availability-note" role="status">Hindi is available for Science 2 lessons and Gravitation picture pages; this Science 1 quiz is in English.</p>}
     <div className="quiz-layout">
       <aside className="quiz-info"><span className="eyebrow">CURRENT TEST</span><h3>{chapter.title}</h3><div className="quiz-progress">{questions.map((_, i) => <span key={i} className={i < index ? 'done' : i === index ? 'current' : ''} />)}</div><p>{index + 1} of {questions.length} questions</p></aside>
       <section className="quiz-card">
@@ -7016,7 +7298,7 @@ function QuizPage({ chapter }) {
   </div>
 }
 
-function QuestionBankPage({ chapter, openChapter }) {
+function QuestionBankPage({ chapter, openChapter, language }) {
   const [filter, setFilter] = useState('All')
   const [search, setSearch] = useState('')
   const questions = chapter.id === 'gravitation' ? gravitationQuestions : []
@@ -7032,6 +7314,7 @@ function QuestionBankPage({ chapter, openChapter }) {
       title={`${chapter.title} Question Bank`}
       text="Original practice covering the chapter’s core ideas, with step-by-step answers and explanations."
     />
+    {language === 'Hindi' && <p className="language-availability-note" role="status">Hindi is available for Science 2 lessons and Gravitation picture pages; this Science 1 question bank is in English.</p>}
     {questions.length > 0 ? <>
       <div className="question-bank-tools">
         <label className="inline-search">
@@ -7081,24 +7364,29 @@ function QuestionBankPage({ chapter, openChapter }) {
   </div>
 }
 
-function RevisionPage({ chapters, openChapter }) {
-  const [language, setLanguage] = useState('English')
+function RevisionPage({ chapters, openChapter, language, setLanguage }) {
+  const hasHindiNotes = chapters.some(chapter => chapter.objectivesHindi?.length)
   return <div className="content">
-    <PageHeading eyebrow="QUICK REVISION" title="Revision Notes" text="Review the key objectives for all ten chapters." />
+    <PageHeading
+      eyebrow={language === 'Hindi' ? 'त्वरित पुनरावृत्ति' : 'QUICK REVISION'}
+      title={language === 'Hindi' ? 'पुनरावृत्ति नोट्स' : 'Revision Notes'}
+      text={language === 'Hindi' ? 'सभी अध्यायों के मुख्य उद्देश्यों को दोहराएँ।' : 'Review the key objectives for all ten chapters.'}
+    />
     <label className="science2-quiz-language">
       <Languages size={16} />
-      <span>Revision language</span>
+      <span>{language === 'Hindi' ? 'पुनरावृत्ति की भाषा' : 'Revision language'}</span>
       <select value={language} onChange={event => setLanguage(event.target.value)} aria-label="Revision language">
         <option>English</option>
         <option>Hindi</option>
       </select>
     </label>
+    {language === 'Hindi' && !hasHindiNotes && <p className="language-availability-note" role="status">Hindi revision notes are not available for this subject yet.</p>}
     <div className="revision-grid">
       {chapters.map(c => <article key={c.id} className="revision-card">
-        <span style={{ color: c.accent }}>CHAPTER {String(c.number).padStart(2, '0')}</span>
+        <span style={{ color: c.accent }}>{language === 'Hindi' ? 'अध्याय' : 'CHAPTER'} {String(c.number).padStart(2, '0')}</span>
         <h3>{language === 'Hindi' ? c.titleHindi || c.title : c.title}</h3>
         <ul>{(language === 'Hindi' ? c.objectivesHindi || c.objectives : c.objectives).slice(0, 3).map(o => <li key={o}><Check size={14} /> {o}</li>)}</ul>
-        <button onClick={() => openChapter(c.id)}>Open revision <ChevronRight size={15} /></button>
+        <button onClick={() => openChapter(c.id)}>{language === 'Hindi' ? 'अध्याय खोलें' : 'Open revision'} <ChevronRight size={15} /></button>
       </article>)}
     </div>
   </div>
