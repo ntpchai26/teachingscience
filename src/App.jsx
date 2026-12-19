@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
   Atom, Bell, BookOpen, Calculator, Check, ChevronRight, CircleUserRound, FlaskConical,
-  GraduationCap, Home, Languages, LayoutDashboard, LogOut, Menu, Moon, Play,
+  Eye, EyeOff, GraduationCap, Home, Languages, LayoutDashboard, LogOut, Menu, Moon, Play,
   RotateCcw, Search, Send, Sparkles, Sun, Trophy, X, ZoomIn, ZoomOut
 } from 'lucide-react'
 import curriculum from './curriculum.json'
@@ -980,13 +980,36 @@ function AccountPage({ account, adminSession, setAccount, setAdminSession, navig
         </section>
         : <form className="admin-login account-login panel" onSubmit={signIn}>
           <label>Email<input type="email" autoComplete="username" value={email} onChange={event => setEmail(event.target.value)} required /></label>
-          <label>Password<input type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required /></label>
+          <PasswordField label="Password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} />
           {error && <p className="admin-error" role="alert">{error}</p>}
           <button className="primary" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
           <p className="admin-help">Accounts are created by an administrator. For access or a password reset, ask your administrator for a one-time setup link.</p>
         </form>}
     {error && account && <p className="admin-error" role="alert">{error}</p>}
   </div>
+}
+
+function PasswordField({ label, autoComplete, value, onChange }) {
+  const [isVisible, setIsVisible] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
+  const visible = isVisible || isHovered
+
+  return <label>{label}
+    <span className="password-field">
+      <input type={visible ? 'text' : 'password'} autoComplete={autoComplete} value={value} onChange={onChange} required />
+      <button
+        className="password-visibility-toggle"
+        type="button"
+        aria-label={visible ? 'Hide password' : 'Show password'}
+        aria-pressed={visible}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+        onClick={() => setIsVisible(current => !current)}
+      >
+        {visible ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+      </button>
+    </span>
+  </label>
 }
 
 function PasswordSetupPage({ navigate }) {
@@ -1979,7 +2002,7 @@ function AdminPage({ onAdminSessionChange, adminSession, account, navigate }) {
       <PageHeading eyebrow="SECURE ADMINISTRATION" title="Sign in to manage lessons" text="Admin credentials are stored on the server and never in the browser." />
       <form className="admin-login panel" onSubmit={signIn}>
         <label>Username<input autoComplete="username" value={username} onChange={event => setUsername(event.target.value)} required /></label>
-        <label>Password<input type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required /></label>
+        <PasswordField label="Password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} />
         {authError && <p className="admin-error" role="alert">{authError}</p>}
         <button className="primary" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
       </form>
