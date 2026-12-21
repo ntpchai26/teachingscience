@@ -56,6 +56,13 @@ const chaptersForSubject = subjectId => subjectId === 'science2'
 const guestChaptersForSubject = subjectId => chaptersForSubject(subjectId).slice(0, 1)
 const allCourseChapters = [...curriculum.chapters, ...science2Chapters, ...marathiCurriculum.chapters]
 
+const subjectIdForChapter = id =>
+  marathiCurriculum.chapters.some(chapter => chapter.id === id)
+    ? 'marathi'
+    : science2Chapters.some(chapter => chapter.id === id)
+      ? 'science2'
+      : 'science1'
+
 function readResumeLocation() {
   try {
     const saved = JSON.parse(localStorage.getItem('science-resume-location'))
@@ -603,11 +610,11 @@ function App() {
     }
   }
   const saveResumePage = useCallback((id, pageIndex) => {
-    const owner = science2Chapters.some(item => item.id === id) ? 'science2' : 'science1'
+    const owner = subjectIdForChapter(id)
     setResumeLocation({ subjectId: owner, chapterId: id, pageIndex })
   }, [])
   const openChapter = (id, pageIndex = 0) => {
-    const owner = science2Chapters.some(item => item.id === id) ? 'science2' : 'science1'
+    const owner = subjectIdForChapter(id)
     if (guestMode) {
       const firstChapter = guestChaptersForSubject(owner)[0]
       if (!firstChapter || firstChapter.id !== id) {
@@ -1243,7 +1250,7 @@ function ChapterPage({
             : <ChapterVisualPages chapter={chapter} language={language} setLanguage={setLanguage} />)}
         {tab === 'concepts' && <ConceptGuide chapter={chapter} />}
         {tab === 'learn' && <>
-          <div className="lesson-meta"><span>STANDARD X SCIENCE · CHAPTER {String(chapter.number).padStart(2, '0')}</span><span>{complete ? 'CHAPTER COMPLETED' : 'TEXTBOOK LESSON'}</span></div>
+          <div className="lesson-meta"><span>{chapter.id.startsWith('marathi-') ? 'STANDARD X MARATHI' : 'STANDARD X SCIENCE'} · CHAPTER {String(chapter.number).padStart(2, '0')}</span><span>{complete ? 'CHAPTER COMPLETED' : 'TEXTBOOK LESSON'}</span></div>
           <h1>{chapter.title}</h1>
           <section className="reader-progress-card" aria-label="Reading progress">
             <div className="reader-progress-heading">
