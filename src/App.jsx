@@ -7,6 +7,7 @@ import {
 } from 'lucide-react'
 import curriculum from './curriculum.json'
 import science2Curriculum from './science2Curriculum.json'
+import marathiCurriculum from './marathiCurriculum.json'
 import contentSections from './contentSections.json'
 import formulaLibrary from './formulas.json'
 import { gravitationHindiPages, gravitationText } from './gravitationHindi'
@@ -49,9 +50,11 @@ const chaptersForSubject = subjectId => subjectId === 'science2'
   ? science2Chapters
   : subjectId === 'science1'
     ? curriculum.chapters
+    : subjectId === 'marathi'
+      ? marathiCurriculum.chapters
     : []
 const guestChaptersForSubject = subjectId => chaptersForSubject(subjectId).slice(0, 1)
-const allCourseChapters = [...curriculum.chapters, ...science2Chapters]
+const allCourseChapters = [...curriculum.chapters, ...science2Chapters, ...marathiCurriculum.chapters]
 
 function readResumeLocation() {
   try {
@@ -144,6 +147,14 @@ const quizData = {
     ['A launching base in India mentioned in the book is?', 'Sriharikota', 'Mumbai', 'Delhi', 'Pune'],
   ],
 }
+
+marathiCurriculum.chapters.forEach(chapter => {
+  quizData[chapter.id] = chapter.questions.map(question => [
+    question.question,
+    question.answer,
+    ...['अपूर्ण माहिती', 'योग्य पर्याय नाही', 'विरुद्ध अर्थ'].filter(option => option !== question.answer),
+  ])
+})
 
 const localQuestionBankModules = import.meta.glob('../befor10th/*.json', { eager: true, import: 'default' })
 
@@ -789,6 +800,7 @@ function App() {
           : <ChapterPage
             key={chapter.id}
             chapter={chapter}
+            chapters={chapters}
             openChapter={openChapter}
             progress={progress}
             setProgress={setProgress}
@@ -1140,6 +1152,7 @@ function AppPreferences({ className = '', language, setLanguage, textSize, chang
 
 function ChapterPage({
   chapter,
+  chapters,
   openChapter,
   progress,
   setProgress,
@@ -1161,7 +1174,7 @@ function ChapterPage({
     if (canSaveProgress) setProgress(current => ({ ...current, [chapter.id]: true }))
     else onRequireSignIn()
   }
-  const nextChapter = curriculum.chapters[Math.min(chapter.number, 9)]
+  const nextChapter = chapters[Math.min(chapter.number, chapters.length - 1)] || chapter
   const pageProgress = Math.round(((pageIndex + 1) / chapter.pages.length) * 100)
 
   useEffect(() => onPageChange(chapter.id, pageIndex), [chapter.id, pageIndex, onPageChange])
@@ -1259,7 +1272,8 @@ function ChapterPage({
             {learnContent.status === 'loading' && <div className="learn-empty"><span className="reader-state-icon"><BookOpen size={20} /></span><strong>Preparing your lesson</strong><span>Loading published textbook text…</span></div>}
             {learnContent.status === 'error' && <div className="learn-empty learn-error"><strong>Lesson text couldn’t be loaded</strong><span>{learnContent.error}</span><button className="text-button" onClick={() => setTab('source')}>View original PDF page <ChevronRight size={15} /></button></div>}
             {learnContent.status === 'ready' && uploadedPage && <SourceText text={uploadedPage.text} />}
-            {learnContent.status === 'ready' && !uploadedPage && (
+            {learnContent.status === 'ready' && !uploadedPage && source.text && <SourceText text={source.text} />}
+            {learnContent.status === 'ready' && !uploadedPage && !source.text && (
               <div className="learn-empty"><span className="reader-state-icon"><BookOpen size={20} /></span><strong>Text for this page isn’t published yet</strong><span>Continue studying from the original textbook page.</span><button className="text-button" onClick={() => setTab('source')}>View original PDF page <ChevronRight size={15} /></button></div>
             )}
           </div>
@@ -1275,7 +1289,7 @@ function ChapterPage({
           </div>
         </>}
         {tab === 'overview' && <Overview chapter={chapter} openSection={openSection} />}
-        {tab === 'source' && <div className="pdf-panel"><h1>Original PDF page {source.pdfPage}</h1><iframe src={`/resource/science.pdf#page=${source.pdfPage}`} title="Original textbook PDF" /></div>}
+        {tab === 'source' && <div className="pdf-panel"><h1>Original PDF page {source.pdfPage}</h1><iframe src={`${chapter.pdf || '/resource/science.pdf'}#page=${source.pdfPage}`} title="Original textbook PDF" /></div>}
         {nextChapter.id !== chapter.id && tab === 'learn' && <button className="next-chapter" onClick={() => openChapter(nextChapter.id)}>Next chapter: {nextChapter.title} <ChevronRight size={16} /></button>}
       </article>
     </div>
@@ -7335,7 +7349,9 @@ function QuizPage({ chapter, language }) {
 function QuestionBankPage({ chapter, openChapter, language }) {
   const [filter, setFilter] = useState('All')
   const [search, setSearch] = useState('')
-  const questions = chapter.id === 'gravitation' ? gravitationQuestions : []
+  const questions = chapter.id === 'gravitation'
+    ? gravitationQuestions
+    : chapter.questions || []
   const query = search.trim().toLowerCase()
   const visibleQuestions = questions.filter(question =>
     (filter === 'All' || question.type === filter) &&
@@ -7371,7 +7387,7 @@ function QuestionBankPage({ chapter, openChapter, language }) {
       </div>
       <div className="question-bank-list">
         {visibleQuestions.map((question, index) => (
-          <details className="bank-question" key={question.id}>
+          <details className="bank-question" key={question.id || `${chapter.id}-${index}`}>
             <summary>
               <span className="bank-question-number">{String(index + 1).padStart(2, '0')}</span>
               <span className="bank-question-heading">
