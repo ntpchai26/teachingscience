@@ -50,6 +50,7 @@ const chaptersForSubject = subjectId => subjectId === 'science2'
   : subjectId === 'science1'
     ? curriculum.chapters
     : []
+const guestChaptersForSubject = subjectId => chaptersForSubject(subjectId).slice(0, 1)
 const allCourseChapters = [...curriculum.chapters, ...science2Chapters]
 
 function readResumeLocation() {
@@ -551,7 +552,7 @@ function App() {
     return () => { active = false }
   }, [])
 
-  const chapters = chaptersForSubject(subjectId)
+  const chapters = guestMode ? guestChaptersForSubject(subjectId) : chaptersForSubject(subjectId)
   const chapter = chapters.find(c => c.id === chapterId) || chapters[0] || curriculum.chapters[0]
   const subject = subjects.find(item => item.id === subjectId) || subjects.find(item => item.id === 'science1')
   const subjectHasContent = chapters.length > 0
@@ -596,6 +597,13 @@ function App() {
   }, [])
   const openChapter = (id, pageIndex = 0) => {
     const owner = science2Chapters.some(item => item.id === id) ? 'science2' : 'science1'
+    if (guestMode) {
+      const firstChapter = guestChaptersForSubject(owner)[0]
+      if (!firstChapter || firstChapter.id !== id) {
+        openSignIn()
+        return
+      }
+    }
     setSubjectId(owner)
     setChapterId(id)
     setResumeLocation({ subjectId: owner, chapterId: id, pageIndex })
@@ -609,6 +617,10 @@ function App() {
     navigate(destination)
   }
   const openSection = (section) => {
+    if (guestMode && !['home', 'library', 'subject', 'chapter'].includes(section)) {
+      openSignIn()
+      return
+    }
     if (section === 'teacher') {
       navigate(section)
       return
@@ -628,6 +640,9 @@ function App() {
   const enterGuestMode = () => {
     setGuestMode(true)
     setProgress({})
+    setSubjectId('science1')
+    setChapterId('gravitation')
+    setResumeLocation({ subjectId: 'science1', chapterId: 'gravitation', pageIndex: 0 })
     navigate('home')
   }
   const openSignIn = () => {
@@ -680,7 +695,7 @@ function App() {
         </button>
         <nav>
           <p className="nav-label">LEARNING</p>
-          {(guestMode ? navItems.filter(([id]) => id !== 'account') : navItems).map(([id, label, Icon]) => (
+          {(guestMode ? navItems.filter(([id]) => ['home', 'library'].includes(id)) : navItems).map(([id, label, Icon]) => (
             <button key={id} className={page === id || (page === 'subject-picker' && sectionToOpen === id) ? 'active' : ''} onClick={() => openSection(id)}>
               <Icon size={18} /><span>{label}</span>
             </button>
@@ -744,12 +759,12 @@ function App() {
           resumeChapter={resumeChapter}
           resumeLocation={resumeLocation}
           recentChapters={recentChapters}
-          allChapters={allCourseChapters}
+          allChapters={guestMode ? allCourseChapters.filter(chapter => chapter.number === 1) : allCourseChapters}
           guestMode={guestMode}
         />}
         {page === 'library' && <LibraryPage subjects={subjects} search={search} setSearch={setSearch} openSubject={openSubject} />}
-        {page === 'subject' && <SubjectPage subject={subject} navigate={navigate} openChapter={openChapter} />}
-        {page === 'subject-picker' && <SubjectPicker subjects={subjects} sectionTitle={sectionTitle} openSubject={openSubject} destination={sectionToOpen} />}
+        {page === 'subject' && <SubjectPage subject={subject} navigate={navigate} openChapter={openChapter} guestMode={guestMode} />}
+        {page === 'subject-picker' && <SubjectPicker subjects={subjects} sectionTitle={sectionTitle} openSubject={openSubject} destination={sectionToOpen} guestMode={guestMode} />}
         {page !== 'home' && page !== 'library' && page !== 'formulas' && page !== 'subject' && page !== 'subject-picker' && page !== 'teacher' && <CourseContext subject={subject} navigate={navigate} />}
         {page === 'dashboard' && (subjectHasContent ? <DashboardPage chapters={chapters} openChapter={openChapter} progress={progress} completed={completed} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'chapter' && subjectHasContent && (subject.id === 'science2'
@@ -786,7 +801,7 @@ function App() {
             navigate={navigate}
             openSection={openSection}
           />)}
-        {page === 'formulas' && <FormulaLibraryPage subjects={subjects} />}
+        {page === 'formulas' && <FormulaLibraryPage subjects={subjects} guestMode={guestMode} />}
         {page === 'teacher' && <TeacherPage />}
         {page === 'lab' && (subject.id === 'science2'
           ? <Science2ActivityPage chapters={chapters} openChapter={openChapter} language={language} setLanguage={setLanguage} />
@@ -807,6 +822,7 @@ function App() {
             currentSubject={subjectId}
             account={guestMode ? null : account}
             adminSession={guestMode ? false : adminSession}
+            guestMode={guestMode}
           />
         )}
         {page === 'admin' && <AdminPage onAdminSessionChange={setAdminSession} adminSession={adminSession} account={account} navigate={navigate} />}
@@ -976,11 +992,11 @@ function LibraryPage({ subjects, search, setSearch, openSubject }) {
   )
 }
 
-function FormulaLibraryPage({ subjects }) {
+function FormulaLibraryPage({ subjects, guestMode }) {
   const [selectedSubjectId, setSelectedSubjectId] = useState('science1')
   const [selectedChapterId, setSelectedChapterId] = useState('gravitation')
   const selectedSubject = subjects.find(item => item.id === selectedSubjectId)
-  const chapters = chaptersForSubject(selectedSubjectId)
+  const chapters = guestMode ? guestChaptersForSubject(selectedSubjectId) : chaptersForSubject(selectedSubjectId)
   const selectedChapter = chapters.find(chapter => chapter.id === selectedChapterId)
   const formulas = formulaLibrary[selectedSubjectId]?.[selectedChapterId] || []
   const categories = [...new Set(formulas.map(formula => formula.category))]
@@ -1027,8 +1043,8 @@ function FormulaLibraryPage({ subjects }) {
   </div>
 }
 
-function SubjectPage({ subject, navigate, openChapter }) {
-  const chapters = chaptersForSubject(subject.id)
+function SubjectPage({ subject, navigate, openChapter, guestMode }) {
+  const chapters = guestMode ? guestChaptersForSubject(subject.id) : chaptersForSubject(subject.id)
   const hasContent = chapters.length > 0
   return (
     <div className="content">
@@ -1036,7 +1052,9 @@ function SubjectPage({ subject, navigate, openChapter }) {
       <PageHeading
         eyebrow="COURSE CONTENT"
         title={hasContent ? 'Explore chapters' : `${subject.name} chapters`}
-        text={hasContent ? `${subject.name} · ${subject.description}` : `${subject.description} · Subject content will be added later.`}
+        text={hasContent
+          ? `${subject.name} · ${subject.description}${guestMode ? ' · Guest preview: Chapter 1 only' : ''}`
+          : `${subject.description} · Subject content will be added later.`}
       />
       {hasContent
         ? <div className="chapter-grid">{chapters.map((chapter, index) => <ChapterCard key={chapter.id} chapter={chapter} index={index} openChapter={openChapter} />)}</div>
@@ -1050,7 +1068,7 @@ function SubjectPage({ subject, navigate, openChapter }) {
   )
 }
 
-function SubjectPicker({ subjects, sectionTitle, openSubject, destination }) {
+function SubjectPicker({ subjects, sectionTitle, openSubject, destination, guestMode }) {
   return (
     <div className="content">
       <PageHeading eyebrow="COURSE CONTENT" title="Explore subjects" text={`Choose a subject to open ${sectionTitle}.`} />
@@ -1409,7 +1427,7 @@ function PasswordSetupPage({ navigate }) {
   </div>
 }
 
-function CourseContentPanel({ currentSection, currentSubject, account, adminSession }) {
+function CourseContentPanel({ currentSection, currentSubject, account, adminSession, guestMode = false }) {
   const [section, setSection] = useState(currentSection)
   const [subjectId, setSubjectId] = useState(currentSubject)
   const [items, setItems] = useState([])
@@ -1431,6 +1449,12 @@ function CourseContentPanel({ currentSection, currentSubject, account, adminSess
   const canManage = adminSession
 
   async function loadItems() {
+    if (guestMode) {
+      setItems([])
+      setLoadStatus('ready')
+      setError('')
+      return
+    }
     setLoadStatus('loading')
     setError('')
     setItems([])
@@ -1454,8 +1478,14 @@ function CourseContentPanel({ currentSection, currentSubject, account, adminSess
   }, [currentSection, currentSubject])
 
   useEffect(() => {
+    if (guestMode) {
+      setItems([])
+      setLoadStatus('ready')
+      setError('')
+      return
+    }
     loadItems()
-  }, [section, subjectId, canManage])
+  }, [section, subjectId, canManage, guestMode])
 
   async function uploadMcq(event) {
     event.preventDefault()
@@ -1621,6 +1651,10 @@ function CourseContentPanel({ currentSection, currentSubject, account, adminSess
       <div><span className="eyebrow">COURSE CONTENT</span><h2>Learning materials</h2></div>
       <button className="secondary" onClick={loadItems} disabled={loadStatus === 'loading'}>Refresh</button>
     </div>
+    {guestMode && <div className="panel guest-preview-limit" role="note">
+      <strong>Guest preview: Chapter 1 only</strong>
+      <p>Sign in to access later chapters and the full application.</p>
+    </div>}
     <div className="panel content-filter-row">
       <label>Section<select value={section} onChange={event => setSection(event.target.value)}>
         {contentSections.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
