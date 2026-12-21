@@ -56,9 +56,11 @@ const chaptersForSubject = subjectId => subjectId === 'science2'
 const guestChaptersForSubject = subjectId => chaptersForSubject(subjectId).slice(0, 1)
 const allCourseChapters = [...curriculum.chapters, ...science2Chapters, ...marathiCurriculum.chapters]
 
-const localized = (language, english, hindi) => language === 'Hindi'
+const localized = (language, english, hindi, marathi) => language === 'Hindi'
   ? (hindi || english)
-  : english
+  : language === 'Marathi'
+    ? (marathi || english)
+    : english
 
 const subjectIdForChapter = id =>
   marathiCurriculum.chapters.some(chapter => chapter.id === id)
@@ -97,7 +99,7 @@ function readRecentChapters() {
 function readPreferredLanguage() {
   try {
     const saved = localStorage.getItem('science-language') || localStorage.getItem('science2-language')
-    return saved === 'Hindi' ? 'Hindi' : 'English'
+    return ['English', 'Hindi', 'Marathi'].includes(saved) ? saved : 'English'
   } catch {
     return 'English'
   }
@@ -578,6 +580,9 @@ function App() {
   const chapter = chapters.find(c => c.id === chapterId) || chapters[0] || curriculum.chapters[0]
   const subject = subjects.find(item => item.id === subjectId) || subjects.find(item => item.id === 'science1')
   const subjectHasContent = chapters.length > 0
+  const lessonLanguage = subjectId === 'marathi'
+    ? (language === 'Hindi' ? 'Hindi' : 'Marathi')
+    : (language === 'Marathi' ? 'English' : language)
   const completed = chapters.filter(item => progress[item.id]).length
   const authenticated = Boolean(account || adminSession)
   const canSaveProgress = authenticated && !guestMode
@@ -725,7 +730,8 @@ function App() {
         </nav>
         <AppPreferences
           className="sidebar-preferences"
-          language={language}
+          language={lessonLanguage}
+          subjectId={subjectId}
           setLanguage={setLanguage}
           textSize={textSize}
           changeTextSize={changeTextSize}
@@ -752,7 +758,8 @@ function App() {
           </div>
           <AppPreferences
             className="topbar-preferences"
-            language={language}
+            language={lessonLanguage}
+            subjectId={subjectId}
             setLanguage={setLanguage}
             textSize={textSize}
             changeTextSize={changeTextSize}
@@ -785,7 +792,7 @@ function App() {
           guestMode={guestMode}
         />}
         {page === 'library' && <LibraryPage subjects={subjects} search={search} setSearch={setSearch} openSubject={openSubject} />}
-        {page === 'subject' && <SubjectPage subject={subject} navigate={navigate} openChapter={openChapter} guestMode={guestMode} language={language} />}
+        {page === 'subject' && <SubjectPage subject={subject} navigate={navigate} openChapter={openChapter}         guestMode={guestMode} language={lessonLanguage} />}
         {page === 'subject-picker' && <SubjectPicker subjects={subjects} sectionTitle={sectionTitle} openSubject={openSubject} destination={sectionToOpen} guestMode={guestMode} />}
         {page !== 'home' && page !== 'library' && page !== 'formulas' && page !== 'subject' && page !== 'subject-picker' && page !== 'teacher' && <CourseContext subject={subject} navigate={navigate} />}
         {page === 'dashboard' && (subjectHasContent ? <DashboardPage chapters={chapters} openChapter={openChapter} progress={progress} completed={completed} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
@@ -805,7 +812,7 @@ function App() {
             openChapter={openChapter}
             navigate={navigate}
             openSection={openSection}
-            language={language}
+            language={lessonLanguage}
             setLanguage={setLanguage}
           />
           : <ChapterPage
@@ -819,7 +826,7 @@ function App() {
             onRequireSignIn={openSignIn}
             initialPageIndex={resumeLocation?.chapterId === chapter.id ? resumeLocation.pageIndex : 0}
             onPageChange={saveResumePage}
-            language={language}
+            language={lessonLanguage}
             setLanguage={setLanguage}
             navigate={navigate}
             openSection={openSection}
@@ -827,15 +834,15 @@ function App() {
         {page === 'formulas' && <FormulaLibraryPage subjects={subjects} guestMode={guestMode} />}
         {page === 'teacher' && <TeacherPage />}
         {page === 'lab' && (subject.id === 'science2'
-          ? <Science2ActivityPage chapters={chapters} openChapter={openChapter} language={language} setLanguage={setLanguage} />
+          ? <Science2ActivityPage chapters={chapters} openChapter={openChapter} language={lessonLanguage} setLanguage={setLanguage} />
           : subjectHasContent ? <LabPage /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'quiz' && (subject.id === 'science2'
-          ? <Science2QuizPage chapter={chapter} language={language} setLanguage={setLanguage} />
-          : subjectHasContent ? <QuizPage chapter={chapter} language={language} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+          ? <Science2QuizPage chapter={chapter} language={lessonLanguage} setLanguage={setLanguage} />
+          : subjectHasContent ? <QuizPage chapter={chapter} language={lessonLanguage} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'question-bank' && (subject.id === 'science2'
-          ? <Science2QuestionBankPage chapter={chapter} language={language} setLanguage={setLanguage} />
-          : subjectHasContent ? <QuestionBankPage chapter={chapter} openChapter={openChapter} language={language} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
-        {page === 'revision' && (subjectHasContent ? <RevisionPage chapters={chapters} openChapter={openChapter} language={language} setLanguage={setLanguage} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+          ? <Science2QuestionBankPage chapter={chapter} language={lessonLanguage} setLanguage={setLanguage} />
+          : subjectHasContent ? <QuestionBankPage chapter={chapter} openChapter={openChapter} language={lessonLanguage} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+        {page === 'revision' && (subjectHasContent ? <RevisionPage chapters={chapters} openChapter={openChapter} language={lessonLanguage} setLanguage={setLanguage} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'account' && !guestMode && <AccountPage account={account} adminSession={adminSession} setAccount={updateAccount} setAdminSession={setAdminSession} navigate={navigate} />}
         {page === 'reset-password' && <PasswordSetupPage navigate={navigate} />}
         {CONTENT_SECTION_IDS.has(page === 'chapter' ? 'library' : page) && (
@@ -1138,9 +1145,12 @@ function PageHeading({ eyebrow, title, text }) {
   return <div className="page-heading"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{text && <p>{text}</p>}</div>
 }
 
-function AppPreferences({ className = '', language, setLanguage, textSize, changeTextSize }) {
+function AppPreferences({ className = '', language, subjectId = 'science1', setLanguage, textSize, changeTextSize }) {
   const sizes = ['normal', 'large', 'largest']
   const sizeIndex = sizes.indexOf(textSize)
+  const options = subjectId === 'marathi'
+    ? [{ value: 'Marathi', label: 'Marathi' }, { value: 'Hindi', label: 'Hindi' }]
+    : [{ value: 'English', label: 'English' }, { value: 'Hindi', label: 'Hindi' }]
   return <div className={`app-preferences ${className}`}>
     <label className="preference-language">
       <Languages size={16} aria-hidden="true" />
@@ -1151,8 +1161,7 @@ function AppPreferences({ className = '', language, setLanguage, textSize, chang
         aria-label="Lesson language, where translations are available"
         title="Choose the language for translated lessons"
       >
-        <option>English</option>
-        <option>Hindi</option>
+        {options.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
       </select>
     </label>
     <div className="text-size-control" role="group" aria-label="Text size">
@@ -7332,7 +7341,15 @@ function QuizPage({ chapter, language }) {
   const [done, setDone] = useState(false)
   const questions = language === 'Hindi' && chapter.quizHindi?.length
     ? chapter.quizHindi
-    : quizData[chapter.id] || quizData.gravitation
+    : language === 'Marathi' && chapter.questions?.length
+      ? chapter.questions.map(question => [
+        question.question,
+        question.answer,
+        'अपूर्ण पर्याय',
+        'योग्य पर्याय नाही',
+        'पाठाशी संबंधित नाही',
+      ])
+      : quizData[chapter.id] || quizData.gravitation
   const q = questions[index]
 
   const choose = (option) => {
@@ -7443,6 +7460,7 @@ function QuestionBankPage({ chapter, openChapter, language }) {
 
 function RevisionPage({ chapters, openChapter, language, setLanguage }) {
   const hasHindiNotes = chapters.some(chapter => chapter.objectivesHindi?.length)
+  const marathiRevision = chapters.some(chapter => chapter.id?.startsWith('marathi-'))
   return <div className="content">
     <PageHeading
       eyebrow={language === 'Hindi' ? 'त्वरित पुनरावृत्ति' : 'QUICK REVISION'}
@@ -7453,7 +7471,7 @@ function RevisionPage({ chapters, openChapter, language, setLanguage }) {
       <Languages size={16} />
       <span>{language === 'Hindi' ? 'पुनरावृत्ति की भाषा' : 'Revision language'}</span>
       <select value={language} onChange={event => setLanguage(event.target.value)} aria-label="Revision language">
-        <option>English</option>
+        <option>{marathiRevision ? 'Marathi' : 'English'}</option>
         <option>Hindi</option>
       </select>
     </label>
