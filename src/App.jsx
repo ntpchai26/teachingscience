@@ -56,6 +56,10 @@ const chaptersForSubject = subjectId => subjectId === 'science2'
 const guestChaptersForSubject = subjectId => chaptersForSubject(subjectId).slice(0, 1)
 const allCourseChapters = [...curriculum.chapters, ...science2Chapters, ...marathiCurriculum.chapters]
 
+const localized = (language, english, hindi) => language === 'Hindi'
+  ? (hindi || english)
+  : english
+
 const subjectIdForChapter = id =>
   marathiCurriculum.chapters.some(chapter => chapter.id === id)
     ? 'marathi'
@@ -781,7 +785,7 @@ function App() {
           guestMode={guestMode}
         />}
         {page === 'library' && <LibraryPage subjects={subjects} search={search} setSearch={setSearch} openSubject={openSubject} />}
-        {page === 'subject' && <SubjectPage subject={subject} navigate={navigate} openChapter={openChapter} guestMode={guestMode} />}
+        {page === 'subject' && <SubjectPage subject={subject} navigate={navigate} openChapter={openChapter} guestMode={guestMode} language={language} />}
         {page === 'subject-picker' && <SubjectPicker subjects={subjects} sectionTitle={sectionTitle} openSubject={openSubject} destination={sectionToOpen} guestMode={guestMode} />}
         {page !== 'home' && page !== 'library' && page !== 'formulas' && page !== 'subject' && page !== 'subject-picker' && page !== 'teacher' && <CourseContext subject={subject} navigate={navigate} />}
         {page === 'dashboard' && (subjectHasContent ? <DashboardPage chapters={chapters} openChapter={openChapter} progress={progress} completed={completed} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
@@ -953,15 +957,15 @@ function HomePage({
   )
 }
 
-function ChapterCard({ chapter, index, openChapter }) {
+function ChapterCard({ chapter, index, openChapter, language = 'English' }) {
   const icons = [Atom, LayoutDashboard, FlaskConical, ZapIcon, ThermometerIcon, SunIcon]
   const Icon = icons[index] || BookOpen
   return (
     <button className="chapter-card" onClick={() => openChapter(chapter.id)} style={{ '--accent': chapter.accent }}>
       <span className="chapter-icon"><Icon size={22} /></span>
-      <span className="chapter-number">CHAPTER {String(chapter.number).padStart(2, '0')}</span>
-      <strong>{chapter.title}</strong>
-      <small>{chapter.pages.length} source pages</small>
+      <span className="chapter-number">{language === 'Hindi' ? 'अध्याय' : 'CHAPTER'} {String(chapter.number).padStart(2, '0')}</span>
+      <strong>{localized(language, chapter.title, chapter.titleHindi)}</strong>
+      <small>{chapter.pages.length} {language === 'Hindi' ? 'पाठ्यपुस्तक पृष्ठ' : 'source pages'}</small>
       <span className="card-arrow"><ChevronRight size={17} /></span>
     </button>
   )
@@ -1062,7 +1066,7 @@ function FormulaLibraryPage({ subjects, guestMode }) {
   </div>
 }
 
-function SubjectPage({ subject, navigate, openChapter, guestMode }) {
+function SubjectPage({ subject, navigate, openChapter, guestMode, language = 'English' }) {
   const chapters = guestMode ? guestChaptersForSubject(subject.id) : chaptersForSubject(subject.id)
   const hasContent = chapters.length > 0
   return (
@@ -1070,13 +1074,15 @@ function SubjectPage({ subject, navigate, openChapter, guestMode }) {
       <button className="back-library" onClick={() => navigate('library')}>← All subjects</button>
       <PageHeading
         eyebrow="COURSE CONTENT"
-        title={hasContent ? 'Explore chapters' : `${subject.name} chapters`}
+        title={hasContent
+          ? (language === 'Hindi' ? 'अध्याय देखें' : 'Explore chapters')
+          : `${subject.name} chapters`}
         text={hasContent
-          ? `${subject.name} · ${subject.description}${guestMode ? ' · Guest preview: Chapter 1 only' : ''}`
+          ? `${subject.name} · ${subject.description}${guestMode ? (language === 'Hindi' ? ' · अतिथि पूर्वावलोकन: केवल अध्याय 1' : ' · Guest preview: Chapter 1 only') : ''}`
           : `${subject.description} · Subject content will be added later.`}
       />
       {hasContent
-        ? <div className="chapter-grid">{chapters.map((chapter, index) => <ChapterCard key={chapter.id} chapter={chapter} index={index} openChapter={openChapter} />)}</div>
+        ? <div className="chapter-grid">{chapters.map((chapter, index) => <ChapterCard key={chapter.id} chapter={chapter} index={index} openChapter={openChapter} language={language} />)}</div>
         : <section className="subject-placeholder">
           <span>CONTENT COMING SOON</span>
           <h2>{subject.name} chapters will be added later.</h2>
@@ -1212,11 +1218,15 @@ function ChapterPage({
   return (
     <div className="content chapter-layout">
       <aside className="chapter-sidebar">
-        <button className="back-library" onClick={() => navigate('library')}>← All chapters</button>
-        <span className="chapter-kicker">CHAPTER {String(chapter.number).padStart(2, '0')}</span>
-        <h2>{chapter.title}</h2>
+        <button className="back-library" onClick={() => navigate('library')}>{language === 'Hindi' ? '← सभी अध्याय' : '← All chapters'}</button>
+        <span className="chapter-kicker">{language === 'Hindi' ? 'अध्याय' : 'CHAPTER'} {String(chapter.number).padStart(2, '0')}</span>
+        <h2>{localized(language, chapter.title, chapter.titleHindi)}</h2>
         <div className="chapter-tabs">
-          {['visual', 'concepts', 'learn', 'overview', 'source'].map(t => <button key={t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{{ visual: 'Picture Pages', concepts: 'Concepts', learn: 'Learn', overview: 'Overview', source: 'PDF Source' }[t]}</button>)}
+          {['visual', 'concepts', 'learn', 'overview', 'source'].map(t => <button key={t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{
+            language === 'Hindi'
+              ? { visual: 'चित्र पृष्ठ', concepts: 'अवधारणाएँ', learn: 'अध्ययन', overview: 'अवलोकन', source: 'PDF पुस्तक' }[t]
+              : { visual: 'Picture Pages', concepts: 'Concepts', learn: 'Learn', overview: 'Overview', source: 'PDF Source' }[t]
+          }</button>)}
         </div>
         <div className="chapter-pages">
           {chapter.pages.map((p, i) => (
@@ -1248,14 +1258,17 @@ function ChapterPage({
             : chapter.id === 'space'
               ? <SpaceVisualPages />
             : <ChapterVisualPages chapter={chapter} language={language} setLanguage={setLanguage} />)}
-        {tab === 'concepts' && <ConceptGuide chapter={chapter} />}
+        {tab === 'concepts' && <ConceptGuide chapter={chapter} language={language} />}
         {tab === 'learn' && <>
-          <div className="lesson-meta"><span>{chapter.id.startsWith('marathi-') ? 'STANDARD X MARATHI' : 'STANDARD X SCIENCE'} · CHAPTER {String(chapter.number).padStart(2, '0')}</span><span>{complete ? 'CHAPTER COMPLETED' : 'TEXTBOOK LESSON'}</span></div>
-          <h1>{chapter.title}</h1>
+          <div className="lesson-meta"><span>{language === 'Hindi'
+            ? (chapter.id.startsWith('marathi-') ? 'दसवीं मराठी' : 'दसवीं विज्ञान')
+            : (chapter.id.startsWith('marathi-') ? 'STANDARD X MARATHI' : 'STANDARD X SCIENCE')
+          } · {language === 'Hindi' ? 'अध्याय' : 'CHAPTER'} {String(chapter.number).padStart(2, '0')}</span><span>{language === 'Hindi' ? (complete ? 'अध्याय पूर्ण' : 'पाठ्यपुस्तक पाठ') : (complete ? 'CHAPTER COMPLETED' : 'TEXTBOOK LESSON')}</span></div>
+          <h1>{localized(language, chapter.title, chapter.titleHindi)}</h1>
           <section className="reader-progress-card" aria-label="Reading progress">
             <div className="reader-progress-heading">
-              <span>YOUR READING PROGRESS</span>
-              <strong>Page {pageIndex + 1} of {chapter.pages.length}</strong>
+              <span>{language === 'Hindi' ? 'आपकी अध्ययन प्रगति' : 'YOUR READING PROGRESS'}</span>
+              <strong>{language === 'Hindi' ? `पृष्ठ ${pageIndex + 1} / ${chapter.pages.length}` : `Page ${pageIndex + 1} of ${chapter.pages.length}`}</strong>
             </div>
             <div
               className="reader-progress-track"
@@ -1269,17 +1282,17 @@ function ChapterPage({
               <span style={{ width: `${pageProgress}%` }} />
             </div>
             <div className="reader-page-details">
-              <span><b>TEXTBOOK PAGE</b>{source.bookPage}</span>
-              <span><b>PDF SOURCE</b>{source.pdfPage}</span>
-              <span><b>READING TIME</b>{readingMinutes ? `~${readingMinutes} min` : '—'}</span>
+              <span><b>{language === 'Hindi' ? 'पाठ्यपुस्तक पृष्ठ' : 'TEXTBOOK PAGE'}</b>{source.bookPage}</span>
+              <span><b>{language === 'Hindi' ? 'PDF स्रोत' : 'PDF SOURCE'}</b>{source.pdfPage}</span>
+              <span><b>{language === 'Hindi' ? 'पठन समय' : 'READING TIME'}</b>{readingMinutes ? `~${readingMinutes} ${language === 'Hindi' ? 'मिनट' : 'min'}` : '—'}</span>
             </div>
           </section>
-          <div className="lead-note"><Sparkles size={18} /><div><b>Learning goal</b><p>{chapter.objectives.join(' · ')}</p></div></div>
+          <div className="lead-note"><Sparkles size={18} /><div><b>{language === 'Hindi' ? 'अध्ययन लक्ष्य' : 'Learning goal'}</b><p>{(language === 'Hindi' ? chapter.objectivesHindi || chapter.objectives : chapter.objectives).join(' · ')}</p></div></div>
           <div className="reader-content">
             {learnContent.status === 'loading' && <div className="learn-empty"><span className="reader-state-icon"><BookOpen size={20} /></span><strong>Preparing your lesson</strong><span>Loading published textbook text…</span></div>}
             {learnContent.status === 'error' && <div className="learn-empty learn-error"><strong>Lesson text couldn’t be loaded</strong><span>{learnContent.error}</span><button className="text-button" onClick={() => setTab('source')}>View original PDF page <ChevronRight size={15} /></button></div>}
-            {learnContent.status === 'ready' && uploadedPage && <SourceText text={uploadedPage.text} />}
-            {learnContent.status === 'ready' && !uploadedPage && source.text && <SourceText text={source.text} />}
+            {learnContent.status === 'ready' && uploadedPage && <SourceText text={language === 'Hindi' ? (source.textHindi || uploadedPage.text) : uploadedPage.text} />}
+            {learnContent.status === 'ready' && !uploadedPage && source.text && <SourceText text={language === 'Hindi' ? (source.textHindi || source.text) : source.text} />}
             {learnContent.status === 'ready' && !uploadedPage && !source.text && (
               <div className="learn-empty"><span className="reader-state-icon"><BookOpen size={20} /></span><strong>Text for this page isn’t published yet</strong><span>Continue studying from the original textbook page.</span><button className="text-button" onClick={() => setTab('source')}>View original PDF page <ChevronRight size={15} /></button></div>
             )}
@@ -1295,7 +1308,7 @@ function ChapterPage({
               </button>}
           </div>
         </>}
-        {tab === 'overview' && <Overview chapter={chapter} openSection={openSection} />}
+        {tab === 'overview' && <Overview chapter={chapter} openSection={openSection} language={language} />}
         {tab === 'source' && <div className="pdf-panel"><h1>Original PDF page {source.pdfPage}</h1><iframe src={`${chapter.pdf || '/resource/science.pdf'}#page=${source.pdfPage}`} title="Original textbook PDF" /></div>}
         {nextChapter.id !== chapter.id && tab === 'learn' && <button className="next-chapter" onClick={() => openChapter(nextChapter.id)}>Next chapter: {nextChapter.title} <ChevronRight size={16} /></button>}
       </article>
@@ -7005,26 +7018,27 @@ function ChapterDiagram({ chapter, kind }) {
   return generic
 }
 
-function ConceptGuide({ chapter }) {
+function ConceptGuide({ chapter, language = 'English' }) {
   const topics = chapter.topicObjects || []
   return (
     <div className="concept-guide">
-      <div className="lesson-meta"><span>SIMPLE EXPLANATIONS</span><span>{topics.length} key concepts</span></div>
-      <h1>{chapter.title}</h1>
+      <div className="lesson-meta"><span>{language === 'Hindi' ? 'सरल व्याख्या' : 'SIMPLE EXPLANATIONS'}</span><span>{topics.length} {language === 'Hindi' ? 'मुख्य अवधारणाएँ' : 'key concepts'}</span></div>
+      <h1>{localized(language, chapter.title, chapter.titleHindi)}</h1>
       <p className="concept-intro">
-        Read each concept as four small steps: <b>What</b> is it, <b>Why</b> it matters,
-        <b> How</b> it works, and an everyday <b>example</b>.
+        {language === 'Hindi'
+          ? <>प्रत्येक अवधारणा को चार चरणों में समझें: <b>क्या है</b>, <b>क्यों महत्वपूर्ण है</b>, <b>कैसे कार्य करता है</b>, और एक <b>उदाहरण</b>।</>
+          : <>Read each concept as four small steps: <b>What</b> is it, <b>Why</b> it matters, <b>How</b> it works, and an everyday <b>example</b>.</>}
       </p>
       {topics.map((topic, index) => (
         <article className="concept-card" key={topic.title}>
           <div className="concept-number">{String(index + 1).padStart(2, '0')}</div>
           <div className="concept-body">
-            <h2>{topic.title}</h2>
+            <h2>{localized(language, topic.title, topic.titleHindi)}</h2>
             <div className="concept-grid">
-              <section><span>WHAT</span><p>{topic.what}</p></section>
-              <section><span>WHY</span><p>{topic.why}</p></section>
-              <section><span>HOW</span><p>{topic.how}</p></section>
-              <section><span>EXAMPLE</span><p>{topic.example}</p></section>
+              <section><span>{language === 'Hindi' ? 'क्या है' : 'WHAT'}</span><p>{localized(language, topic.what, topic.whatHindi)}</p></section>
+              <section><span>{language === 'Hindi' ? 'क्यों महत्वपूर्ण' : 'WHY'}</span><p>{localized(language, topic.why, topic.whyHindi)}</p></section>
+              <section><span>{language === 'Hindi' ? 'कैसे कार्य करता है' : 'HOW'}</span><p>{localized(language, topic.how, topic.howHindi)}</p></section>
+              <section><span>{language === 'Hindi' ? 'उदाहरण' : 'EXAMPLE'}</span><p>{localized(language, topic.example, topic.exampleHindi)}</p></section>
             </div>
             {topic.formula && <div className="formula"><b>Useful formula:</b> <code>{topic.formula}</code></div>}
             {topic.workedExamples?.length > 0 && (
@@ -7058,14 +7072,14 @@ function SourceText({ text }) {
   return <div className="source-text uploaded-source-text">{text.trim()}</div>
 }
 
-function Overview({ chapter, openSection }) {
+function Overview({ chapter, openSection, language = 'English' }) {
   return <>
-    <div className="lesson-meta"><span>CHAPTER OVERVIEW</span></div>
-    <h1>{chapter.title}</h1>
-    <p className="overview-intro">{chapter.subtitle}. Use the objectives below as a study checklist.</p>
-    <h3>What you will learn</h3>
-    <div className="objective-list">{chapter.objectives.map((o, i) => <div key={o}><span>{i + 1}</span><p>{o}</p></div>)}</div>
-    <h3>Practice this chapter</h3>
+    <div className="lesson-meta"><span>{language === 'Hindi' ? 'अध्याय अवलोकन' : 'CHAPTER OVERVIEW'}</span></div>
+    <h1>{localized(language, chapter.title, chapter.titleHindi)}</h1>
+    <p className="overview-intro">{localized(language, chapter.subtitle, chapter.subtitleHindi)}. {language === 'Hindi' ? 'नीचे दिए गए उद्देश्यों को अध्ययन सूची के रूप में इस्तेमाल करें।' : 'Use the objectives below as a study checklist.'}</p>
+    <h3>{language === 'Hindi' ? 'आप क्या सीखेंगे' : 'What you will learn'}</h3>
+    <div className="objective-list">{(language === 'Hindi' ? chapter.objectivesHindi || chapter.objectives : chapter.objectives).map((o, i) => <div key={o}><span>{i + 1}</span><p>{o}</p></div>)}</div>
+    <h3>{language === 'Hindi' ? 'इस अध्याय का अभ्यास करें' : 'Practice this chapter'}</h3>
     <div className="overview-actions">
       <button className="secondary" onClick={() => openSection('quiz')}><Trophy size={17} /> Take a quiz</button>
       <button className="secondary" onClick={() => openSection('teacher')}><Sparkles size={17} /> Ask AI teacher</button>
@@ -7316,7 +7330,9 @@ function QuizPage({ chapter, language }) {
   const [answer, setAnswer] = useState(null)
   const [score, setScore] = useState(0)
   const [done, setDone] = useState(false)
-  const questions = quizData[chapter.id] || quizData.gravitation
+  const questions = language === 'Hindi' && chapter.quizHindi?.length
+    ? chapter.quizHindi
+    : quizData[chapter.id] || quizData.gravitation
   const q = questions[index]
 
   const choose = (option) => {
@@ -7331,8 +7347,7 @@ function QuizPage({ chapter, language }) {
   }
 
   return <div className="content">
-    <PageHeading eyebrow="ASSESSMENT" title="Chapter Practice" text={`Chapter ${chapter.number}: ${chapter.title}`} />
-    {language === 'Hindi' && <p className="language-availability-note" role="status">Hindi is available for Science 2 lessons and Gravitation picture pages; this Science 1 quiz is in English.</p>}
+    <PageHeading eyebrow={language === 'Hindi' ? 'मूल्यांकन' : 'ASSESSMENT'} title={language === 'Hindi' ? 'अध्याय अभ्यास' : 'Chapter Practice'} text={`${language === 'Hindi' ? 'अध्याय' : 'Chapter'} ${chapter.number}: ${localized(language, chapter.title, chapter.titleHindi)}`} />
     <div className="quiz-layout">
       <aside className="quiz-info"><span className="eyebrow">CURRENT TEST</span><h3>{chapter.title}</h3><div className="quiz-progress">{questions.map((_, i) => <span key={i} className={i < index ? 'done' : i === index ? 'current' : ''} />)}</div><p>{index + 1} of {questions.length} questions</p></aside>
       <section className="quiz-card">
@@ -7356,9 +7371,12 @@ function QuizPage({ chapter, language }) {
 function QuestionBankPage({ chapter, openChapter, language }) {
   const [filter, setFilter] = useState('All')
   const [search, setSearch] = useState('')
-  const questions = chapter.id === 'gravitation'
+  const englishOrMarathiQuestions = chapter.id === 'gravitation'
     ? gravitationQuestions
     : chapter.questions || []
+  const questions = language === 'Hindi' && chapter.questionsHindi?.length
+    ? chapter.questionsHindi
+    : englishOrMarathiQuestions
   const query = search.trim().toLowerCase()
   const visibleQuestions = questions.filter(question =>
     (filter === 'All' || question.type === filter) &&
@@ -7368,8 +7386,10 @@ function QuestionBankPage({ chapter, openChapter, language }) {
   return <div className="content question-bank">
     <PageHeading
       eyebrow="WORKED PRACTICE"
-      title={`${chapter.title} Question Bank`}
-      text="Original practice covering the chapter’s core ideas, with step-by-step answers and explanations."
+      title={`${localized(language, chapter.title, chapter.titleHindi)} ${language === 'Hindi' ? 'प्रश्न बैंक' : 'Question Bank'}`}
+      text={language === 'Hindi'
+        ? 'अध्याय की मुख्य अवधारणाओं पर चरणबद्ध उत्तर और व्याख्या।'
+        : 'Original practice covering the chapter’s core ideas, with step-by-step answers and explanations.'}
     />
     {language === 'Hindi' && <p className="language-availability-note" role="status">Hindi is available for Science 2 lessons and Gravitation picture pages; this Science 1 question bank is in English.</p>}
     {questions.length > 0 ? <>
