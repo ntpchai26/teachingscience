@@ -7220,7 +7220,7 @@ function DashboardPage({ chapters, openChapter, openQuizChapter, progress, compl
   const recommendation = getRecommendedChapter(chapters, courseQuizHistory, progress)
   const attemptCount = getQuizAttemptCount(courseQuizHistory)
   const averageMastery = attemptCount ? getAverageMastery(courseQuizHistory) : null
-  const dailyPractice = getDailyPracticeSummary(courseQuizHistory, dailyGoal)
+  const dailyPractice = getDailyPracticeSummary(quizHistory, dailyGoal)
   const updateDailyGoal = goal => {
     setDailyGoal(goal)
     try {
@@ -7246,6 +7246,7 @@ function DashboardPage({ chapters, openChapter, openQuizChapter, progress, compl
           <p>{dailyPractice.remaining
             ? `${dailyPractice.remaining} more ${dailyPractice.remaining === 1 ? 'quiz' : 'quizzes'} to reach today's goal.`
             : 'Goal reached today. Nice work building your knowledge.'}</p>
+          <small className="daily-practice-scope">Counts quizzes across all courses on this device.</small>
         </div>
         <div className="daily-practice-streak" aria-label={`${dailyPractice.streak} practice day streak`}>
           <Trophy size={17} aria-hidden="true" />

@@ -563,6 +563,7 @@ html[data-text-size="largest"] main .lesson :is(p,li,button,label,small,summary)
 .daily-practice-top,.daily-practice-controls{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .daily-practice h3{margin:6px 0}
 .daily-practice p{margin:0;color:#7d889a;font-size:12px;line-height:1.55}
+.daily-practice .daily-practice-scope{display:block;margin-top:3px;color:#8b95a5;font-size:10px}
 .daily-practice-streak{min-width:76px;display:grid;grid-template-columns:20px auto;align-items:center;justify-content:center;column-gap:5px;padding:9px 12px;border-radius:10px;background:#fff8e8;color:#986a12}
 .daily-practice-streak svg{grid-row:span 2}
 .daily-practice-streak b{font-size:18px;line-height:1}
@@ -603,7 +604,7 @@ html[data-text-size="largest"] main .lesson :is(p,li,button,label,small,summary)
 [data-theme="dark"] .next-step-card{background:linear-gradient(120deg,#202735 0%,#25263b 100%);border-color:#3a3b52}
 [data-theme="dark"] .next-step-card h2,[data-theme="dark"] .quiz-review article>b{color:#dce3ef}
 [data-theme="dark"] .next-step-card p,[data-theme="dark"] .quiz-review article{color:#bdc7d7}
-[data-theme="dark"] .daily-practice p,[data-theme="dark"] .daily-practice-controls{color:#bdc7d7}
+[data-theme="dark"] .daily-practice p,[data-theme="dark"] .daily-practice-controls,[data-theme="dark"] .daily-practice .daily-practice-scope{color:#bdc7d7}
 [data-theme="dark"] .daily-practice-streak{background:#3a3324;color:#f1d48d}
 [data-theme="dark"] .daily-practice-progress{background:#30394a}
 [data-theme="dark"] .daily-practice-options button{background:#252d3b;color:#dce3ef;border-color:#3a4559}
