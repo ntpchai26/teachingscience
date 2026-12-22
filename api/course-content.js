@@ -3,6 +3,8 @@ const { sendJson } = require('./_lib/http.cjs')
 const handlers = {
   file: require('./_lib/course-content/file.cjs'),
   items: require('./_lib/course-content/items.cjs'),
+  community: require('./_lib/community.cjs').handler,
+  'community-media': require('./_lib/community.cjs').mediaHandler,
   notifications: require('./_lib/notifications.cjs').handler,
   upload: require('./_lib/course-content/upload.cjs'),
 }

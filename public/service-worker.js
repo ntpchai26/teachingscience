@@ -98,9 +98,16 @@ self.addEventListener('push', event => {
 
 self.addEventListener('notificationclick', event => {
   event.notification.close()
-  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(windows => {
+  const data = event.notification.data || {}
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async windows => {
     const app = windows.find(client => new URL(client.url).origin === self.location.origin)
-    if (app) return app.focus()
-    return self.clients.openWindow('/')
+    if (app) {
+      await app.focus()
+      app.postMessage({ type: 'science-navigate', section: data.section, questionId: data.questionId })
+      return
+    }
+    const destination = new URL('/', self.location.origin)
+    if (data.section === 'community') destination.searchParams.set('open', 'community')
+    return self.clients.openWindow(destination.toString())
   }))
 })

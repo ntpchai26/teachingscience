@@ -73,6 +73,15 @@ async function getDatabase() {
         { unique: true },
       ),
       database.collection('push_subscriptions').createIndex({ userId: 1 }),
+      database.collection('community_questions').createIndex({ createdAt: -1 }),
+      database.collection('community_questions').createIndex({ authorId: 1, createdAt: -1 }),
+      database.collection('community_questions').createIndex({ verifiedAt: -1 }),
+      database.collection('community_questions').createIndex({ status: 1, createdAt: -1 }),
+      database.collection('community_questions').createIndex({ status: 1, verifiedAt: -1 }),
+      database.collection('community_answers').createIndex({ questionId: 1, createdAt: 1 }),
+      database.collection('community_answers').createIndex({ status: 1, createdAt: -1 }),
+      database.collection('community_answers').createIndex({ authorId: 1, createdAt: -1 }),
+      database.collection('community_answers').createIndex({ questionId: 1, status: 1, verifiedAt: -1 }),
     ])
   }
 
@@ -87,6 +96,7 @@ async function getDatabase() {
     database,
     bucket: new GridFSBucket(database, { bucketName: 'lesson_pdfs' }),
     contentBucket: new GridFSBucket(database, { bucketName: 'course_content_pdfs' }),
+    communityBucket: new GridFSBucket(database, { bucketName: 'community_media' }),
   }
 }
 
