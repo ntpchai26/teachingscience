@@ -21,7 +21,9 @@ import { getTeacherAnswer } from './teacherKnowledge.mjs'
 import {
   getAverageMastery,
   getChapterMastery,
+  getDueReviews,
   getQuizAttemptCount,
+  getReviewIntervalDays,
   getRecommendedChapter,
   QUIZ_HISTORY_KEY,
   readQuizHistory,
@@ -708,6 +710,16 @@ function App() {
     setRecentChapters(current => [{ subjectId: owner, chapterId: id }, ...current.filter(item => item.chapterId !== id)].slice(0, 4))
     navigate('chapter')
   }
+  const openQuizChapter = id => {
+    const owner = subjectIdForChapter(id)
+    if (guestMode && !offline && guestChaptersForSubject(owner)[0]?.id !== id) {
+      openSignIn()
+      return
+    }
+    setSubjectId(owner)
+    setChapterId(id)
+    navigate('quiz')
+  }
   const openSubject = (id, destination = 'subject') => {
     setSubjectId(id)
     const firstChapter = chaptersForSubject(id)[0]
@@ -885,7 +897,7 @@ function App() {
         {page === 'subject' && <SubjectPage subject={subject} navigate={navigate} openChapter={openChapter}         guestMode={guestMode} language={lessonLanguage} />}
         {page === 'subject-picker' && <SubjectPicker subjects={subjects} sectionTitle={sectionTitle} openSubject={openSubject} destination={sectionToOpen} guestMode={guestMode} />}
         {page !== 'home' && page !== 'library' && page !== 'formulas' && page !== 'subject' && page !== 'subject-picker' && page !== 'teacher' && <CourseContext subject={subject} navigate={navigate} />}
-        {page === 'dashboard' && (subjectHasContent ? <DashboardPage chapters={chapters} openChapter={openChapter} progress={progress} completed={completed} quizHistory={quizHistory} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+        {page === 'dashboard' && (subjectHasContent ? <DashboardPage chapters={chapters} openChapter={openChapter} openQuizChapter={openQuizChapter} progress={progress} completed={completed} quizHistory={quizHistory} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'chapter' && subjectHasContent && (subject.id === 'science2'
           ? <Science2ChapterPage
             key={chapter.id}
@@ -7186,24 +7198,30 @@ function Overview({ chapter, openSection, language = 'English' }) {
   </>
 }
 
-function DashboardPage({ chapters, openChapter, progress, completed, quizHistory }) {
-  const recommendation = getRecommendedChapter(chapters, quizHistory, progress)
-  const attemptCount = getQuizAttemptCount(quizHistory)
-  const averageMastery = attemptCount ? getAverageMastery(quizHistory) : null
+function DashboardPage({ chapters, openChapter, openQuizChapter, progress, completed, quizHistory }) {
+  const courseQuizHistory = Object.fromEntries(chapters
+    .filter(chapter => quizHistory[chapter.id])
+    .map(chapter => [chapter.id, quizHistory[chapter.id]]))
+  const dueReviews = getDueReviews(courseQuizHistory)
+  const recommendation = getRecommendedChapter(chapters, courseQuizHistory, progress)
+  const attemptCount = getQuizAttemptCount(courseQuizHistory)
+  const averageMastery = attemptCount ? getAverageMastery(courseQuizHistory) : null
   return <div className="content">
     <PageHeading eyebrow="YOUR LEARNING" title="Dashboard" text="Keep building momentum, one concept at a time." />
     <div className="stats-grid">
       <Stat label="Chapters completed" value={completed} total={`/ ${chapters.length}`} />
       <Stat label="Book progress" value={Math.round(completed / chapters.length * 100)} total="%" />
-      <Stat label="Quiz attempts" value={attemptCount} total="" />
+      <Stat label="Reviews due" value={dueReviews.length} total="" />
       <Stat label="Average mastery" value={averageMastery ?? '—'} total={averageMastery === null ? '' : '%'} />
     </div>
     <section className="panel next-step-card">
       <div>
         <span className="eyebrow">PERSONALIZED NEXT STEP</span>
         <h2>{recommendation?.title || 'You’re all caught up'}</h2>
-        <p>{recommendation?.reason === 'needs-practice'
-          ? `Your best quiz result is ${getChapterMastery(quizHistory[recommendation.id])}%. Review this chapter, then try its quiz again.`
+        <p>{recommendation?.reason === 'review-due'
+          ? `This chapter is due for spaced review. Your latest quiz mastery was ${recommendation.mastery}%.`
+          : recommendation?.reason === 'needs-practice'
+          ? `Your best quiz result is ${getChapterMastery(courseQuizHistory[recommendation.id])}%. Review this chapter, then try its quiz again.`
           : recommendation?.reason === 'not-started'
             ? 'Start this chapter to keep moving through your course.'
             : recommendation
@@ -7211,17 +7229,22 @@ function DashboardPage({ chapters, openChapter, progress, completed, quizHistory
               : 'Complete a chapter quiz to get personalized practice recommendations.'}</p>
       </div>
       <div className="next-step-actions">
-        {recommendation && <button className="primary" onClick={() => openChapter(recommendation.id)}>
-          {recommendation.reason === 'needs-practice' ? 'Review chapter' : 'Open chapter'} <ChevronRight size={16} />
+        {recommendation && <button
+          className="primary"
+          onClick={() => recommendation.reason === 'not-started'
+            ? openChapter(recommendation.id)
+            : openQuizChapter(recommendation.id)}
+        >
+          {recommendation.reason === 'not-started' ? 'Open chapter' : 'Review now'} <ChevronRight size={16} />
         </button>}
-        <button className="secondary" onClick={() => downloadLearningReport(chapters, progress, quizHistory)}>Export report</button>
+        <button className="secondary" onClick={() => downloadLearningReport(chapters, progress, courseQuizHistory)}>Export report</button>
       </div>
     </section>
     <section className="dashboard-grid">
       <div className="panel progress-panel">
         <div className="panel-head"><div><span className="eyebrow">COURSE</span><h3>Learning progress</h3></div></div>
         {chapters.map(chapter => {
-          const mastery = getChapterMastery(quizHistory[chapter.id])
+          const mastery = getChapterMastery(courseQuizHistory[chapter.id])
           const isComplete = Boolean(progress[chapter.id])
           return (
             <button key={chapter.id} className="progress-row" onClick={() => openChapter(chapter.id)}>
@@ -7250,7 +7273,7 @@ function downloadLearningReport(chapters, progress, quizHistory) {
     return `"${safeText.replace(/"/g, '""')}"`
   }
   const rows = [
-    ['Chapter', 'Completed', 'Best quiz score', 'Questions', 'Best mastery', 'Attempts', 'Last attempt'],
+    ['Chapter', 'Completed', 'Best quiz score', 'Questions', 'Best mastery', 'Attempts', 'Last attempt', 'Next review due'],
     ...chapters.map(chapter => {
       const history = quizHistory[chapter.id]
       const attempts = history?.attempts || []
@@ -7263,6 +7286,7 @@ function downloadLearningReport(chapters, progress, quizHistory) {
         history ? `${getChapterMastery(history)}%` : '',
         attempts.length,
         attempts.at(-1)?.at || '',
+        attempts.at(-1)?.dueAt || '',
       ]
     }),
   ]
@@ -7535,6 +7559,7 @@ function QuizPage({ chapter, language, onQuizComplete }) {
     [chapter.id, quizLanguage],
   )
   const q = questions[index]
+  const nextReviewDays = getReviewIntervalDays(score, questions.length)
 
   const choose = (option) => {
     if (answer !== null) return
@@ -7571,6 +7596,7 @@ function QuizPage({ chapter, language, onQuizComplete }) {
             <span><Trophy size={32} /></span>
             <h2>{score === questions.length ? 'Excellent!' : 'Practice complete!'}</h2>
             <p>You scored <b>{score} / {questions.length}</b> · This attempt: <b>{Math.round(score / questions.length * 100)}%</b></p>
+            <p>Next spaced review: <b>{nextReviewDays} {nextReviewDays === 1 ? 'day' : 'days'}</b>.</p>
             {saveWarning && <p className="quiz-save-warning" role="status">{saveWarning}</p>}
             <button className="primary" onClick={reset}>Try again <RotateCcw size={16} /></button>
           </div>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, Check, ChevronRight, Languages, Volume2 } from 'lucide-react'
+import { getReviewIntervalDays } from './learningInsights.mjs'
 import { shuffleAnswers } from './quizUtils.mjs'
 
 const text = (language, english, hindi) => language === 'Hindi' ? hindi : english
@@ -276,6 +277,7 @@ export function Science2QuizPage({ chapter, language, setLanguage, onQuizComplet
   const question = chapter.topics[index]
   const options = optionsByQuestion[index][language === 'Hindi' ? 'Hindi' : 'English']
   const correct = language === 'Hindi' ? question.answerHindi : question.answer
+  const nextReviewDays = getReviewIntervalDays(score, chapter.topics.length)
 
   const choose = option => {
     if (answer !== null) return
@@ -344,6 +346,7 @@ export function Science2QuizPage({ chapter, language, setLanguage, onQuizComplet
                   <h2>{text(language, 'Practice complete!', 'अभ्यास पूरा!')}</h2>
                   <p>{text(language, 'You scored', 'आपका अंक')}: <b>{score} / {chapter.topics.length}</b></p>
                   <p>{text(language, 'This attempt', 'इस प्रयास में')}: <b>{Math.round(score / chapter.topics.length * 100)}%</b></p>
+                  <p>{text(language, `Next spaced review: ${nextReviewDays} ${nextReviewDays === 1 ? 'day' : 'days'}.`, `अगली पुनरावृत्ति ${nextReviewDays} दिन में।`)}</p>
                   {saveWarning && <p className="quiz-save-warning" role="status">{saveWarning}</p>}
                   <button className="primary" onClick={reset}>{text(language, 'Try again', 'फिर से प्रयास करें')}</button>
                 </div>

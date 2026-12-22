@@ -3,7 +3,10 @@ import assert from 'node:assert/strict'
 import {
   getAverageMastery,
   getChapterMastery,
+  getDueReviews,
   getQuizAttemptCount,
+  getReviewDueAt,
+  getReviewIntervalDays,
   getRecommendedChapter,
   readQuizHistory,
   recordQuizAttempt,
@@ -27,10 +30,54 @@ test('quiz history records attempts and retains each chapter best score', () => 
 })
 
 test('recommendation prioritizes low mastery, then incomplete chapters', () => {
-  const weakHistory = recordQuizAttempt({}, { chapterId: 'two', score: 1, total: 4 })
-  assert.equal(getRecommendedChapter(chapters, weakHistory, { one: true }).id, 'two')
+  const weakHistory = recordQuizAttempt({}, {
+    chapterId: 'two',
+    score: 1,
+    total: 4,
+    at: '2026-01-01T00:00:00.000Z',
+  })
+  const beforeReview = '2026-01-01T12:00:00.000Z'
+  assert.equal(getRecommendedChapter(chapters, weakHistory, { one: true }, beforeReview).id, 'two')
   assert.equal(getRecommendedChapter(chapters, {}, { one: true }).id, 'two')
   assert.equal(getRecommendedChapter(chapters, {}, { one: true, two: true }), null)
+})
+
+test('review intervals adapt to quiz mastery and overdue reviews sort oldest first', () => {
+  assert.equal(getReviewIntervalDays(0, 4), 1)
+  assert.equal(getReviewIntervalDays(2, 4), 2)
+  assert.equal(getReviewIntervalDays(3, 4), 4)
+  assert.equal(getReviewIntervalDays(4, 4), 14)
+  assert.equal(getReviewDueAt(3, 4, '2026-01-01T00:00:00.000Z'), '2026-01-05T00:00:00.000Z')
+
+  const history = recordQuizAttempt({}, {
+    chapterId: 'one',
+    score: 0,
+    total: 4,
+    at: '2026-01-01T00:00:00.000Z',
+  })
+  const withSecondAttempt = recordQuizAttempt(history, {
+    chapterId: 'two',
+    score: 0,
+    total: 4,
+    at: '2026-01-03T00:00:00.000Z',
+  })
+  const withOtherCourse = recordQuizAttempt(withSecondAttempt, {
+    chapterId: 'outside-this-course',
+    score: 0,
+    total: 4,
+    at: '2025-12-01T00:00:00.000Z',
+  })
+  const due = getDueReviews(withSecondAttempt, '2026-01-10T00:00:00.000Z')
+  const secondChapterRecommendation = getRecommendedChapter(
+    [chapters[1]],
+    withOtherCourse,
+    {},
+    '2026-01-10T00:00:00.000Z',
+  )
+
+  assert.deepEqual(due.map(review => review.chapterId), ['one', 'two'])
+  assert.equal(secondChapterRecommendation.id, 'two')
+  assert.equal(secondChapterRecommendation.reason, 'review-due')
 })
 
 test('quiz history ignores malformed storage and invalid attempts', () => {
