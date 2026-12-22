@@ -19,8 +19,10 @@ import Science2ChapterPage, {
 } from './Science2ChapterPage'
 import { getTeacherAnswer } from './teacherKnowledge.mjs'
 import {
+  DAILY_PRACTICE_GOAL_KEY,
   getAverageMastery,
   getChapterMastery,
+  getDailyPracticeSummary,
   getDueReviews,
   getQuizAttemptCount,
   getReviewIntervalDays,
@@ -7199,13 +7201,35 @@ function Overview({ chapter, openSection, language = 'English' }) {
 }
 
 function DashboardPage({ chapters, openChapter, openQuizChapter, progress, completed, quizHistory }) {
+  const [dailyGoal, setDailyGoal] = useState(() => {
+    try {
+      const storedGoal = Number(localStorage.getItem(DAILY_PRACTICE_GOAL_KEY))
+      return [1, 2, 3].includes(storedGoal) ? storedGoal : 1
+    } catch {
+      return 1
+    }
+  })
+  const [goalStorageWarning, setGoalStorageWarning] = useState('')
   const courseQuizHistory = Object.fromEntries(chapters
     .filter(chapter => quizHistory[chapter.id])
     .map(chapter => [chapter.id, quizHistory[chapter.id]]))
   const dueReviews = getDueReviews(courseQuizHistory)
+  const dueReviewItems = dueReviews
+    .map(review => ({ ...review, chapter: chapters.find(chapter => chapter.id === review.chapterId) }))
+    .filter(review => review.chapter)
   const recommendation = getRecommendedChapter(chapters, courseQuizHistory, progress)
   const attemptCount = getQuizAttemptCount(courseQuizHistory)
   const averageMastery = attemptCount ? getAverageMastery(courseQuizHistory) : null
+  const dailyPractice = getDailyPracticeSummary(quizHistory, dailyGoal)
+  const updateDailyGoal = goal => {
+    setDailyGoal(goal)
+    try {
+      localStorage.setItem(DAILY_PRACTICE_GOAL_KEY, String(goal))
+      setGoalStorageWarning('')
+    } catch {
+      setGoalStorageWarning('Your goal could not be saved in this browser.')
+    }
+  }
   return <div className="content">
     <PageHeading eyebrow="YOUR LEARNING" title="Dashboard" text="Keep building momentum, one concept at a time." />
     <div className="stats-grid">
@@ -7214,6 +7238,39 @@ function DashboardPage({ chapters, openChapter, openQuizChapter, progress, compl
       <Stat label="Reviews due" value={dueReviews.length} total="" />
       <Stat label="Average mastery" value={averageMastery ?? '—'} total={averageMastery === null ? '' : '%'} />
     </div>
+    <section className="panel daily-practice" aria-labelledby="daily-practice-title">
+      <div className="daily-practice-top">
+        <div>
+          <span className="eyebrow">YOUR ROUTINE</span>
+          <h3 id="daily-practice-title">Daily practice goal</h3>
+          <p>{dailyPractice.remaining
+            ? `${dailyPractice.remaining} more ${dailyPractice.remaining === 1 ? 'quiz' : 'quizzes'} to reach today's goal.`
+            : 'Goal reached today. Nice work building your knowledge.'}</p>
+          <small className="daily-practice-scope">Counts quizzes across all courses on this device.</small>
+        </div>
+        <div className="daily-practice-streak" aria-label={`${dailyPractice.streak} practice day streak`}>
+          <Trophy size={17} aria-hidden="true" />
+          <b>{dailyPractice.streak}</b>
+          <small>day streak</small>
+        </div>
+      </div>
+      <div className="daily-practice-progress" role="progressbar" aria-label="Daily quiz goal progress" aria-valuemin="0" aria-valuemax={dailyGoal} aria-valuenow={Math.min(dailyPractice.completed, dailyGoal)}>
+        <div style={{ width: `${Math.min(dailyPractice.completed / dailyGoal, 1) * 100}%` }} />
+      </div>
+      <div className="daily-practice-controls">
+        <span>{Math.min(dailyPractice.completed, dailyGoal)} of {dailyGoal} quizzes today</span>
+        <div role="group" aria-label="Set daily quiz goal" className="daily-practice-options">
+          {[1, 2, 3].map(goal => <button
+            key={goal}
+            type="button"
+            className={dailyGoal === goal ? 'selected' : ''}
+            aria-pressed={dailyGoal === goal}
+            onClick={() => updateDailyGoal(goal)}
+          >{goal} / day</button>)}
+        </div>
+      </div>
+      {goalStorageWarning && <p className="daily-practice-warning" role="status">{goalStorageWarning}</p>}
+    </section>
     <section className="panel next-step-card">
       <div>
         <span className="eyebrow">PERSONALIZED NEXT STEP</span>
@@ -7240,6 +7297,25 @@ function DashboardPage({ chapters, openChapter, openQuizChapter, progress, compl
         <button className="secondary" onClick={() => downloadLearningReport(chapters, progress, courseQuizHistory)}>Export report</button>
       </div>
     </section>
+    <section className="panel review-queue" aria-labelledby="review-queue-title">
+      <div className="review-queue-heading">
+        <div><span className="eyebrow">SPACED REVIEW</span><h3 id="review-queue-title">Reviews to do</h3></div>
+        <span className="review-queue-count">{dueReviewItems.length} due</span>
+      </div>
+      {dueReviewItems.length
+        ? <div className="review-queue-list">{dueReviewItems.map(review => (
+          <button
+            key={review.chapterId}
+            className="review-queue-item"
+            onClick={() => openQuizChapter(review.chapterId)}
+          >
+            <span><b>{review.chapter.title}</b><small>Latest quiz mastery: {review.mastery}%</small></span>
+            <small className="review-queue-date">Due {new Date(review.dueAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</small>
+            <ChevronRight size={17} aria-hidden="true" />
+          </button>
+        ))}</div>
+        : <p className="review-queue-empty">No reviews are due. Take a chapter quiz to schedule your next review.</p>}
+    </section>
     <section className="dashboard-grid">
       <div className="panel progress-panel">
         <div className="panel-head"><div><span className="eyebrow">COURSE</span><h3>Learning progress</h3></div></div>
@@ -7259,7 +7335,7 @@ function DashboardPage({ chapters, openChapter, openQuizChapter, progress, compl
       </div>
       <div className="panel streak-panel">
         <span className="eyebrow">COURSE MASTERY</span><h3>Keep improving</h3>
-        <div className="progress-ring" style={{ '--pct': `${getAverageMastery(quizHistory)}%` }}><span>{getAverageMastery(quizHistory)}<small>%</small></span></div>
+        <div className="progress-ring" style={{ '--pct': `${averageMastery ?? 0}%` }}><span>{averageMastery ?? 0}<small>%</small></span></div>
         <p>{attemptCount ? `${attemptCount} quiz ${attemptCount === 1 ? 'attempt' : 'attempts'} recorded on this device.` : 'Take a chapter quiz to start tracking mastery and get tailored practice.'}</p>
       </div>
     </section>
