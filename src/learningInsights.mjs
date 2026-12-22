@@ -1,4 +1,42 @@
 export const QUIZ_HISTORY_KEY = 'science-quiz-history'
+export const DAILY_PRACTICE_GOAL_KEY = 'science-daily-practice-goal'
+
+function localDateKey(date) {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+export function getDailyPracticeSummary(history, goal = 1, now = new Date()) {
+  if (![1, 2, 3].includes(goal)) throw new RangeError('Daily practice goal must be between one and three quizzes.')
+  const currentDate = new Date(now)
+  if (!Number.isFinite(currentDate.getTime())) throw new TypeError('Practice date must be valid.')
+
+  const todayStart = new Date(currentDate)
+  todayStart.setHours(0, 0, 0, 0)
+  const tomorrowStart = new Date(todayStart)
+  tomorrowStart.setDate(tomorrowStart.getDate() + 1)
+  const practiceDates = new Set()
+  let completed = 0
+
+  for (const entry of Object.values(normalizeHistory(history))) {
+    for (const attempt of entry.attempts) {
+      const attemptDate = new Date(attempt.at)
+      if (attemptDate > currentDate) continue
+      if (attemptDate >= todayStart && attemptDate < tomorrowStart) completed += 1
+      practiceDates.add(localDateKey(attemptDate))
+    }
+  }
+
+  const todayKey = localDateKey(todayStart)
+  const streakStart = new Date(todayStart)
+  if (!practiceDates.has(todayKey)) streakStart.setDate(streakStart.getDate() - 1)
+  let streak = 0
+  while (practiceDates.has(localDateKey(streakStart))) {
+    streak += 1
+    streakStart.setDate(streakStart.getDate() - 1)
+  }
+
+  return { goal, completed, remaining: Math.max(goal - completed, 0), streak }
+}
 
 function isValidAttempt(attempt) {
   return Number.isInteger(attempt?.score) &&

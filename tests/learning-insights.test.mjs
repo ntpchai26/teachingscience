@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {
   getAverageMastery,
   getChapterMastery,
+  getDailyPracticeSummary,
   getDueReviews,
   getQuizAttemptCount,
   getReviewDueAt,
@@ -78,6 +79,42 @@ test('review intervals adapt to quiz mastery and overdue reviews sort oldest fir
   assert.deepEqual(due.map(review => review.chapterId), ['one', 'two'])
   assert.equal(secondChapterRecommendation.id, 'two')
   assert.equal(secondChapterRecommendation.reason, 'review-due')
+})
+
+test('daily practice goal counts local quiz activity and consecutive practice days', () => {
+  let history = {}
+  history = recordQuizAttempt(history, {
+    chapterId: 'one',
+    score: 1,
+    total: 2,
+    at: '2026-01-01T12:00:00',
+  })
+  history = recordQuizAttempt(history, {
+    chapterId: 'two',
+    score: 2,
+    total: 2,
+    at: '2026-01-02T12:00:00',
+  })
+  history = recordQuizAttempt(history, {
+    chapterId: 'one',
+    score: 2,
+    total: 2,
+    at: '2026-01-03T12:00:00',
+  })
+
+  assert.deepEqual(getDailyPracticeSummary(history, 2, '2026-01-03T18:00:00'), {
+    goal: 2,
+    completed: 1,
+    remaining: 1,
+    streak: 3,
+  })
+  assert.deepEqual(getDailyPracticeSummary(history, 1, '2026-01-05T18:00:00'), {
+    goal: 1,
+    completed: 0,
+    remaining: 1,
+    streak: 0,
+  })
+  assert.throws(() => getDailyPracticeSummary(history, 4), RangeError)
 })
 
 test('quiz history ignores malformed storage and invalid attempts', () => {
