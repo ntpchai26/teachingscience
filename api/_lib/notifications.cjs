@@ -10,7 +10,7 @@ const allowedPushHosts = new Set([
   'web.push.apple.com',
 ])
 
-function createStudentNotification({ type, title, body, section, subjectId, chapterId }) {
+function createStudentNotification({ type, title, body, section, subjectId, chapterId, questionId }) {
   const createdAt = new Date()
   const notification = {
     _id: randomUUID(),
@@ -23,6 +23,7 @@ function createStudentNotification({ type, title, body, section, subjectId, chap
   if (section) notification.section = section
   if (subjectId) notification.subjectId = subjectId
   if (chapterId) notification.chapterId = chapterId
+  if (questionId) notification.questionId = questionId
   return notification
 }
 
@@ -124,6 +125,7 @@ async function sendStudentPushNotifications(database, notification) {
       section: notification.section,
       subjectId: notification.subjectId,
       chapterId: notification.chapterId,
+      questionId: notification.questionId,
     },
   })
 
@@ -150,7 +152,7 @@ async function sendStudentPushNotifications(database, notification) {
 }
 
 async function requireStudent(req, res, database) {
-  return requireAccount(req, res, database, ['student'])
+  return requireAccount(req, res, database, ['student', 'teacher', 'admin'])
 }
 
 async function handleNotifications(req, res, database, account) {
@@ -176,6 +178,7 @@ async function handleNotifications(req, res, database, account) {
         section: record.section,
         subjectId: record.subjectId,
         chapterId: record.chapterId,
+        questionId: record.questionId,
         createdAt: record.createdAt,
         read: readIds.has(String(record._id)),
       })),

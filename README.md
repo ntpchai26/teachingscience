@@ -31,6 +31,8 @@ Chapter quizzes randomize answer order, include a per-question answer review, an
 
 The AI Teacher offers suggested prompts, response references, and a clear-conversation control. Teacher and admin workflows continue to support course-material review/publishing, account management, and test generation.
 
+Signed-in students, teachers, and administrators can use Community Q&A to post cross-subject questions, respond with text, JPEG/PNG/WebP images (up to 2 MB), and HTTPS YouTube or Vimeo links. New questions appear immediately and create in-app notifications for all users; browser push is sent to users who enabled it. Teachers and administrators can verify a question together with a solution before it appears in the verified all-subject bank. Authors can remove their own posts, moderators can remove any post, and per-account daily limits help reduce spam. Community images are stored in MongoDB GridFS and require sign-in to view.
+
 In production, Science X can be installed as a PWA. Its service worker precaches the app shell and built JS/CSS, caches same-origin non-API resources, and provides an offline fallback. When the browser is offline, learners can enter a guest learning experience with quiz history saved locally; API-backed sign-in, notifications, publishing, and PDF textbooks require a connection. PDFs and API responses are deliberately not cached.
 
 The Science 1 textbook PDF is stored in `resource/science.pdf` and served at `/resource/science.pdf`. Science 2 source books are stored in `resource/science2.pdf` and `resource/science2hindi.pdf`, and served at `/resource/science2.pdf` and `/resource/science2hindi.pdf`.

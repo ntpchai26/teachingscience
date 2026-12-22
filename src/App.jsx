@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
   Atom, Bell, BookOpen, Calculator, Check, ChevronRight, CircleUserRound, FlaskConical,
-  Eye, EyeOff, GraduationCap, Home, Languages, LayoutDashboard, LogOut, Menu, Moon, Play,
+  Eye, EyeOff, GraduationCap, Home, Languages, LayoutDashboard, LogOut, Menu, MessageCircle, Moon, Play,
   RotateCcw, Search, Send, Sparkles, Sun, Trophy, X, ZoomIn, ZoomOut
 } from 'lucide-react'
 import curriculum from './curriculum.json'
@@ -44,6 +44,7 @@ const navItems = [
   ['lab', 'Simulation Lab', FlaskConical],
   ['quiz', 'Assessments', Trophy],
   ['question-bank', 'Question Bank', BookOpen],
+  ['community', 'Community Q&A', MessageCircle],
   ['revision', 'Revision', GraduationCap],
   ['account', 'Account', CircleUserRound],
 ]
@@ -293,6 +294,7 @@ function applicationServerKey(value) {
 }
 
 function getInitialPage() {
+  if (new URLSearchParams(window.location.search).get('open') === 'community') return 'community'
   return ({
     '/admin': 'admin',
     '/admin/test': 'admin-test',
@@ -328,7 +330,7 @@ function AuthAccessPage({ account, adminSession, authError, setAccount, setAdmin
   </div>
 }
 
-function StudentNotificationCenter({ account, openSubject, openChapter }) {
+function StudentNotificationCenter({ account, openSubject, openChapter, navigate }) {
   const [notifications, setNotifications] = useState([])
   const [open, setOpen] = useState(false)
   const [error, setError] = useState('')
@@ -393,7 +395,8 @@ function StudentNotificationCenter({ account, openSubject, openChapter }) {
       setError(markError.message)
     }
     setOpen(false)
-    if (notification.chapterId) openChapter(notification.chapterId)
+    if (notification.questionId || notification.section === 'community') navigate('community')
+    else if (notification.chapterId) openChapter(notification.chapterId)
     else if (notification.subjectId && notification.section) {
       openSubject(notification.subjectId, notification.section)
     }
@@ -662,17 +665,25 @@ function App() {
   const authenticated = Boolean(account || adminSession)
   const canSaveProgress = authenticated && !guestMode
   const resumeChapter = allCourseChapters.find(item => item.id === resumeLocation?.chapterId)
-  const navigate = (next) => {
+  const navigate = useCallback((next) => {
     setPage(next)
     setSidebar(false)
     const route = { admin: '/admin', 'admin-test': '/admin/test' }[next]
     if (route) {
       window.history.replaceState(null, '', route)
-    } else if (window.location.pathname !== '/') {
+    } else if (window.location.pathname !== '/' || window.location.search) {
       window.history.replaceState(null, '', '/')
     }
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+  }, [])
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return
+    const handleServiceWorkerMessage = event => {
+      if (event.data?.type === 'science-navigate' && event.data.section === 'community') navigate('community')
+    }
+    navigator.serviceWorker.addEventListener('message', handleServiceWorkerMessage)
+    return () => navigator.serviceWorker.removeEventListener('message', handleServiceWorkerMessage)
+  }, [navigate])
   async function signOutFromTopbar() {
     setSigningOut(true)
     setSignOutError('')
@@ -730,6 +741,10 @@ function App() {
   }
   const openSection = (section) => {
     if (guestMode && !offline && !['home', 'library', 'subject', 'chapter'].includes(section)) {
+      openSignIn()
+      return
+    }
+    if (section === 'community' && !account && !adminSession) {
       openSignIn()
       return
     }
@@ -809,7 +824,7 @@ function App() {
           <p className="nav-label">LEARNING</p>
           {(guestMode
             ? offlineGuest
-              ? navItems.filter(([id]) => id !== 'account')
+              ? navItems.filter(([id]) => !['account', 'community'].includes(id))
               : navItems.filter(([id]) => ['home', 'library'].includes(id))
             : navItems).map(([id, label, Icon]) => (
             <button key={id} className={page === id || (page === 'subject-picker' && sectionToOpen === id) ? 'active' : ''} onClick={() => openSection(id)}>
@@ -864,7 +879,12 @@ function App() {
           <div className="top-actions">
             <button className="icon-button" type="button" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setDark(v => !v)}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
             <button className="continue-button" onClick={continueLearning} aria-label={resumeChapter ? `Continue ${resumeChapter.title}` : 'Start learning'}><Play size={15} fill="currentColor" /> Continue</button>
-            {account?.role === 'student' && <StudentNotificationCenter account={account} openSubject={openSubject} openChapter={openChapter} />}
+            {(account || adminSession) && <StudentNotificationCenter
+              account={account || { id: 'environment-admin' }}
+              openSubject={openSubject}
+              openChapter={openChapter}
+              navigate={navigate}
+            />}
             {guestMode && <span className="guest-mode-badge">Guest · progress not saved</span>}
             {guestMode && <button className="secondary top-sign-out" onClick={openSignIn}>Sign in</button>}
             {authenticated && <button className="secondary top-sign-out" onClick={signOutFromTopbar} disabled={signingOut}>
@@ -898,7 +918,7 @@ function App() {
         {page === 'library' && <LibraryPage subjects={subjects} search={search} setSearch={setSearch} openSubject={openSubject} />}
         {page === 'subject' && <SubjectPage subject={subject} navigate={navigate} openChapter={openChapter}         guestMode={guestMode} language={lessonLanguage} />}
         {page === 'subject-picker' && <SubjectPicker subjects={subjects} sectionTitle={sectionTitle} openSubject={openSubject} destination={sectionToOpen} guestMode={guestMode} />}
-        {page !== 'home' && page !== 'library' && page !== 'formulas' && page !== 'subject' && page !== 'subject-picker' && page !== 'teacher' && <CourseContext subject={subject} navigate={navigate} />}
+        {page !== 'home' && page !== 'library' && page !== 'formulas' && page !== 'subject' && page !== 'subject-picker' && page !== 'teacher' && page !== 'community' && <CourseContext subject={subject} navigate={navigate} />}
         {page === 'dashboard' && (subjectHasContent ? <DashboardPage chapters={chapters} openChapter={openChapter} openQuizChapter={openQuizChapter} progress={progress} completed={completed} quizHistory={quizHistory} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'chapter' && subjectHasContent && (subject.id === 'science2'
           ? <Science2ChapterPage
@@ -937,6 +957,7 @@ function App() {
           />)}
         {page === 'formulas' && <FormulaLibraryPage subjects={subjects} guestMode={guestMode} />}
         {page === 'teacher' && <TeacherPage />}
+        {page === 'community' && <CommunityPage account={account || { id: 'environment-admin', name: 'Administrator', role: 'admin' }} />}
         {page === 'lab' && (subject.id === 'science2'
           ? <Science2ActivityPage chapters={chapters} openChapter={openChapter} language={lessonLanguage} setLanguage={setLanguage} />
           : subjectHasContent ? <LabPage /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
@@ -7774,6 +7795,358 @@ function QuestionBankPage({ chapter, openChapter, language }) {
       <p>The first completed bank is for Gravitation. Choose it to practise its exercise topics with worked solutions.</p>
       <button className="primary" onClick={() => openChapter('gravitation')}>Open Gravitation <ChevronRight size={16} /></button>
     </section>}
+  </div>
+}
+
+function readCommunityImage(file) {
+  if (!file) return Promise.resolve(null)
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || !file.size || file.size > 2 * 1024 * 1024) {
+    return Promise.reject(new Error('Choose a JPEG, PNG, or WebP image under 2 MB.'))
+  }
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onerror = () => reject(new Error('The image could not be read.'))
+    reader.onload = () => {
+      if (typeof reader.result !== 'string') {
+        reject(new Error('The image could not be read.'))
+        return
+      }
+      const separator = reader.result.indexOf(',')
+      resolve({
+        contentType: file.type,
+        data: reader.result.slice(separator + 1),
+        name: file.name,
+      })
+    }
+    reader.readAsDataURL(file)
+  })
+}
+
+function CommunityAnswerComposer({ onSubmit, busy }) {
+  const [text, setText] = useState('')
+  const [videoUrl, setVideoUrl] = useState('')
+  const [image, setImage] = useState(null)
+  const [error, setError] = useState('')
+  async function submit(event) {
+    event.preventDefault()
+    setError('')
+    try {
+      await onSubmit({ text, videoUrl, image })
+      setText('')
+      setVideoUrl('')
+      setImage(null)
+    } catch (submitError) {
+      setError(submitError.message)
+    }
+  }
+  async function selectImage(event) {
+    try {
+      setImage(await readCommunityImage(event.target.files?.[0]))
+      setError('')
+    } catch (imageError) {
+      setError(imageError.message)
+    }
+  }
+  return <form className="community-compose community-answer-compose" onSubmit={submit}>
+    <label>Solution text <textarea value={text} onChange={event => setText(event.target.value)} maxLength={5000} rows={3} placeholder="Explain the steps or key idea..." /></label>
+    <label>Video solution link <input type="url" value={videoUrl} onChange={event => setVideoUrl(event.target.value)} maxLength={2048} placeholder="https://youtu.be/... (YouTube or Vimeo)" /></label>
+    <label className="community-file-field">Solution image <input key={image?.name || 'empty'} type="file" accept="image/jpeg,image/png,image/webp" onChange={selectImage} /></label>
+    {image && <div className="community-selected-file"><span>{image.name}</span><button type="button" className="secondary" onClick={() => setImage(null)}>Remove image</button></div>}
+    {error && <p className="community-error" role="alert">{error}</p>}
+    <button className="primary" type="submit" disabled={busy || (!text.trim() && !videoUrl.trim() && !image)}>
+      {busy ? 'Posting solution…' : 'Post solution'} <Send size={15} />
+    </button>
+  </form>
+}
+
+function CommunityQuestionCard({ question, account, canModerate, verifiedBank, onAnswer, onVerify, onDelete, busyAnswerId }) {
+  const [showAnswerForm, setShowAnswerForm] = useState(false)
+  const isOwner = account.id === question.authorId
+  const canDeleteQuestion = isOwner || canModerate
+  return <article className="community-question-card">
+    <div className="community-question-meta">
+      <span className="community-subject-pill">{question.subjectName}</span>
+      <span>Asked by {question.authorName} ({question.authorRole}) · {new Date(question.createdAt).toLocaleString()}</span>
+      {question.verified
+        ? <span className="community-verified">Verified by {question.verifiedByName || 'educator'}</span>
+        : <span className="community-pending">Not yet verified</span>}
+      {canDeleteQuestion && <button className="community-delete" type="button" onClick={() => onDelete('question', question.id)}>Remove</button>}
+    </div>
+    <div className="community-question-body">
+      {question.text ? <p>{question.text}</p> : <p className="community-image-caption">Question shared as an image</p>}
+      {question.imageUrl && <img className="community-attachment" src={question.imageUrl} alt={`Question attachment shared by ${question.authorName}`} loading="lazy" />}
+    </div>
+    <div className="community-answers">
+      <h3>{verifiedBank ? 'Verified solution' : `Solutions (${question.answers.length})`}</h3>
+      {question.answers.map(answer => {
+        const canDeleteAnswer = account.id === answer.authorId || canModerate
+        return <article className="community-answer" key={answer.id}>
+          <div className="community-answer-meta">
+            <b>{answer.authorName}</b><span>{answer.authorRole}</span>
+            <time dateTime={new Date(answer.createdAt).toISOString()}>{new Date(answer.createdAt).toLocaleString()}</time>
+            {answer.verified
+              ? <span className="community-verified">Verified by {answer.verifiedByName || 'educator'}</span>
+              : <span className="community-pending">Unverified solution</span>}
+            {canDeleteAnswer && <button className="community-delete" type="button" onClick={() => onDelete('answer', answer.id)}>Remove</button>}
+          </div>
+          {answer.text && <p>{answer.text}</p>}
+          {answer.imageUrl && <img className="community-attachment" src={answer.imageUrl} alt={`Solution image shared by ${answer.authorName}`} loading="lazy" />}
+          {answer.videoUrl && <a className="community-video-link" href={answer.videoUrl} target="_blank" rel="noopener noreferrer">Watch video solution <ChevronRight size={15} /></a>}
+          {canModerate && !answer.verified && <button className="secondary community-verify" type="button" onClick={() => onVerify(answer.id)}>Verify question and solution for bank</button>}
+        </article>
+      })}
+      {!verifiedBank && <div className="community-answer-actions">
+        <button className="secondary" type="button" onClick={() => setShowAnswerForm(value => !value)}>
+          {showAnswerForm ? 'Cancel solution' : 'Share a solution'}
+        </button>
+      </div>}
+      {showAnswerForm && !verifiedBank && <CommunityAnswerComposer
+        onSubmit={details => onAnswer(question.id, details)}
+        busy={busyAnswerId === question.id}
+      />}
+    </div>
+  </article>
+}
+
+function CommunityPage({ account }) {
+  const [tab, setTab] = useState('questions')
+  const [questions, setQuestions] = useState([])
+  const [verifiedQuestions, setVerifiedQuestions] = useState([])
+  const [loadingByTab, setLoadingByTab] = useState({ questions: true, bank: false })
+  const [loadingMoreByTab, setLoadingMoreByTab] = useState({ questions: false, bank: false })
+  const [pageByTab, setPageByTab] = useState({ questions: 1, bank: 1 })
+  const [hasMoreByTab, setHasMoreByTab] = useState({ questions: false, bank: false })
+  const [busy, setBusy] = useState('')
+  const [error, setError] = useState('')
+  const [loadErrors, setLoadErrors] = useState({ questions: '', bank: '' })
+  const [notice, setNotice] = useState('')
+  const [search, setSearch] = useState('')
+  const [subjectFilter, setSubjectFilter] = useState('all')
+  const [questionSubject, setQuestionSubject] = useState('science1')
+  const [questionText, setQuestionText] = useState('')
+  const [questionImage, setQuestionImage] = useState(null)
+  const [questionImageError, setQuestionImageError] = useState('')
+  const canModerate = ['teacher', 'admin'].includes(account.role)
+  const loadVersions = useRef({ questions: 0, bank: 0 })
+
+  const load = useCallback(async (target, requestedPage = 1, append = false) => {
+    const requestVersion = ++loadVersions.current[target]
+    if (append) {
+      setLoadingMoreByTab(current => ({ ...current, [target]: true }))
+    } else {
+      setLoadingByTab(current => ({ ...current, [target]: true }))
+      setLoadingMoreByTab(current => ({ ...current, [target]: false }))
+    }
+    setLoadErrors(current => ({ ...current, [target]: '' }))
+    try {
+      const view = target === 'bank' ? '&view=bank' : ''
+      const response = await fetch(`/api/course-content?action=community${view}&page=${requestedPage}`, { credentials: 'same-origin' })
+      const result = await readApiJson(response)
+      if (!response.ok) throw new Error(result.error || 'Could not load community questions.')
+      if (requestVersion !== loadVersions.current[target]) return
+      const update = target === 'bank' ? setVerifiedQuestions : setQuestions
+      update(current => append ? [...current, ...(result.questions || []).filter(question => !current.some(item => item.id === question.id))] : result.questions || [])
+      setPageByTab(current => ({ ...current, [target]: requestedPage }))
+      setHasMoreByTab(current => ({ ...current, [target]: Boolean(result.hasMore) }))
+    } catch (loadError) {
+      if (requestVersion === loadVersions.current[target]) {
+        setLoadErrors(current => ({ ...current, [target]: loadError.message }))
+      }
+    } finally {
+      if (requestVersion === loadVersions.current[target]) {
+        if (append) setLoadingMoreByTab(current => ({ ...current, [target]: false }))
+        else setLoadingByTab(current => ({ ...current, [target]: false }))
+      }
+    }
+  }, [])
+
+  useEffect(() => {
+    setPageByTab(current => ({ ...current, [tab]: 1 }))
+    setHasMoreByTab(current => ({ ...current, [tab]: false }))
+    void load(tab, 1)
+  }, [load, tab])
+
+  async function postQuestion(event) {
+    event.preventDefault()
+    setBusy('question')
+    setError('')
+    setNotice('')
+    try {
+      const response = await fetch('/api/course-content?action=community', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'question',
+          subjectId: questionSubject,
+          text: questionText,
+          image: questionImage ? { contentType: questionImage.contentType, data: questionImage.data } : null,
+        }),
+      })
+      const result = await readApiJson(response)
+      if (!response.ok) throw new Error(result.error || 'Could not post your question.')
+      setQuestionText('')
+      setQuestionImage(null)
+      setNotice('Your question is live. Everyone has been notified. A teacher or administrator must verify a solution before it enters the Question Bank.')
+      await load('questions', 1)
+    } catch (postError) {
+      setError(postError.message)
+    } finally {
+      setBusy('')
+    }
+  }
+
+  async function postAnswer(questionId, details) {
+    setBusy(questionId)
+    setError('')
+    setNotice('')
+    try {
+      const response = await fetch('/api/course-content?action=community', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          kind: 'answer',
+          questionId,
+          text: details.text,
+          videoUrl: details.videoUrl,
+          image: details.image ? { contentType: details.image.contentType, data: details.image.data } : null,
+        }),
+      })
+      const result = await readApiJson(response)
+      if (!response.ok) throw new Error(result.error || 'Could not post your solution.')
+      setNotice('Solution posted. A teacher or administrator can verify it for the Question Bank.')
+      await load('questions', 1)
+    } finally {
+      setBusy('')
+    }
+  }
+
+  async function verifyAnswer(answerId) {
+    setBusy(answerId)
+    setError('')
+    setNotice('')
+    try {
+      const response = await fetch('/api/course-content?action=community', {
+        method: 'PUT',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ answerId }),
+      })
+      const result = await readApiJson(response)
+      if (!response.ok) throw new Error(result.error || 'Could not verify this solution.')
+      setNotice('Question and solution verified and added to the all-subject Question Bank.')
+      await load(tab, 1)
+    } catch (verifyError) {
+      setError(verifyError.message)
+    } finally {
+      setBusy('')
+    }
+  }
+
+  async function removeItem(kind, id) {
+    if (!window.confirm(`Remove this ${kind} and its attached content?`)) return
+    setBusy(id)
+    setError('')
+    try {
+      const response = await fetch('/api/course-content?action=community', {
+        method: 'DELETE',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind, id }),
+      })
+      const result = await readApiJson(response)
+      if (!response.ok) throw new Error(result.error || `Could not remove this ${kind}.`)
+      setNotice(`${kind === 'question' ? 'Question and its solutions' : 'Solution'} removed.`)
+      await load(tab, 1)
+    } catch (removeError) {
+      setError(removeError.message)
+    } finally {
+      setBusy('')
+    }
+  }
+
+  async function selectQuestionImage(event) {
+    try {
+      setQuestionImage(await readCommunityImage(event.target.files?.[0]))
+      setQuestionImageError('')
+    } catch (imageError) {
+      setQuestionImageError(imageError.message)
+    }
+  }
+
+  const source = tab === 'bank' ? verifiedQuestions : questions
+  const loading = loadingByTab[tab]
+  const loadingMore = loadingMoreByTab[tab]
+  const hasMore = hasMoreByTab[tab]
+  const page = pageByTab[tab]
+  const query = search.trim().toLowerCase()
+  const visibleQuestions = source.filter(question =>
+    (subjectFilter === 'all' || question.subjectId === subjectFilter) &&
+    (!query || `${question.subjectName} ${question.text} ${question.answers.map(answer => answer.text).join(' ')}`.toLowerCase().includes(query))
+  )
+
+  return <div className="content community-page">
+    <PageHeading eyebrow="LEARN TOGETHER" title="Community Q&A" text="Ask questions across subjects and learn from other students and educators." />
+    <div className="community-tabs" role="group" aria-label="Community sections">
+      <button type="button" aria-pressed={tab === 'questions'} className={tab === 'questions' ? 'active' : ''} onClick={() => setTab('questions')}>Questions & solutions</button>
+      <button type="button" aria-pressed={tab === 'bank'} className={tab === 'bank' ? 'active' : ''} onClick={() => setTab('bank')}>Verified all-subject bank</button>
+    </div>
+    {notice && <p className="community-notice" role="status">{notice}</p>}
+    {(error || loadErrors[tab]) && <p className="community-error" role="alert">{error || loadErrors[tab]}</p>}
+    {tab === 'questions' && <section className="panel community-question-form">
+      <div><span className="eyebrow">ASK THE COMMUNITY</span><h2>Post a question</h2><p>Questions appear immediately. Use text, an image, or both. Please don’t include personal or sensitive information.</p></div>
+      <form className="community-compose" onSubmit={postQuestion}>
+        <label>Subject
+          <select value={questionSubject} onChange={event => setQuestionSubject(event.target.value)}>
+            {subjects.map(subject => <option key={subject.id} value={subject.id}>{subject.name}</option>)}
+          </select>
+        </label>
+        <label>Your question
+          <textarea value={questionText} onChange={event => setQuestionText(event.target.value)} maxLength={3000} rows={4} required={!questionImage} placeholder="Describe what you’re trying to understand..." />
+        </label>
+        <label className="community-file-field">Question image
+          <input key={questionImage?.name || 'empty'} type="file" accept="image/jpeg,image/png,image/webp" onChange={selectQuestionImage} />
+          <small>JPEG, PNG or WebP · up to 2 MB</small>
+        </label>
+        {questionImage && <div className="community-selected-file"><span>{questionImage.name}</span><button type="button" className="secondary" onClick={() => setQuestionImage(null)}>Remove image</button></div>}
+        {questionImageError && <p className="community-error" role="alert">{questionImageError}</p>}
+        <button className="primary" type="submit" disabled={busy === 'question' || (!questionText.trim() && !questionImage)}>
+          {busy === 'question' ? 'Posting…' : 'Post question and notify everyone'} <Send size={15} />
+        </button>
+      </form>
+    </section>}
+    <div className="community-tools">
+      <label>Filter by subject
+        <select value={subjectFilter} onChange={event => setSubjectFilter(event.target.value)}>
+          <option value="all">All subjects</option>
+          {subjects.map(subject => <option key={subject.id} value={subject.id}>{subject.name}</option>)}
+        </select>
+      </label>
+      <label>Search questions and solutions
+        <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search..." />
+      </label>
+    </div>
+    {loading && <p className="community-empty" role="status">Loading questions…</p>}
+    {!loading && visibleQuestions.length > 0 && <div className="community-list">
+      {visibleQuestions.map(question => <CommunityQuestionCard
+        key={question.id}
+        question={question}
+        account={account}
+        canModerate={canModerate}
+        verifiedBank={tab === 'bank'}
+        onAnswer={postAnswer}
+        onVerify={verifyAnswer}
+        onDelete={removeItem}
+        busyAnswerId={busy}
+      />)}
+    </div>}
+    {!loading && hasMore && <button className="secondary community-load-more" type="button" disabled={loadingMore} onClick={() => void load(tab, page + 1, true)}>
+      {loadingMore ? 'Loading more…' : 'Load more'}
+    </button>}
+    {!loading && !visibleQuestions.length && <p className="community-empty">
+      {tab === 'bank' ? 'No verified solutions yet. Educators can verify community solutions to add them here.' : 'No questions match this filter yet. Be the first to ask.'}
+    </p>}
   </div>
 }
 
