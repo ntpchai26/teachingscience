@@ -530,3 +530,85 @@ html[data-text-size="largest"] main .lesson :is(p,li,button,label,small,summary)
   .sidebar{transition:none}
   .chapter-card,.subject-card,.recent-chapter-card{transition:none}
 }
+
+.app-status-banner{
+  min-height:46px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 24px;
+  border-bottom:1px solid #dcd8f7;
+  background:#f4f2ff;
+  color:#4f46ad;
+  font-size:12px;
+  line-height:1.5;
+}
+.app-status-banner.offline{border-color:#f0d9a8;background:#fff8e6;color:#74571c}
+.app-status-banner button{flex:none}
+.next-step-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin-top:14px;
+  padding:18px;
+  background:linear-gradient(120deg,#fff 0%,#f8f7ff 100%);
+}
+.next-step-card h2{margin:6px 0;font-size:18px}
+.next-step-card p{margin:0;color:#6d788d;font-size:12px;line-height:1.6}
+.next-step-actions{display:flex;flex:none;gap:8px;flex-wrap:wrap}
+.next-step-actions button{white-space:nowrap}
+.quiz-review{display:grid;gap:8px;margin-top:8px}
+.quiz-review h3{margin:8px 0;font-size:16px}
+.quiz-review article{display:grid;gap:5px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fafbfe;color:#566278;font-size:11px;line-height:1.55}
+.quiz-review article>b{color:#354156;font-size:12px}
+.quiz-review article.correct{border-color:#b9e2cd;background:#f2fbf6}
+.quiz-review article.incorrect{border-color:#f0d1cc;background:#fff7f5}
+.quiz-save-warning{color:#9a5c1b!important;font-size:12px}
+.teacher-prompts{display:flex;gap:7px;overflow-x:auto;padding:8px 14px;scrollbar-width:thin}
+.teacher-prompts button{min-height:34px;flex:none;border:1px solid #e3e1f4;border-radius:18px;background:#faf9ff;color:#6254c5;padding:0 11px;font-size:10px}
+.message-body{min-width:0;max-width:78%}
+.message-body p{max-width:100%}
+.message-source{display:block;margin:4px 8px 0;color:#8a94a5;font-size:9px;line-height:1.4}
+[data-theme="dark"] .next-step-card{background:linear-gradient(120deg,#202735 0%,#25263b 100%);border-color:#3a3b52}
+[data-theme="dark"] .next-step-card h2,[data-theme="dark"] .quiz-review article>b{color:#dce3ef}
+[data-theme="dark"] .next-step-card p,[data-theme="dark"] .quiz-review article{color:#bdc7d7}
+[data-theme="dark"] .quiz-review article{background:#252d3b;border-color:#3a4559}
+[data-theme="dark"] .quiz-review article.correct{background:#20382f;border-color:#38684e}
+[data-theme="dark"] .quiz-review article.incorrect{background:#3a292a;border-color:#744342}
+[data-theme="dark"] .teacher-prompts button{background:#252d3b;border-color:#3a4559;color:#d0caff}
+[data-theme="dark"] .app-status-banner{background:#28243d;border-color:#3a3654;color:#d5d0ff}
+[data-theme="dark"] .app-status-banner.offline{background:#362f1b;border-color:#62552d;color:#f2dfa0}
+[data-theme="dark"] .progress-ring:before{background:#202735}
+[data-theme="dark"] .message.assistant .message-body p{background:#252d3b;color:#ccd4e2}
+
+@media(max-width:700px){
+  .app-status-banner{align-items:flex-start;padding:9px 14px;font-size:11px}
+  .next-step-card{align-items:stretch;flex-direction:column;padding:15px}
+  .next-step-actions{flex-direction:column}
+  .next-step-actions button{width:100%;min-height:46px}
+  .progress-row{grid-template-columns:28px minmax(0,1fr) minmax(45px,64px) minmax(52px,max-content);gap:5px;height:auto;min-height:48px;padding:4px 0}
+  .progress-row small{display:block;font-size:9px;line-height:1.3}
+  .progress-row>.track{min-width:0}
+  .quiz-layout{grid-template-columns:minmax(0,1fr)}
+  .quiz-info{height:auto;min-height:130px}
+  .quiz-card{min-height:0;padding:20px}
+  .quiz-card h2{font-size:19px;line-height:1.45}
+  .quiz-result{padding:22px 8px}
+  .quiz-review{margin-top:0}
+  .chat-header{padding:0 10px;gap:6px}
+  .chat-header .teacher-avatar{flex:none;margin-right:0}
+  .chat-header div{min-width:0}
+  .chat-header button{width:38px;height:38px;flex:none}
+  .message-body{max-width:calc(100% - 34px)}
+  .message p{max-width:100%}
+  .teacher-prompts{padding:8px 10px}
+}
+
+@media(max-width:420px){
+  .progress-row{grid-template-columns:24px minmax(0,1fr) 48px;gap:5px}
+  .progress-row>.track{display:none}
+  .progress-row small{max-width:72px}
+  .chat-header small{font-size:8px}
+}

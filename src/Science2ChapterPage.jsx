@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, Check, ChevronRight, Languages, Volume2 } from 'lucide-react'
+import { shuffleAnswers } from './quizUtils.mjs'
 
 const text = (language, english, hindi) => language === 'Hindi' ? hindi : english
 
@@ -261,19 +262,25 @@ export default function Science2ChapterPage({
   )
 }
 
-export function Science2QuizPage({ chapter, language, setLanguage }) {
+export function Science2QuizPage({ chapter, language, setLanguage, onQuizComplete }) {
   const [index, setIndex] = useState(0)
   const [answer, setAnswer] = useState(null)
   const [score, setScore] = useState(0)
   const [done, setDone] = useState(false)
+  const [responses, setResponses] = useState([])
+  const [saveWarning, setSaveWarning] = useState('')
+  const optionsByQuestion = useMemo(() => chapter.topics.map(topic => ({
+    English: shuffleAnswers([topic.answer, ...topic.distractors]),
+    Hindi: shuffleAnswers([topic.answerHindi, ...topic.distractorsHindi]),
+  })), [chapter.id])
   const question = chapter.topics[index]
-  const options = [question.answer, ...question.distractors]
-  const optionsHindi = [question.answerHindi, ...question.distractorsHindi]
+  const options = optionsByQuestion[index][language === 'Hindi' ? 'Hindi' : 'English']
   const correct = language === 'Hindi' ? question.answerHindi : question.answer
 
   const choose = option => {
     if (answer !== null) return
     setAnswer(option)
+    setResponses(current => [...current.slice(0, index), option, ...current.slice(index + 1)])
     if (option === correct) setScore(value => value + 1)
   }
 
@@ -282,10 +289,17 @@ export function Science2QuizPage({ chapter, language, setLanguage }) {
     setAnswer(null)
     setScore(0)
     setDone(false)
+    setResponses([])
+    setSaveWarning('')
   }
 
   const next = () => {
-    if (index === chapter.topics.length - 1) setDone(true)
+    if (index === chapter.topics.length - 1) {
+      if (onQuizComplete?.(chapter.id, score, chapter.topics.length) === false) {
+        setSaveWarning(text(language, 'Your result is available now, but could not be saved on this device.', 'आपका परिणाम उपलब्ध है, लेकिन इस उपकरण पर सहेजा नहीं जा सका।'))
+      }
+      setDone(true)
+    }
     else {
       setIndex(value => value + 1)
       setAnswer(null)
@@ -308,6 +322,8 @@ export function Science2QuizPage({ chapter, language, setLanguage }) {
           setAnswer(null)
           setScore(0)
           setDone(false)
+          setResponses([])
+          setSaveWarning('')
         }} aria-label="Quiz language">
           <option>English</option>
           <option>Hindi</option>
@@ -317,22 +333,39 @@ export function Science2QuizPage({ chapter, language, setLanguage }) {
         <aside className="quiz-info">
           <span className="eyebrow">{text(language, 'CURRENT TEST', 'वर्तमान प्रश्नोत्तरी')}</span>
           <h3>{text(language, chapter.title, chapter.titleHindi)}</h3>
-          <div className="quiz-progress">{chapter.topics.map((item, itemIndex) => <span key={item.title} className={itemIndex < index ? 'done' : itemIndex === index && !done ? 'current' : ''} />)}</div>
+          <div className="quiz-progress" role="progressbar" aria-label={text(language, 'Quiz progress', 'प्रश्नोत्तरी की प्रगति')} aria-valuemin="0" aria-valuemax={chapter.topics.length} aria-valuenow={done ? chapter.topics.length : index}>{chapter.topics.map((item, itemIndex) => <span key={item.title} className={itemIndex < index || done ? 'done' : itemIndex === index ? 'current' : ''} />)}</div>
           <p>{done ? text(language, 'Practice complete', 'अभ्यास पूरा') : `${index + 1} ${text(language, 'of', 'में से')} ${chapter.topics.length} ${text(language, 'questions', 'प्रश्न')}`}</p>
         </aside>
         <section className="quiz-card">
           {done
-            ? <div className="quiz-result">
-              <span><Check size={32} /></span>
-              <h2>{text(language, 'Practice complete!', 'अभ्यास पूरा!')}</h2>
-              <p>{text(language, 'You scored', 'आपका अंक')}: <b>{score} / {chapter.topics.length}</b></p>
-              <button className="primary" onClick={reset}>{text(language, 'Try again', 'फिर से प्रयास करें')}</button>
-            </div>
+            ? <>
+                <div className="quiz-result">
+                  <span><Check size={32} /></span>
+                  <h2>{text(language, 'Practice complete!', 'अभ्यास पूरा!')}</h2>
+                  <p>{text(language, 'You scored', 'आपका अंक')}: <b>{score} / {chapter.topics.length}</b></p>
+                  <p>{text(language, 'This attempt', 'इस प्रयास में')}: <b>{Math.round(score / chapter.topics.length * 100)}%</b></p>
+                  {saveWarning && <p className="quiz-save-warning" role="status">{saveWarning}</p>}
+                  <button className="primary" onClick={reset}>{text(language, 'Try again', 'फिर से प्रयास करें')}</button>
+                </div>
+                <section className="quiz-review" aria-label={text(language, 'Answer review', 'उत्तर की समीक्षा')}>
+                  <h3>{text(language, 'Review your answers', 'अपने उत्तर देखें')}</h3>
+                  {chapter.topics.map((item, itemIndex) => {
+                    const correctAnswer = language === 'Hindi' ? item.answerHindi : item.answer
+                    const selectedAnswer = responses[itemIndex]
+                    const isCorrect = selectedAnswer === correctAnswer
+                    return <article className={isCorrect ? 'correct' : 'incorrect'} key={item.title}>
+                      <b>{itemIndex + 1}. {text(language, item.question, item.questionHindi)}</b>
+                      <span>{text(language, 'Your answer', 'आपका उत्तर')}: {selectedAnswer || text(language, 'Not answered', 'उत्तर नहीं दिया')}</span>
+                      {!isCorrect && <span>{text(language, 'Correct answer', 'सही उत्तर')}: {correctAnswer}</span>}
+                    </article>
+                  })}
+                </section>
+              </>
             : <>
               <span className="question-count">{text(language, 'QUESTION', 'प्रश्न')} {index + 1}</span>
               <h2>{text(language, question.question, question.questionHindi)}</h2>
               <div className="answers">
-                {(language === 'Hindi' ? optionsHindi : options).map(option => {
+                {options.map(option => {
                   const selected = answer === option
                   const isCorrect = answer !== null && option === correct
                   return (

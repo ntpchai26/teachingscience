@@ -25,6 +25,14 @@ npm run preview
 
 The app includes chapter learning pages, source PDF viewing, progress tracking, a local AI Teacher, chapter revision notes, assessments, a Gravitation question bank with worked explanations, dark mode, and interactive simulations. Learners can resume a chapter, revisit recent chapters, choose a preferred lesson language where translations exist, adjust text size, and use mobile navigation and keyboard-visible focus styles. Guest learners can browse without an account; chapter progress is saved locally only after sign-in. Science 2 provides all ten chapters with original English/Hindi summaries, concept checks, revision notes, practice questions, formula references, study activities, and the complete source books in both languages. The AI Teacher does not call an external model: it searches bundled question banks and assessments, published course MCQs across subjects, curated explanations, available Science 1 textbook text, and Science 2 practice questions. Subject filtering is optional.
 
+## Advanced learning and offline support
+
+Chapter quizzes randomize answer order, include a per-question answer review, and save up to 12 recent attempts per chapter in browser storage. The Dashboard shows best chapter mastery and attempt totals, recommends chapters below 70% mastery (or the next incomplete chapter), and exports a shareable CSV learning report. Quiz history and the report stay on the current device; they are not synced to a teacher account.
+
+The AI Teacher offers suggested prompts, response references, and a clear-conversation control. Teacher and admin workflows continue to support course-material review/publishing, account management, and test generation.
+
+In production, Science X can be installed as a PWA. Its service worker precaches the app shell and built JS/CSS, caches same-origin non-API resources, and provides an offline fallback. When the browser is offline, learners can enter a guest learning experience with quiz history saved locally; API-backed sign-in, notifications, publishing, and PDF textbooks require a connection. PDFs and API responses are deliberately not cached.
+
 The Science 1 textbook PDF is stored in `resource/science.pdf` and served at `/resource/science.pdf`. Science 2 source books are stored in `resource/science2.pdf` and `resource/science2hindi.pdf`, and served at `/resource/science2.pdf` and `/resource/science2hindi.pdf`.
 
 ## Course learning features
