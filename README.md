@@ -27,7 +27,7 @@ The app includes chapter learning pages, source PDF viewing, progress tracking, 
 
 ## Advanced learning and offline support
 
-Chapter quizzes randomize answer order, include a per-question answer review, and save up to 12 recent attempts per chapter in browser storage. A spaced-review schedule sets the next review from one to fourteen days based on the latest quiz result. The Dashboard prioritizes due reviews, recommends weak or incomplete chapters, shows best mastery, and exports a shareable CSV learning report. Quiz history and the report stay on the current device; they are not synced to a teacher account.
+Chapter quizzes randomize answer order, include a per-question answer review, and save up to 12 recent attempts per chapter in browser storage. A spaced-review schedule sets the next review from one to fourteen days based on the latest quiz result. The Dashboard prioritizes due reviews, provides a queue linking to every due chapter quiz, recommends weak or incomplete chapters, shows course-scoped mastery, and exports a shareable CSV learning report. Quiz history and the report stay on the current device; they are not synced to a teacher account.
 
 The AI Teacher offers suggested prompts, response references, and a clear-conversation control. Teacher and admin workflows continue to support course-material review/publishing, account management, and test generation.
 
