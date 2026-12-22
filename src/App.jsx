@@ -715,7 +715,7 @@ function App() {
 
   return (
     <div className="app-shell">
-      <aside className={`sidebar ${sidebar ? 'open' : ''}`}>
+      <aside id="primary-sidebar" className={`sidebar ${sidebar ? 'open' : ''}`}>
         <button className="brand" onClick={() => navigate('home')}>
           <span className="brand-mark"><Atom size={21} /></span>
           <span><strong>Science<span>X</span></strong><small>Learning platform</small></span>
@@ -750,7 +750,14 @@ function App() {
 
       <main>
         <header className="topbar">
-          <button className="icon-button menu-button" onClick={() => setSidebar(true)}><Menu size={20} /></button>
+          <button
+            className="icon-button menu-button"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-controls="primary-sidebar"
+            aria-expanded={sidebar}
+            onClick={() => setSidebar(true)}
+          ><Menu size={20} /></button>
           <div className="global-search">
             <Search size={17} />
             <input value={search} onChange={e => setSearch(e.target.value)} onKeyDown={e => e.key === 'Enter' && navigate('library')} placeholder="Search subjects and chapters..." />
@@ -766,7 +773,7 @@ function App() {
           />
           {signOutError && <span className="topbar-signout-error" role="alert">{signOutError}</span>}
           <div className="top-actions">
-            <button className="icon-button" onClick={() => setDark(v => !v)}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
+            <button className="icon-button" type="button" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setDark(v => !v)}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>
             <button className="continue-button" onClick={continueLearning} aria-label={resumeChapter ? `Continue ${resumeChapter.title}` : 'Start learning'}><Play size={15} fill="currentColor" /> Continue</button>
             {account?.role === 'student' && <StudentNotificationCenter account={account} openSubject={openSubject} openChapter={openChapter} />}
             {guestMode && <span className="guest-mode-badge">Guest · progress not saved</span>}
