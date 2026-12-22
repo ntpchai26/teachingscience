@@ -18,6 +18,16 @@ import Science2ChapterPage, {
   Science2QuizPage,
 } from './Science2ChapterPage'
 import { getTeacherAnswer } from './teacherKnowledge.mjs'
+import {
+  getAverageMastery,
+  getChapterMastery,
+  getQuizAttemptCount,
+  getRecommendedChapter,
+  QUIZ_HISTORY_KEY,
+  readQuizHistory,
+  recordQuizAttempt,
+} from './learningInsights.mjs'
+import { shuffleAnswers } from './quizUtils.mjs'
 import subjects from './subjects'
 import './account-content.css'
 
@@ -506,6 +516,7 @@ function App() {
   const [resumeLocation, setResumeLocation] = useState(initialStudyLocation)
   const [recentChapters, setRecentChapters] = useState(readRecentChapters)
   const [progress, setProgress] = useState(readProgress)
+  const [quizHistory, setQuizHistory] = useState(() => readQuizHistory())
   const [language, setLanguage] = useState(readPreferredLanguage)
   const [textSize, setTextSize] = useState(readPreferredTextSize)
   const [sidebar, setSidebar] = useState(false)
@@ -518,6 +529,37 @@ function App() {
   const [authError, setAuthError] = useState('')
   const [signingOut, setSigningOut] = useState(false)
   const [signOutError, setSignOutError] = useState('')
+  const [offline, setOffline] = useState(() => navigator.onLine === false)
+  const [installPrompt, setInstallPrompt] = useState(null)
+  const [pwaError, setPwaError] = useState('')
+
+  useEffect(() => {
+    let active = true
+    const updateConnection = () => setOffline(navigator.onLine === false)
+    const captureInstallPrompt = event => {
+      event.preventDefault()
+      setInstallPrompt(event)
+    }
+    const clearInstallPrompt = () => setInstallPrompt(null)
+
+    window.addEventListener('online', updateConnection)
+    window.addEventListener('offline', updateConnection)
+    window.addEventListener('beforeinstallprompt', captureInstallPrompt)
+    window.addEventListener('appinstalled', clearInstallPrompt)
+    if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js').catch(error => {
+        console.error('Science X offline support could not start', error)
+        if (active) setPwaError('Offline support could not be enabled. Check your connection and reload.')
+      })
+    }
+    return () => {
+      active = false
+      window.removeEventListener('online', updateConnection)
+      window.removeEventListener('offline', updateConnection)
+      window.removeEventListener('beforeinstallprompt', captureInstallPrompt)
+      window.removeEventListener('appinstalled', clearInstallPrompt)
+    }
+  }, [])
 
   useEffect(() => {
     if (authStatus === 'authenticated' && !guestMode) {
@@ -567,6 +609,12 @@ function App() {
         setProgress({})
         const failures = [accountResult, adminResult].filter(result => result.status === 'rejected')
         if (failures.length) {
+          if (navigator.onLine === false) {
+            setProgress({})
+            setGuestMode(true)
+            setAuthStatus('unauthenticated')
+            return
+          }
           setAuthError([...new Set(failures.map(result => result.reason?.message).filter(Boolean))].join(' '))
           setAuthStatus('error')
         } else {
@@ -576,7 +624,8 @@ function App() {
     return () => { active = false }
   }, [])
 
-  const chapters = guestMode ? guestChaptersForSubject(subjectId) : chaptersForSubject(subjectId)
+  const offlineGuest = guestMode && offline
+  const chapters = guestMode && !offlineGuest ? guestChaptersForSubject(subjectId) : chaptersForSubject(subjectId)
   const chapter = chapters.find(c => c.id === chapterId) || chapters[0] || curriculum.chapters[0]
   const subject = subjects.find(item => item.id === subjectId) || subjects.find(item => item.id === 'science1')
   const subjectHasContent = chapters.length > 0
@@ -584,6 +633,28 @@ function App() {
     ? (language === 'Hindi' ? 'Hindi' : 'Marathi')
     : (language === 'Marathi' ? 'English' : language)
   const completed = chapters.filter(item => progress[item.id]).length
+  const saveQuizAttempt = (id, score, total) => {
+    const nextHistory = recordQuizAttempt(quizHistory, { chapterId: id, score, total })
+    setQuizHistory(nextHistory)
+    try {
+      localStorage.setItem(QUIZ_HISTORY_KEY, JSON.stringify(nextHistory))
+      return true
+    } catch (error) {
+      console.error('Science X could not save quiz history', error)
+      return false
+    }
+  }
+  const installApp = async () => {
+    if (!installPrompt) return
+    try {
+      await installPrompt.prompt()
+      await installPrompt.userChoice
+      setInstallPrompt(null)
+    } catch (error) {
+      console.error('Science X install prompt failed', error)
+      setPwaError('The app could not be installed. Try again from your browser menu.')
+    }
+  }
   const authenticated = Boolean(account || adminSession)
   const canSaveProgress = authenticated && !guestMode
   const resumeChapter = allCourseChapters.find(item => item.id === resumeLocation?.chapterId)
@@ -624,7 +695,7 @@ function App() {
   }, [])
   const openChapter = (id, pageIndex = 0) => {
     const owner = subjectIdForChapter(id)
-    if (guestMode) {
+    if (guestMode && !offline) {
       const firstChapter = guestChaptersForSubject(owner)[0]
       if (!firstChapter || firstChapter.id !== id) {
         openSignIn()
@@ -644,7 +715,7 @@ function App() {
     navigate(destination)
   }
   const openSection = (section) => {
-    if (guestMode && !['home', 'library', 'subject', 'chapter'].includes(section)) {
+    if (guestMode && !offline && !['home', 'library', 'subject', 'chapter'].includes(section)) {
       openSignIn()
       return
     }
@@ -722,7 +793,11 @@ function App() {
         </button>
         <nav>
           <p className="nav-label">LEARNING</p>
-          {(guestMode ? navItems.filter(([id]) => ['home', 'library'].includes(id)) : navItems).map(([id, label, Icon]) => (
+          {(guestMode
+            ? offlineGuest
+              ? navItems.filter(([id]) => id !== 'account')
+              : navItems.filter(([id]) => ['home', 'library'].includes(id))
+            : navItems).map(([id, label, Icon]) => (
             <button key={id} className={page === id || (page === 'subject-picker' && sectionToOpen === id) ? 'active' : ''} onClick={() => openSection(id)}>
               <Icon size={18} /><span>{label}</span>
             </button>
@@ -783,6 +858,14 @@ function App() {
             </button>}
           </div>
         </header>
+        {(offline || installPrompt || pwaError) && <div className={`app-status-banner ${offline ? 'offline' : ''}`} role="status">
+          <span>
+            {offline
+              ? 'You’re offline. Previously loaded lessons and practice may still be available.'
+              : pwaError || 'Install Science X for faster access to your lessons and practice.'}
+          </span>
+          {installPrompt && <button className="secondary" type="button" onClick={() => void installApp()}>Install app</button>}
+        </div>}
 
         {page === 'home' && <HomePage
           completed={completed}
@@ -795,14 +878,14 @@ function App() {
           resumeChapter={resumeChapter}
           resumeLocation={resumeLocation}
           recentChapters={recentChapters}
-          allChapters={guestMode ? allCourseChapters.filter(chapter => chapter.number === 1) : allCourseChapters}
+          allChapters={guestMode && !offlineGuest ? allCourseChapters.filter(chapter => chapter.number === 1) : allCourseChapters}
           guestMode={guestMode}
         />}
         {page === 'library' && <LibraryPage subjects={subjects} search={search} setSearch={setSearch} openSubject={openSubject} />}
         {page === 'subject' && <SubjectPage subject={subject} navigate={navigate} openChapter={openChapter}         guestMode={guestMode} language={lessonLanguage} />}
         {page === 'subject-picker' && <SubjectPicker subjects={subjects} sectionTitle={sectionTitle} openSubject={openSubject} destination={sectionToOpen} guestMode={guestMode} />}
         {page !== 'home' && page !== 'library' && page !== 'formulas' && page !== 'subject' && page !== 'subject-picker' && page !== 'teacher' && <CourseContext subject={subject} navigate={navigate} />}
-        {page === 'dashboard' && (subjectHasContent ? <DashboardPage chapters={chapters} openChapter={openChapter} progress={progress} completed={completed} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+        {page === 'dashboard' && (subjectHasContent ? <DashboardPage chapters={chapters} openChapter={openChapter} progress={progress} completed={completed} quizHistory={quizHistory} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'chapter' && subjectHasContent && (subject.id === 'science2'
           ? <Science2ChapterPage
             key={chapter.id}
@@ -844,8 +927,8 @@ function App() {
           ? <Science2ActivityPage chapters={chapters} openChapter={openChapter} language={lessonLanguage} setLanguage={setLanguage} />
           : subjectHasContent ? <LabPage /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'quiz' && (subject.id === 'science2'
-          ? <Science2QuizPage chapter={chapter} language={lessonLanguage} setLanguage={setLanguage} />
-          : subjectHasContent ? <QuizPage chapter={chapter} language={lessonLanguage} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+          ? <Science2QuizPage chapter={chapter} language={lessonLanguage} setLanguage={setLanguage} onQuizComplete={saveQuizAttempt} />
+          : subjectHasContent ? <QuizPage chapter={chapter} language={lessonLanguage} onQuizComplete={saveQuizAttempt} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'question-bank' && (subject.id === 'science2'
           ? <Science2QuestionBankPage chapter={chapter} language={lessonLanguage} setLanguage={setLanguage} />
           : subjectHasContent ? <QuestionBankPage chapter={chapter} openChapter={openChapter} language={lessonLanguage} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
@@ -7103,29 +7186,95 @@ function Overview({ chapter, openSection, language = 'English' }) {
   </>
 }
 
-function DashboardPage({ chapters, openChapter, progress, completed }) {
+function DashboardPage({ chapters, openChapter, progress, completed, quizHistory }) {
+  const recommendation = getRecommendedChapter(chapters, quizHistory, progress)
+  const attemptCount = getQuizAttemptCount(quizHistory)
+  const averageMastery = attemptCount ? getAverageMastery(quizHistory) : null
   return <div className="content">
     <PageHeading eyebrow="YOUR LEARNING" title="Dashboard" text="Keep building momentum, one concept at a time." />
     <div className="stats-grid">
       <Stat label="Chapters completed" value={completed} total={`/ ${chapters.length}`} />
       <Stat label="Book progress" value={Math.round(completed / chapters.length * 100)} total="%" />
-      <Stat label="Source chapters" value={chapters.length} total="" />
-      <Stat label="Revision ready" value={completed} total="" />
+      <Stat label="Quiz attempts" value={attemptCount} total="" />
+      <Stat label="Average mastery" value={averageMastery ?? '—'} total={averageMastery === null ? '' : '%'} />
     </div>
+    <section className="panel next-step-card">
+      <div>
+        <span className="eyebrow">PERSONALIZED NEXT STEP</span>
+        <h2>{recommendation?.title || 'You’re all caught up'}</h2>
+        <p>{recommendation?.reason === 'needs-practice'
+          ? `Your best quiz result is ${getChapterMastery(quizHistory[recommendation.id])}%. Review this chapter, then try its quiz again.`
+          : recommendation?.reason === 'not-started'
+            ? 'Start this chapter to keep moving through your course.'
+            : recommendation
+              ? 'Revisit this chapter to keep your knowledge fresh.'
+              : 'Complete a chapter quiz to get personalized practice recommendations.'}</p>
+      </div>
+      <div className="next-step-actions">
+        {recommendation && <button className="primary" onClick={() => openChapter(recommendation.id)}>
+          {recommendation.reason === 'needs-practice' ? 'Review chapter' : 'Open chapter'} <ChevronRight size={16} />
+        </button>}
+        <button className="secondary" onClick={() => downloadLearningReport(chapters, progress, quizHistory)}>Export report</button>
+      </div>
+    </section>
     <section className="dashboard-grid">
       <div className="panel progress-panel">
         <div className="panel-head"><div><span className="eyebrow">COURSE</span><h3>Learning progress</h3></div></div>
-        {chapters.map(c => <button key={c.id} className="progress-row" onClick={() => openChapter(c.id)}>
-          <span>{String(c.number).padStart(2, '0')}</span><b>{c.title}</b><div className="track"><div style={{ width: progress[c.id] ? '100%' : '8%' }} /></div><small>{progress[c.id] ? 'Completed' : 'Start'}</small>
-        </button>)}
+        {chapters.map(chapter => {
+          const mastery = getChapterMastery(quizHistory[chapter.id])
+          const isComplete = Boolean(progress[chapter.id])
+          return (
+            <button key={chapter.id} className="progress-row" onClick={() => openChapter(chapter.id)}>
+              <span>{String(chapter.number).padStart(2, '0')}</span><b>{chapter.title}</b>
+              <div className="track" role="progressbar" aria-label={`${chapter.title} ${isComplete ? 'completion' : 'quiz mastery'}`} aria-valuemin="0" aria-valuemax="100" aria-valuenow={isComplete ? 100 : mastery}>
+                <div style={{ width: `${isComplete ? 100 : mastery}%` }} />
+              </div>
+              <small>{isComplete ? 'Completed' : mastery ? `Mastery ${mastery}%` : 'Not tested'}</small>
+            </button>
+          )
+        })}
       </div>
       <div className="panel streak-panel">
-        <span className="eyebrow">TODAY’S GOAL</span><h3>Build consistency</h3>
-        <div className="progress-ring" style={{ '--pct': `${completed / chapters.length * 100}%` }}><span>{completed}<small>/{chapters.length}</small></span></div>
-        <p>Complete chapters to increase your course progress.</p>
+        <span className="eyebrow">COURSE MASTERY</span><h3>Keep improving</h3>
+        <div className="progress-ring" style={{ '--pct': `${getAverageMastery(quizHistory)}%` }}><span>{getAverageMastery(quizHistory)}<small>%</small></span></div>
+        <p>{attemptCount ? `${attemptCount} quiz ${attemptCount === 1 ? 'attempt' : 'attempts'} recorded on this device.` : 'Take a chapter quiz to start tracking mastery and get tailored practice.'}</p>
       </div>
     </section>
   </div>
+}
+
+function downloadLearningReport(chapters, progress, quizHistory) {
+  const cell = value => {
+    const text = String(value ?? '')
+    const safeText = /^[=+\-@]/.test(text) ? `'${text}` : text
+    return `"${safeText.replace(/"/g, '""')}"`
+  }
+  const rows = [
+    ['Chapter', 'Completed', 'Best quiz score', 'Questions', 'Best mastery', 'Attempts', 'Last attempt'],
+    ...chapters.map(chapter => {
+      const history = quizHistory[chapter.id]
+      const attempts = history?.attempts || []
+      const best = history?.bestScore
+      return [
+        chapter.title,
+        progress[chapter.id] ? 'Yes' : 'No',
+        best ?? '',
+        history?.total ?? '',
+        history ? `${getChapterMastery(history)}%` : '',
+        attempts.length,
+        attempts.at(-1)?.at || '',
+      ]
+    }),
+  ]
+  const blob = new Blob([`\uFEFF${rows.map(row => row.map(cell).join(',')).join('\r\n')}`], {
+    type: 'text/csv;charset=utf-8',
+  })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `science-x-learning-report-${new Date().toISOString().slice(0, 10)}.csv`
+  link.click()
+  window.setTimeout(() => URL.revokeObjectURL(url), 0)
 }
 
 function Stat({ label, value, total }) {
@@ -7133,8 +7282,9 @@ function Stat({ label, value, total }) {
 }
 
 function TeacherPage() {
+  const welcomeText = 'Hi! I’m your AI Teacher. Ask about any subject. I search all available question banks, assessments, and published course materials automatically.'
   const [messages, setMessages] = useState([
-    { role: 'assistant', text: 'Hi! I’m your AI Teacher. Ask about any subject. I search all available question banks, assessments, and published course materials automatically.' }
+    { role: 'assistant', text: welcomeText }
   ])
   const [input, setInput] = useState('')
   const [mode, setMode] = useState('Beginner')
@@ -7178,7 +7328,7 @@ function TeacherPage() {
     const question = input.trim()
     if (!question || materialsStatus === 'loading') return
     const selectedSubject = subjects.find(item => item.id === subjectFilter)
-    const { text: answer } = getTeacherAnswer({
+    const { text: answer, source } = getTeacherAnswer({
       question,
       subjectId: subjectFilter === 'all' ? undefined : subjectFilter,
       subjectName: selectedSubject?.name,
@@ -7186,7 +7336,12 @@ function TeacherPage() {
       chapters: [...curriculum.chapters, ...science2Chapters],
       mode,
     })
-    setMessages(m => [...m, { role: 'user', text: question }, { role: 'assistant', text: answer }])
+    const reference = {
+      'saved course material': 'Published course material',
+      'Science 1 textbook': 'Textbook chapter and page',
+      'curated explanation': 'Study guide',
+    }[source]
+    setMessages(m => [...m, { role: 'user', text: question }, { role: 'assistant', text: answer, source: reference }])
     setInput('')
   }
 
@@ -7201,6 +7356,9 @@ function TeacherPage() {
         <span className="teacher-avatar"><Sparkles size={20} /></span>
         <div><strong>{guideName}</strong><small><i /> Automatic subject matching · local materials only</small></div>
         <Languages size={18} />
+        <button className="icon-button" type="button" aria-label="Clear conversation" title="Clear conversation" onClick={() => setMessages([{ role: 'assistant', text: welcomeText }])}>
+          <RotateCcw size={16} />
+        </button>
       </div>
       <label className="teacher-subject-select">
         <span>Subject filter (optional)</span>
@@ -7212,12 +7370,20 @@ function TeacherPage() {
       <div className="chat-modes">
         {['Beginner', 'Detailed', 'Quick revision'].map(m => <button key={m} className={mode === m ? 'active' : ''} onClick={() => setMode(m)}>{m}</button>)}
       </div>
+      <div className="teacher-prompts" aria-label="Suggested questions">
+        {['Explain a key idea', 'Help me solve a problem', 'Give me a quick revision'].map(prompt => (
+          <button key={prompt} type="button" onClick={() => setInput(prompt)}>{prompt}</button>
+        ))}
+      </div>
       {materialsStatus === 'loading' && <p className="teacher-material-status" role="status">Loading published questions from every subject…</p>}
       {materialsStatus === 'error' && <p className="teacher-material-status error" role="status">Published course materials could not be loaded: {materialsError} Built-in banks and assessments remain available.</p>}
       <div className="messages" role="log" aria-label="Conversation">
         {messages.map((m, i) => <div key={i} className={`message ${m.role}`}>
           {m.role === 'assistant' && <span className="message-avatar"><Sparkles size={15} /></span>}
-          <p>{m.text}</p>
+          <div className="message-body">
+            <p>{m.text}</p>
+            {m.source && <small className="message-source">Reference: {m.source}</small>}
+          </div>
         </div>)}
         <div ref={messagesEndRef} className="messages-end" aria-hidden="true" />
       </div>
@@ -7341,41 +7507,85 @@ function Control({ label, value, min, max, step = 1, onChange }) {
   return <label className="control"><span><b>{label}</b><em>{value}</em></span><input type="range" value={value} min={min} max={max} step={step} onChange={e => onChange(Number(e.target.value))} /></label>
 }
 
-function QuizPage({ chapter, language }) {
+function QuizPage({ chapter, language, onQuizComplete }) {
   const [index, setIndex] = useState(0)
   const [answer, setAnswer] = useState(null)
   const [score, setScore] = useState(0)
   const [done, setDone] = useState(false)
-  const questions = language === 'Hindi' && chapter.quizHindi?.length
+  const [responses, setResponses] = useState([])
+  const [saveWarning, setSaveWarning] = useState('')
+  const hasHindiQuiz = Boolean(chapter.quizHindi?.length)
+  const hasMarathiQuiz = Boolean(chapter.questions?.length)
+  const quizLanguage = language === 'Hindi' && hasHindiQuiz
+    ? 'Hindi'
+    : language === 'Marathi' && hasMarathiQuiz
+      ? 'Marathi'
+      : 'English'
+  const sourceQuestions = quizLanguage === 'Hindi'
     ? chapter.quizHindi
-    : language === 'Marathi' && chapter.questions?.length
-      ? chapter.questions.map(question => [
+    : quizLanguage === 'Marathi'
+      ? chapter.questions.map((question, questionIndex, allQuestions) => [
         question.question,
         question.answer,
-        'अपूर्ण पर्याय',
-        'योग्य पर्याय नाही',
-        'पाठाशी संबंधित नाही',
+        ...allQuestions.filter((_, index) => index !== questionIndex).map(item => item.answer).slice(0, 3),
       ])
       : quizData[chapter.id] || quizData.gravitation
+  const questions = useMemo(
+    () => sourceQuestions.map(question => [question[0], ...shuffleAnswers(question.slice(1))]),
+    [chapter.id, quizLanguage],
+  )
   const q = questions[index]
 
   const choose = (option) => {
     if (answer !== null) return
     setAnswer(option)
+    setResponses(current => [...current.slice(0, index), option, ...current.slice(index + 1)])
     if (option === q[1]) setScore(v => v + 1)
   }
-  const reset = () => { setIndex(0); setAnswer(null); setScore(0); setDone(false) }
+  const reset = () => {
+    setIndex(0)
+    setAnswer(null)
+    setScore(0)
+    setDone(false)
+    setResponses([])
+    setSaveWarning('')
+  }
   const next = () => {
-    if (index === questions.length - 1) setDone(true)
+    if (index === questions.length - 1) {
+      if (onQuizComplete?.(chapter.id, score, questions.length) === false) {
+        setSaveWarning('Your result is available now, but could not be saved on this device.')
+      }
+      setDone(true)
+    }
     else { setIndex(v => v + 1); setAnswer(null) }
   }
 
   return <div className="content">
     <PageHeading eyebrow={language === 'Hindi' ? 'मूल्यांकन' : 'ASSESSMENT'} title={language === 'Hindi' ? 'अध्याय अभ्यास' : 'Chapter Practice'} text={`${language === 'Hindi' ? 'अध्याय' : 'Chapter'} ${chapter.number}: ${localized(language, chapter.title, chapter.titleHindi)}`} />
+    {language !== 'English' && quizLanguage === 'English' && <p className="language-availability-note" role="status">This chapter’s quiz is currently available in English. Your lesson language is unchanged.</p>}
     <div className="quiz-layout">
-      <aside className="quiz-info"><span className="eyebrow">CURRENT TEST</span><h3>{chapter.title}</h3><div className="quiz-progress">{questions.map((_, i) => <span key={i} className={i < index ? 'done' : i === index ? 'current' : ''} />)}</div><p>{index + 1} of {questions.length} questions</p></aside>
+      <aside className="quiz-info"><span className="eyebrow">CURRENT TEST</span><h3>{chapter.title}</h3><div className="quiz-progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax={questions.length} aria-valuenow={done ? questions.length : index}>{questions.map((_, i) => <span key={i} className={i < index || done ? 'done' : i === index ? 'current' : ''} />)}</div><p>{done ? `${questions.length} of ${questions.length}` : `${index + 1} of ${questions.length}`} questions</p></aside>
       <section className="quiz-card">
-        {done ? <div className="quiz-result"><span><Trophy size={32} /></span><h2>{score === questions.length ? 'Excellent!' : 'Practice complete!'}</h2><p>You scored <b>{score} / {questions.length}</b></p><button className="primary" onClick={reset}>Try again <RotateCcw size={16} /></button></div> :
+        {done ? <>
+          <div className="quiz-result">
+            <span><Trophy size={32} /></span>
+            <h2>{score === questions.length ? 'Excellent!' : 'Practice complete!'}</h2>
+            <p>You scored <b>{score} / {questions.length}</b> · This attempt: <b>{Math.round(score / questions.length * 100)}%</b></p>
+            {saveWarning && <p className="quiz-save-warning" role="status">{saveWarning}</p>}
+            <button className="primary" onClick={reset}>Try again <RotateCcw size={16} /></button>
+          </div>
+          <section className="quiz-review" aria-label="Answer review">
+            <h3>Review your answers</h3>
+            {questions.map((question, questionIndex) => {
+              const isCorrect = responses[questionIndex] === question[1]
+              return <article className={isCorrect ? 'correct' : 'incorrect'} key={`${questionIndex}-${question[0]}`}>
+                <b>{questionIndex + 1}. {question[0]}</b>
+                <span>Your answer: {responses[questionIndex] || 'Not answered'}</span>
+                {!isCorrect && <span>Correct answer: {question[1]}</span>}
+              </article>
+            })}
+          </section>
+        </> :
           <>
             <span className="question-count">QUESTION {index + 1}</span>
             <h2>{q[0]}</h2>
