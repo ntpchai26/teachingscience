@@ -338,6 +338,7 @@ function StudentNotificationCenter({ account, openSubject, openChapter, navigate
   const [pushEnabled, setPushEnabled] = useState(false)
   const [busy, setBusy] = useState(false)
   const unreadCount = notifications.filter(notification => !notification.read).length
+  const latestUnreadNotifications = notifications.filter(notification => !notification.read).slice(0, 5)
 
   const loadNotifications = useCallback(async () => {
     try {
@@ -490,9 +491,10 @@ function StudentNotificationCenter({ account, openSubject, openChapter, navigate
       </div>
       {error && <p className="notification-error" role="alert">{error}</p>}
       {!notifications.length && !error && <p className="notification-empty">No notifications yet.</p>}
-      {notifications.length > 0 && <div className="notification-list">
-        {notifications.map(notification => <button
-          className={`notification-item ${notification.read ? 'read' : 'unread'}`}
+      {notifications.length > 0 && !latestUnreadNotifications.length && !error && <p className="notification-empty">You’re all caught up.</p>}
+      {latestUnreadNotifications.length > 0 && <div className="notification-list">
+        {latestUnreadNotifications.map(notification => <button
+          className="notification-item unread"
           key={notification.id}
           type="button"
           onClick={() => void openNotification(notification)}
