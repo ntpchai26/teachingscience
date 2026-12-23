@@ -149,6 +149,13 @@ const quizData = {
     ['When the determinant of a pair of linear equations is non-zero, the pair has?', 'One unique solution', 'No solution', 'Infinitely many solutions', 'Only y = 0 as a solution'],
     ['In elimination, why do we add equations after making coefficients opposite?', 'One variable cancels', 'Both variables cancel', 'The constants become zero', 'The equations become quadratic'],
   ],
+  'math1-quadratic-equations': [
+    ['Which is the standard form of a quadratic equation?', 'ax² + bx + c = 0, a ≠ 0', 'ax + b = 0', 'ax³ + bx² + c = 0', 'ax² + bx + c = 1 only'],
+    ['What are the roots of x² − 5x + 6 = 0?', '2 and 3', '−2 and −3', '1 and 6', '−1 and −6'],
+    ['The discriminant of x² + 2x + 5 = 0 is?', '−16', '16', '0', '−4'],
+    ['If D = 0, a quadratic has?', 'One repeated real root', 'Two distinct real roots', 'No real roots', 'Three real roots'],
+    ['For ax² + bx + c = 0, the product of the roots is?', 'c/a', '−b/a', '−c/a', 'b/c'],
+  ],
   periodic: [
     ['Modern periodic table is arranged by?', 'Atomic number', 'Atomic mass only', 'Date of discovery', 'Density'],
     ['Elements in a group have similar?', 'Valence electrons', 'Atomic mass', 'Melting point only', 'Number of shells'],

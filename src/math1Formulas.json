@@ -56,5 +56,77 @@
       "description": "Use when the original equations contain 1/x and 1/y. Solve the resulting linear pair, then convert back and ensure x and y are non-zero.",
       "symbols": "m and n are temporary variables; x and y are the original unknowns."
     }
+  ],
+  "math1-quadratic-equations": [
+    {
+      "category": "Standard form",
+      "title": "General quadratic equation",
+      "equation": "ax² + bx + c = 0   (a ≠ 0)",
+      "description": "A one-variable equation is quadratic when its highest power is two and its x² coefficient is non-zero.",
+      "symbols": "a, b, and c are constants; x is the variable."
+    },
+    {
+      "category": "Solving equations",
+      "title": "Zero-product property",
+      "equation": "AB = 0   ⇒   A = 0 or B = 0",
+      "description": "After factorising a quadratic as a product, set each factor equal to zero to find its roots.",
+      "symbols": "A and B are algebraic factors."
+    },
+    {
+      "category": "Solving equations",
+      "title": "Completing the square",
+      "equation": "x² + bx + (b/2)² = (x + b/2)²",
+      "description": "Add the square of half the coefficient of x to form a perfect square.",
+      "symbols": "b is the coefficient of x."
+    },
+    {
+      "category": "Solving equations",
+      "title": "Quadratic formula",
+      "equation": "x = (−b ± √(b² − 4ac))/(2a)",
+      "description": "Use for ax² + bx + c = 0 with a ≠ 0. The plus-minus sign gives both roots.",
+      "symbols": "a, b, and c are the standard-form coefficients."
+    },
+    {
+      "category": "Graph and roots",
+      "title": "Quadratic graph",
+      "equation": "y = ax² + bx + c   ·   roots occur where y = 0",
+      "description": "The real roots are the x-coordinates where the parabola meets the x-axis.",
+      "symbols": "a, b, and c are constants; x and y are coordinates."
+    },
+    {
+      "category": "Nature of roots",
+      "title": "Discriminant",
+      "equation": "D = b² − 4ac",
+      "description": "The discriminant is the expression under the square root in the quadratic formula.",
+      "symbols": "a, b, and c are the coefficients in ax² + bx + c = 0."
+    },
+    {
+      "category": "Nature of roots",
+      "title": "Classify real roots",
+      "equation": "D > 0: two distinct real roots   ·   D = 0: equal real roots   ·   D < 0: no real roots",
+      "description": "The sign of the discriminant determines how many real x-intercepts the quadratic graph has.",
+      "symbols": "D = b² − 4ac."
+    },
+    {
+      "category": "Roots and coefficients",
+      "title": "Sum and product of roots",
+      "equation": "α + β = −b/a   ·   αβ = c/a",
+      "description": "For roots α and β of ax² + bx + c = 0, the sum and product follow directly from the coefficients.",
+      "symbols": "α and β are the roots; a, b, and c are standard-form coefficients."
+    },
+    {
+      "category": "Roots and coefficients",
+      "title": "Form an equation from two roots",
+      "equation": "(x − α)(x − β) = 0   ·   x² − (α + β)x + αβ = 0",
+      "description": "For a monic quadratic with roots α and β, multiply the two corresponding factors.",
+      "symbols": "α and β are the specified roots."
+    },
+    {
+      "category": "Applications",
+      "title": "Rectangle area",
+      "equation": "Area = length × width",
+      "description": "Define one dimension, express the other using the problem condition, then use the area to form a quadratic equation.",
+      "symbols": "Use consistent length units; reject negative dimensions."
+    }
   ]
 }
