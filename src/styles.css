@@ -371,6 +371,9 @@ html body .visual-book .hand-note{transform:none;font-style:normal}
 .guest-preview .secondary{min-height:42px}
 .mobile-bottom-nav{display:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:8px;left:8px;z-index:1100;transform:translateY(calc(-100% - 16px));border-radius:8px;background:#fff;color:#1f2937;padding:10px 14px;box-shadow:0 4px 16px rgba(15,23,42,.2);font-size:14px;font-weight:700}
+.skip-link:focus-visible{transform:translateY(0);outline:3px solid #4f46e5;outline-offset:2px}
+#main-content{scroll-margin-top:16px}
 .language-availability-note{margin:0 0 14px;border-color:#dbe4f3;background:#f5f8ff;color:#42526c}
 [data-theme="dark"] .resume-panel,[data-theme="dark"] .recent-chapter-card,[data-theme="dark"] .guest-preview{background:#202735;border-color:#30394a;color:#dce3ef}
 [data-theme="dark"] .resume-panel h2,[data-theme="dark"] .recent-chapter-card strong,[data-theme="dark"] .guest-preview h2{color:#dce3ef}
@@ -545,8 +548,7 @@ html[data-text-size="largest"] main .lesson :is(p,li,button,label,small,summary)
 }
 
 @media(prefers-reduced-motion:reduce){
-  .sidebar{transition:none}
-  .chapter-card,.subject-card,.recent-chapter-card{transition:none}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
 .app-status-banner{
