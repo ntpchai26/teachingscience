@@ -204,7 +204,8 @@
             "The left side equals the right side."
           ],
           "answer": "Yes. (3, 2) is a solution.",
-          "explanation": "A pair is a solution when its values make the equation true."
+          "explanation": "A pair is a solution when its values make the equation true.",
+          "practiceSet": "1.1"
         },
         {
           "id": "math1-intercepts",
@@ -216,7 +217,8 @@
             "Set x = 0: 3y = 12, so y = 4."
           ],
           "answer": "The intercepts are (6, 0) and (0, 4).",
-          "explanation": "The x-intercept lies on the x-axis, where y is zero; the y-intercept lies on the y-axis, where x is zero."
+          "explanation": "The x-intercept lies on the x-axis, where y is zero; the y-intercept lies on the y-axis, where x is zero.",
+          "practiceSet": "1.1"
         },
         {
           "id": "math1-graphical-pair",
@@ -228,7 +230,8 @@
             "Substitute into x + y = 5: 3 + y = 5, so y = 2."
           ],
           "answer": "The lines intersect at (3, 2).",
-          "explanation": "The intersection point satisfies both equations and is their unique common solution."
+          "explanation": "The intersection point satisfies both equations and is their unique common solution.",
+          "practiceSet": "1.2"
         },
         {
           "id": "math1-transformed-equations",
@@ -242,7 +245,8 @@
             "Convert back: x = 1 and y = −1."
           ],
           "answer": "(x, y) = (1, −1)",
-          "explanation": "The reciprocal substitutions reduce the system to a linear pair; the final values also keep the original denominators non-zero."
+          "explanation": "The reciprocal substitutions reduce the system to a linear pair; the final values also keep the original denominators non-zero.",
+          "practiceSet": "1.3"
         },
         {
           "id": "math1-elimination",
@@ -256,7 +260,8 @@
             "Substitute into 3x − 2y = 0 to get y = 3."
           ],
           "answer": "(x, y) = (2, 3)",
-          "explanation": "The y terms cancel after scaling, leaving one equation in x."
+          "explanation": "The y terms cancel after scaling, leaving one equation in x.",
+          "practiceSet": "1.3"
         },
         {
           "id": "math1-cramers-rule",
@@ -270,7 +275,8 @@
             "Use x = Dₓ/D = 2 and y = Dᵧ/D = 1."
           ],
           "answer": "(x, y) = (2, 1)",
-          "explanation": "D is non-zero, so Cramer’s rule gives the unique solution."
+          "explanation": "D is non-zero, so Cramer’s rule gives the unique solution.",
+          "practiceSet": "1.4"
         },
         {
           "id": "math1-line-classification",
@@ -282,7 +288,8 @@
             "In (b), the x- and y-coefficients are doubled but the constant is not; the lines are distinct and parallel."
           ],
           "answer": "(a) Infinitely many solutions. (b) No solution.",
-          "explanation": "Coincident lines share all their points; distinct parallel lines never intersect."
+          "explanation": "Coincident lines share all their points; distinct parallel lines never intersect.",
+          "practiceSet": "1.4"
         },
         {
           "id": "math1-word-problem",
@@ -296,7 +303,8 @@
             "Then y = 36 − 22 = 14."
           ],
           "answer": "The numbers are 22 and 14.",
-          "explanation": "The result satisfies both the sum and difference conditions."
+          "explanation": "The result satisfies both the sum and difference conditions.",
+          "practiceSet": "1.5"
         }
       ]
     },
@@ -530,7 +538,8 @@
             "Compare with ax² + bx + c = 0."
           ],
           "answer": "3x² + 4x − 7 = 0; a = 3, b = 4, c = −7.",
-          "explanation": "The coefficient a is non-zero and the highest power is two, so this is quadratic."
+          "explanation": "The coefficient a is non-zero and the highest power is two, so this is quadratic.",
+          "practiceSet": "2.1"
         },
         {
           "id": "math1-quadratic-factor",
@@ -543,7 +552,8 @@
             "Set each factor equal to zero."
           ],
           "answer": "x = 3 or x = 4.",
-          "explanation": "A product is zero when at least one of its factors is zero."
+          "explanation": "A product is zero when at least one of its factors is zero.",
+          "practiceSet": "2.2"
         },
         {
           "id": "math1-quadratic-leading-coefficient",
@@ -556,7 +566,8 @@
             "Solve each linear equation."
           ],
           "answer": "x = 3/2 or x = −2.",
-          "explanation": "Both factors multiply back to 2x² + x − 6."
+          "explanation": "Both factors multiply back to 2x² + x − 6.",
+          "practiceSet": "2.2"
         },
         {
           "id": "math1-quadratic-square",
@@ -569,7 +580,8 @@
             "Write (x + 4)² = 9, so x + 4 = ±3."
           ],
           "answer": "x = −1 or x = −7.",
-          "explanation": "Taking both positive and negative square roots gives both solutions."
+          "explanation": "Taking both positive and negative square roots gives both solutions.",
+          "practiceSet": "2.3"
         },
         {
           "id": "math1-quadratic-formula",
@@ -583,7 +595,8 @@
             "Evaluate both roots."
           ],
           "answer": "x = 2 or x = 1/2.",
-          "explanation": "The two signs in the formula produce the two roots."
+          "explanation": "The two signs in the formula produce the two roots.",
+          "practiceSet": "2.4"
         },
         {
           "id": "math1-quadratic-graph",
@@ -596,7 +609,8 @@
             "Solve for x."
           ],
           "answer": "The intercepts are (3, 0) and (−1, 0); the roots are x = 3 and x = −1.",
-          "explanation": "The graph meets the x-axis where y = 0, exactly when the quadratic equation is satisfied."
+          "explanation": "The graph meets the x-axis where y = 0, exactly when the quadratic equation is satisfied.",
+          "practiceSet": "2.5"
         },
         {
           "id": "math1-quadratic-discriminant",
@@ -609,7 +623,8 @@
             "A negative discriminant means there are no real roots."
           ],
           "answer": "There are no real roots.",
-          "explanation": "The square root of a negative discriminant is not real."
+          "explanation": "The square root of a negative discriminant is not real.",
+          "practiceSet": "2.5"
         },
         {
           "id": "math1-quadratic-roots-relation",
@@ -622,7 +637,8 @@
             "Expand the product."
           ],
           "answer": "x² + x − 6 = 0.",
-          "explanation": "The root sum is −1 and product is −6, matching the coefficients."
+          "explanation": "The root sum is −1 and product is −6, matching the coefficients.",
+          "practiceSet": "2.6"
         },
         {
           "id": "math1-quadratic-application",
@@ -636,7 +652,957 @@
             "Reject w = −12 and use w = 5; the length is 12."
           ],
           "answer": "Width = 5 m; length = 12 m.",
-          "explanation": "Only positive dimensions make sense, and 5 × 12 = 60."
+          "explanation": "Only positive dimensions make sense, and 5 × 12 = 60.",
+          "practiceSet": "2.6"
+        }
+      ]
+    },
+    {
+      "id": "math1-arithmetic-progression",
+      "number": 3,
+      "title": "Arithmetic Progression",
+      "subtitle": "Recognize patterns, find terms, and calculate sums in arithmetic progressions",
+      "pageStart": 55,
+      "pdfStart": 65,
+      "pdfEnd": 90,
+      "pdf": "/resource/math1.pdf",
+      "accent": "#0F766E",
+      "localLesson": true,
+      "objectives": [
+        "Recognize arithmetic progressions and identify their first term and common difference",
+        "Find a term or its position using the general term",
+        "Calculate the sum of a finite arithmetic progression",
+        "Use arithmetic progressions to solve pattern and context problems"
+      ],
+      "pages": [
+        {
+          "pdfPage": 65,
+          "bookPage": 55,
+          "text": "A sequence lists numbers in a definite order. In an arithmetic progression (A.P.), the difference between consecutive terms is constant."
+        },
+        {
+          "pdfPage": 68,
+          "bookPage": 58,
+          "text": "The common difference d is found by subtracting one term from the next. Add d repeatedly to continue an A.P., including when d is negative or fractional."
+        },
+        {
+          "pdfPage": 73,
+          "bookPage": 63,
+          "text": "For first term a and common difference d, the nth term is tₙ = a + (n − 1)d. This can find a distant term or test whether a number occurs in the progression."
+        },
+        {
+          "pdfPage": 78,
+          "bookPage": 68,
+          "text": "The sum of n terms can be found by pairing the first and last terms: Sₙ = n/2 [a + l] = n/2 [2a + (n − 1)d]."
+        },
+        {
+          "pdfPage": 82,
+          "bookPage": 72,
+          "text": "Use the term and sum formulas together when an A.P. problem gives information about selected terms or a partial sum."
+        },
+        {
+          "pdfPage": 84,
+          "bookPage": 74,
+          "text": "Translate a context into the first term, common difference, term number, or total number of terms before using an A.P. formula."
+        },
+        {
+          "pdfPage": 88,
+          "bookPage": 78,
+          "text": "Check whether a sequence has a constant difference before applying A.P. formulas; verify the final term or sum in the original pattern."
+        }
+      ],
+      "topicObjects": [
+        {
+          "title": "Sequences and arithmetic progressions",
+          "what": "A sequence is an ordered list. It is an arithmetic progression when the difference between every pair of consecutive terms is the same.",
+          "why": "Recognizing the pattern tells us whether one constant step can generate all later terms.",
+          "how": "Subtract each term from the term after it and compare the differences.",
+          "example": "In 7, 11, 15, 19, each difference is 4, so the sequence is an A.P.",
+          "formula": "d = tₙ₊₁ − tₙ"
+        },
+        {
+          "title": "First term and common difference",
+          "what": "The first term is a and the fixed step is the common difference d.",
+          "why": "The pair (a, d) completely determines every term in an A.P.",
+          "how": "Read a from the first term and calculate d by subtracting consecutive terms.",
+          "example": "For 12, 8, 4, 0, a = 12 and d = 8 − 12 = −4.",
+          "formula": "t₁ = a; d = t₂ − t₁"
+        },
+        {
+          "title": "The nth term",
+          "what": "The nth term is the value at position n without listing all the earlier terms.",
+          "why": "It makes large-position questions quick and lets us test whether a target number belongs to the sequence.",
+          "how": "Substitute a, d, and n into the general-term formula; for a target term, solve the formula for n and check that n is a positive integer.",
+          "example": "For a = 7, d = 4, t₁₀ = 7 + 9(4) = 43.",
+          "formula": "tₙ = a + (n − 1)d"
+        },
+        {
+          "title": "Finding an unknown term or position",
+          "what": "Known terms can be used to form equations for the first term and common difference.",
+          "why": "This avoids guessing a pattern when the first term is not given directly.",
+          "how": "Write tᵣ = a + (r − 1)d for each known position, solve the resulting equations, then substitute to find the requested term.",
+          "example": "If t₃ = 14 and t₈ = 34, then 5d = 20, so d = 4 and a = 6.",
+          "formula": "tᵣ = a + (r − 1)d"
+        },
+        {
+          "title": "Sum of the first n terms",
+          "what": "Sₙ is the total of the first n terms of a finite A.P.",
+          "why": "Pairing the first and last terms gives an efficient sum even when n is large.",
+          "how": "Use the first-and-last form when the last term is known, or substitute d in the first-term form.",
+          "example": "For 3, 7, 11, 15, S₄ = 4/2(3 + 15) = 36.",
+          "formula": "Sₙ = n/2(a + l) = n/2[2a + (n − 1)d]"
+        },
+        {
+          "title": "Arithmetic means and applications",
+          "what": "Terms inserted evenly between two numbers form an A.P.; real situations with a constant increase or decrease can also be modelled this way.",
+          "why": "The common difference describes the repeated change and helps check whether the model fits the context.",
+          "how": "Include the endpoints, count the equal steps, find d, and use the term or sum formula as needed.",
+          "example": "Two arithmetic means between 4 and 16 give four terms, so d = (16 − 4)/3 = 4 and the means are 8 and 12.",
+          "formula": "d = (last term − first term)/(number of equal steps)"
+        }
+      ],
+      "questions": [
+        {
+          "id": "math1-ap-identify",
+          "practiceSet": "3.1",
+          "section": "Recognizing an A.P.",
+          "type": "Concepts",
+          "question": "Determine whether 18, 13, 8, 3 is an A.P.; state its first term and common difference.",
+          "steps": [
+            "Find consecutive differences: 13 − 18 = −5, 8 − 13 = −5, and 3 − 8 = −5.",
+            "The difference is constant, so the sequence is an A.P.",
+            "Read the first term and common difference."
+          ],
+          "answer": "Yes; a = 18 and d = −5.",
+          "explanation": "A constant difference, including a negative one, defines an arithmetic progression."
+        },
+        {
+          "id": "math1-ap-continue",
+          "practiceSet": "3.1",
+          "section": "Extending a sequence",
+          "type": "Calculation",
+          "question": "Write the next three terms of 5, 9, 13, 17, …",
+          "steps": [
+            "Subtract consecutive terms to find d = 4.",
+            "Add 4 to the last known term repeatedly: 17 + 4 = 21, 21 + 4 = 25, 25 + 4 = 29."
+          ],
+          "answer": "21, 25, 29.",
+          "explanation": "Every term increases by the same amount, 4."
+        },
+        {
+          "id": "math1-ap-nth-term",
+          "practiceSet": "3.2",
+          "section": "General term",
+          "type": "Calculation",
+          "question": "Find the 25th term of 6, 10, 14, 18, …",
+          "steps": [
+            "Identify a = 6 and d = 4.",
+            "Use tₙ = a + (n − 1)d.",
+            "Substitute n = 25: t₂₅ = 6 + 24(4) = 102."
+          ],
+          "answer": "The 25th term is 102.",
+          "explanation": "There are 24 equal steps from the first term to the 25th term."
+        },
+        {
+          "id": "math1-ap-position",
+          "practiceSet": "3.2",
+          "section": "Finding a term position",
+          "type": "Calculation",
+          "question": "Which term of 4, 9, 14, 19, … is 79?",
+          "steps": [
+            "Here a = 4 and d = 5.",
+            "Set 79 = 4 + (n − 1)5.",
+            "Solve: 75 = 5(n − 1), so n − 1 = 15 and n = 16."
+          ],
+          "answer": "79 is the 16th term.",
+          "explanation": "The position is a positive integer, so 79 occurs in the progression."
+        },
+        {
+          "id": "math1-ap-sum",
+          "practiceSet": "3.3",
+          "section": "Sum of terms",
+          "type": "Calculation",
+          "question": "Find the sum of the first 20 terms of 2, 5, 8, 11, …",
+          "steps": [
+            "Identify a = 2, d = 3, and n = 20.",
+            "Find the last term: t₂₀ = 2 + 19(3) = 59.",
+            "Use Sₙ = n/2(a + l): S₂₀ = 20/2(2 + 59) = 610."
+          ],
+          "answer": "S₂₀ = 610.",
+          "explanation": "Pairing the first and last terms gives 10 pairs, each with sum 61."
+        },
+        {
+          "id": "math1-ap-sum-unknown",
+          "practiceSet": "3.3",
+          "section": "Using a known sum",
+          "type": "Calculation",
+          "question": "An A.P. has a = 3 and d = 2. How many terms have sum 63?",
+          "steps": [
+            "Use Sₙ = n/2[2a + (n − 1)d].",
+            "Substitute: 63 = n/2[6 + 2(n − 1)] = n(n + 2).",
+            "Solve n² + 2n − 63 = 0 = (n − 7)(n + 9).",
+            "Reject n = −9 because a term count is positive."
+          ],
+          "answer": "There are 7 terms.",
+          "explanation": "The first seven terms are 3, 5, 7, 9, 11, 13, 15 and total 63."
+        },
+        {
+          "id": "math1-ap-means",
+          "practiceSet": "3.4",
+          "section": "Inserting arithmetic means",
+          "type": "Calculation",
+          "question": "Insert three arithmetic means between 8 and 28.",
+          "steps": [
+            "There are five terms altogether, making four equal steps.",
+            "Calculate d = (28 − 8)/4 = 5.",
+            "Add 5 successively to 8."
+          ],
+          "answer": "The three means are 13, 18, and 23.",
+          "explanation": "The full sequence 8, 13, 18, 23, 28 has constant difference 5."
+        },
+        {
+          "id": "math1-ap-application",
+          "practiceSet": "3.4",
+          "section": "A.P. in context",
+          "type": "Calculation",
+          "question": "A savings plan starts at ₹500 in month 1 and increases by ₹100 each month. Find the deposit in month 12 and the total deposited in 12 months.",
+          "steps": [
+            "Use a = 500, d = 100, and n = 12.",
+            "Month 12 deposit: t₁₂ = 500 + 11(100) = ₹1,600.",
+            "Total: S₁₂ = 12/2(500 + 1,600) = ₹12,600."
+          ],
+          "answer": "Month 12 deposit = ₹1,600; total = ₹12,600.",
+          "explanation": "Monthly deposits form an A.P. because the deposit rises by a fixed ₹100."
+        }
+      ]
+    },
+    {
+      "id": "math1-financial-planning",
+      "number": 4,
+      "title": "Financial Planning",
+      "subtitle": "Understand GST invoices, input tax credit, shares, mutual funds, and SIPs",
+      "pageStart": 81,
+      "pdfStart": 91,
+      "pdfEnd": 122,
+      "pdf": "/resource/math1.pdf",
+      "accent": "#B45309",
+      "localLesson": true,
+      "objectives": [
+        "Calculate GST and read a tax invoice",
+        "Distinguish CGST, SGST, and IGST and calculate input tax credit",
+        "Calculate share investment, dividend, and brokerage",
+        "Interpret mutual fund NAV and regular SIP contributions"
+      ],
+      "pages": [
+        {
+          "pdfPage": 91,
+          "bookPage": 81,
+          "text": "Goods and Services Tax (GST) is charged on a taxable value. A tax invoice records the taxable amount, rate, tax components, and total invoice value."
+        },
+        {
+          "pdfPage": 92,
+          "bookPage": 82,
+          "text": "For an intra-state supply, GST is split equally into CGST and SGST. For an inter-state supply, IGST is charged instead."
+        },
+        {
+          "pdfPage": 97,
+          "bookPage": 87,
+          "text": "GST amount equals the taxable value multiplied by the GST rate. The invoice value is the taxable value plus GST."
+        },
+        {
+          "pdfPage": 98,
+          "bookPage": 88,
+          "text": "A registered seller may subtract eligible GST paid on purchases (input tax credit) from GST collected on sales to find the net tax payable."
+        },
+        {
+          "pdfPage": 103,
+          "bookPage": 93,
+          "text": "At each stage in a trading chain, calculate output tax and subtract eligible input tax credit; keep the tax components and units clear."
+        },
+        {
+          "pdfPage": 108,
+          "bookPage": 98,
+          "text": "A share has a face value and a market value. The amount invested is the number of shares multiplied by the market value."
+        },
+        {
+          "pdfPage": 114,
+          "bookPage": 104,
+          "text": "Brokerage is calculated on the market value of a share transaction. A contract note records the transaction and its applicable charges."
+        },
+        {
+          "pdfPage": 118,
+          "bookPage": 108,
+          "text": "Mutual funds pool investments. A systematic investment plan (SIP) contributes a planned amount regularly; units purchased depend on each month's NAV."
+        }
+      ],
+      "topicObjects": [
+        {
+          "title": "Taxable value and GST",
+          "what": "GST is calculated as a percentage of the taxable value of goods or services.",
+          "why": "Separating the base price from tax prevents applying a percentage to the wrong amount.",
+          "how": "Convert the rate to a fraction of 100, multiply by taxable value, then add the tax to obtain invoice value.",
+          "example": "At 12% GST on ₹2,500, tax is ₹300 and the invoice value is ₹2,800.",
+          "formula": "GST = taxable value × rate/100; invoice value = taxable value + GST"
+        },
+        {
+          "title": "CGST, SGST, and IGST",
+          "what": "An intra-state sale splits GST equally into CGST and SGST; an inter-state sale uses IGST.",
+          "why": "The location of the supplier and recipient determines which tax components appear on the invoice.",
+          "how": "For an intra-state transaction, divide the total GST rate and amount equally; for an inter-state transaction, use the full IGST rate.",
+          "example": "A total 12% GST rate on ₹1,000 within one state gives ₹60 CGST and ₹60 SGST.",
+          "formula": "Intra-state: CGST = SGST = GST/2"
+        },
+        {
+          "title": "Input tax credit",
+          "what": "Input tax credit (ITC) is eligible GST paid on purchases that can be set against GST collected on sales.",
+          "why": "Credit avoids charging tax repeatedly on the full value at each registered stage.",
+          "how": "Calculate output tax on sales, subtract eligible input tax, and split a remaining intra-state liability into CGST and SGST.",
+          "example": "If output tax is ₹900 and eligible input tax is ₹500, net GST payable is ₹400.",
+          "formula": "Net GST payable = output tax − eligible ITC"
+        },
+        {
+          "title": "Face value, market value, and share investment",
+          "what": "Face value (FV) is the stated value of a share; market value (MV) is its trading price.",
+          "why": "Investment uses market value, while a declared dividend percentage is generally applied to face value in these problems.",
+          "how": "Multiply the number of shares by MV for investment; multiply the number of shares by the dividend per share for dividend received.",
+          "example": "25 shares at MV ₹40 require 25 × 40 = ₹1,000 before charges.",
+          "formula": "Investment = number of shares × MV"
+        },
+        {
+          "title": "Dividend and return",
+          "what": "A dividend is a distribution to shareholders, often stated as a percentage of face value.",
+          "why": "The percentage's base matters: dividend amount and amount invested may use different values.",
+          "how": "Find dividend per share from FV and dividend rate, multiply by share count, then compare with investment only if a return rate is requested.",
+          "example": "For 20 shares of FV ₹10 at 15% dividend, dividend received is 20 × ₹1.50 = ₹30.",
+          "formula": "Dividend per share = FV × dividend rate/100"
+        },
+        {
+          "title": "Brokerage and contract notes",
+          "what": "Brokerage is a transaction charge calculated on the market value traded; other charges should be included only when specified.",
+          "why": "A share's quoted price and the final amount paid or received can differ because of transaction charges and applicable taxes.",
+          "how": "Calculate total market value, apply the stated brokerage rate, calculate any stated tax on brokerage, and combine the amounts with the correct sign for buying or selling.",
+          "example": "On ₹10,000 of shares at 0.5% brokerage, brokerage is ₹50.",
+          "formula": "Brokerage = market value traded × brokerage rate/100"
+        },
+        {
+          "title": "Mutual funds, NAV, and SIP",
+          "what": "A mutual fund issues units at a net asset value (NAV). An SIP invests a planned amount at regular intervals.",
+          "why": "When NAV changes, equal contributions purchase different numbers of units.",
+          "how": "For every contribution, divide the amount invested by that date's NAV and add the units purchased.",
+          "example": "₹1,000 invested at NAV ₹20 buys 50 units.",
+          "formula": "Units purchased = investment amount/NAV"
+        }
+      ],
+      "questions": [
+        {
+          "id": "math1-finance-gst-invoice",
+          "practiceSet": "4.1",
+          "section": "GST invoice",
+          "type": "Calculation",
+          "question": "A taxable item costs ₹2,500 before tax. Find the GST and invoice value at 12% GST for an intra-state sale.",
+          "steps": [
+            "GST = 2,500 × 12/100 = ₹300.",
+            "CGST = SGST = 300/2 = ₹150 each.",
+            "Invoice value = 2,500 + 300 = ₹2,800."
+          ],
+          "answer": "GST = ₹300 (CGST ₹150 and SGST ₹150); invoice value = ₹2,800.",
+          "explanation": "The tax is based on the taxable value, and the total invoice includes both tax components."
+        },
+        {
+          "id": "math1-finance-interstate",
+          "practiceSet": "4.1",
+          "section": "Inter-state GST",
+          "type": "Calculation",
+          "question": "A taxable service of ₹4,000 is supplied across state borders at 5% GST. Find IGST and total invoice value.",
+          "steps": [
+            "IGST = 4,000 × 5/100 = ₹200.",
+            "Add tax to the taxable value: 4,000 + 200 = ₹4,200."
+          ],
+          "answer": "IGST = ₹200; invoice value = ₹4,200.",
+          "explanation": "The stated inter-state supply uses IGST rather than splitting the tax into CGST and SGST."
+        },
+        {
+          "id": "math1-finance-itc",
+          "practiceSet": "4.2",
+          "section": "Input tax credit",
+          "type": "Calculation",
+          "question": "A trader's output GST is ₹2,700 and eligible input tax credit is ₹2,160. Find net GST payable and the CGST and SGST portions for an intra-state sale.",
+          "steps": [
+            "Net GST payable = 2,700 − 2,160 = ₹540.",
+            "For an intra-state transaction, split the balance equally: 540/2 = ₹270."
+          ],
+          "answer": "Net GST payable = ₹540: CGST ₹270 and SGST ₹270.",
+          "explanation": "ITC is subtracted from output GST before splitting the remaining intra-state liability."
+        },
+        {
+          "id": "math1-finance-taxable-value",
+          "practiceSet": "4.2",
+          "section": "Finding taxable value",
+          "type": "Calculation",
+          "question": "An invoice total is ₹5,600 after 12% GST. Find the taxable value and GST amount.",
+          "steps": [
+            "The total is 112% of the taxable value.",
+            "Taxable value = 5,600 × 100/112 = ₹5,000.",
+            "GST = 5,600 − 5,000 = ₹600."
+          ],
+          "answer": "Taxable value = ₹5,000; GST = ₹600.",
+          "explanation": "To recover a pre-tax value, divide the total by 1 plus the tax rate as a decimal."
+        },
+        {
+          "id": "math1-finance-dividend",
+          "practiceSet": "4.3",
+          "section": "Share investment and dividend",
+          "type": "Calculation",
+          "question": "Ravi buys 40 shares of face value ₹10 at market value ₹18. The company declares a 20% dividend on face value. Find his investment and dividend.",
+          "steps": [
+            "Investment = 40 × ₹18 = ₹720.",
+            "Dividend per share = 20% of ₹10 = ₹2.",
+            "Total dividend = 40 × ₹2 = ₹80."
+          ],
+          "answer": "Investment = ₹720 before charges; dividend = ₹80.",
+          "explanation": "The investment uses market value, while the stated dividend percentage is applied to face value."
+        },
+        {
+          "id": "math1-finance-yield",
+          "practiceSet": "4.3",
+          "section": "Brokerage",
+          "type": "Calculation",
+          "question": "A buyer purchases 50 shares at market value ₹200 each. Brokerage is 0.5% and GST is 18% on brokerage only. Find the total under these stated charges.",
+          "steps": [
+            "Market value = 50 × 200 = ₹10,000.",
+            "Brokerage = 10,000 × 0.5/100 = ₹50.",
+            "GST on brokerage = 50 × 18/100 = ₹9.",
+            "Total = 10,000 + 50 + 9 = ₹10,059."
+          ],
+          "answer": "The total is ₹10,059 under the stated charges.",
+          "explanation": "The question specifies that GST applies to brokerage; no other transaction charges are included."
+        },
+        {
+          "id": "math1-finance-sip",
+          "practiceSet": "4.4",
+          "section": "SIP and NAV",
+          "type": "Calculation",
+          "question": "An investor contributes ₹1,000 each month for three months when the NAVs are ₹20, ₹25, and ₹16. How many units are purchased altogether?",
+          "steps": [
+            "Month 1: 1,000/20 = 50 units.",
+            "Month 2: 1,000/25 = 40 units.",
+            "Month 3: 1,000/16 = 62.5 units.",
+            "Add units: 50 + 40 + 62.5 = 152.5."
+          ],
+          "answer": "152.5 units.",
+          "explanation": "Each regular contribution buys a different number of units when the NAV changes."
+        },
+        {
+          "id": "math1-finance-nav",
+          "practiceSet": "4.4",
+          "section": "Average purchase cost",
+          "type": "Calculation",
+          "question": "Using the three SIP contributions in the previous example, find the average cost per unit.",
+          "steps": [
+            "Total invested = 3 × ₹1,000 = ₹3,000.",
+            "Total units = 152.5.",
+            "Average cost per unit = 3,000/152.5 ≈ ₹19.67."
+          ],
+          "answer": "The average cost is approximately ₹19.67 per unit.",
+          "explanation": "Average cost is total money invested divided by total units acquired."
+        }
+      ]
+    },
+    {
+      "id": "math1-probability",
+      "number": 5,
+      "title": "Probability",
+      "subtitle": "Describe random experiments and calculate the chance of an event",
+      "pageStart": 113,
+      "pdfStart": 123,
+      "pdfEnd": 138,
+      "pdf": "/resource/math1.pdf",
+      "accent": "#2563EB",
+      "localLesson": true,
+      "objectives": [
+        "Describe random experiments and list their sample spaces",
+        "Represent events as subsets of a sample space",
+        "Calculate probability for equally likely outcomes",
+        "Use complements and check that probabilities lie between zero and one"
+      ],
+      "pages": [
+        {
+          "pdfPage": 123,
+          "bookPage": 113,
+          "text": "Probability measures how likely an outcome or event is. A random experiment has outcomes that are not known in advance."
+        },
+        {
+          "pdfPage": 126,
+          "bookPage": 116,
+          "text": "The sample space S is the set of all possible outcomes. Each outcome is a sample point."
+        },
+        {
+          "pdfPage": 128,
+          "bookPage": 118,
+          "text": "An event is a selected set of outcomes in the sample space. List outcomes carefully, especially for repeated throws or draws."
+        },
+        {
+          "pdfPage": 133,
+          "bookPage": 123,
+          "text": "When outcomes are equally likely, probability is the number of favourable outcomes divided by the total number of outcomes."
+        },
+        {
+          "pdfPage": 135,
+          "bookPage": 125,
+          "text": "Every probability is between zero and one. The probability of an event and its complement add to one."
+        },
+        {
+          "pdfPage": 138,
+          "bookPage": 128,
+          "text": "Before calculating, define the experiment and its sample space; then count favourable outcomes without omitting or duplicating any."
+        }
+      ],
+      "topicObjects": [
+        {
+          "title": "Random experiment and outcome",
+          "what": "A random experiment can produce several possible outcomes, but its specific result is not known before it is performed.",
+          "why": "Probability questions depend on clearly defining what one trial can produce.",
+          "how": "State the experiment, perform or imagine one trial, and describe each possible result.",
+          "example": "Rolling one fair die is an experiment; the observed number is its outcome.",
+          "formula": "An outcome is one result of a random experiment"
+        },
+        {
+          "title": "Sample space",
+          "what": "The sample space S is the set of all possible outcomes of an experiment.",
+          "why": "It supplies the denominator when equally likely outcomes are counted.",
+          "how": "List every possible outcome once; for repeated trials, use ordered pairs or tuples so order is preserved.",
+          "example": "For one coin toss, S = {H, T} and n(S) = 2.",
+          "formula": "n(S) = number of outcomes in the sample space"
+        },
+        {
+          "title": "Event and favourable outcomes",
+          "what": "An event E is a subset of the sample space containing the outcomes that satisfy a stated condition.",
+          "why": "Only outcomes in E count as favourable to the event.",
+          "how": "Translate the condition into a set, then count its outcomes.",
+          "example": "For a die, the event of an even result is E = {2, 4, 6}, so n(E) = 3.",
+          "formula": "E ⊆ S"
+        },
+        {
+          "title": "Probability for equally likely outcomes",
+          "what": "When every sample point has the same chance, probability is a ratio of favourable outcomes to all outcomes.",
+          "why": "The ratio expresses the share of possible results that meet the event condition.",
+          "how": "Find n(S), find n(E), and simplify n(E)/n(S).",
+          "example": "For an even number on a fair die, P(E) = 3/6 = 1/2.",
+          "formula": "P(E) = n(E)/n(S)"
+        },
+        {
+          "title": "Complement and probability limits",
+          "what": "The complement E′ consists of outcomes in S that are not in E.",
+          "why": "Sometimes it is easier to count outcomes that do not meet a condition.",
+          "how": "Use P(E′) = 1 − P(E), and check every probability is between zero and one.",
+          "example": "If the chance of rain is 0.3, the chance of no rain is 1 − 0.3 = 0.7.",
+          "formula": "P(E′) = 1 − P(E); 0 ≤ P(E) ≤ 1"
+        }
+      ],
+      "questions": [
+        {
+          "id": "math1-probability-sample-space",
+          "practiceSet": "5.1",
+          "section": "Sample space",
+          "type": "Concepts",
+          "question": "A fair coin is tossed twice. Write the sample space and state its size.",
+          "steps": [
+            "Record the first toss and then the second toss, keeping their order.",
+            "List all combinations: HH, HT, TH, TT.",
+            "Count the sample points."
+          ],
+          "answer": "S = {HH, HT, TH, TT}; n(S) = 4.",
+          "explanation": "HT and TH are different outcomes because the order of the two tosses is different."
+        },
+        {
+          "id": "math1-probability-die-sample",
+          "practiceSet": "5.1",
+          "section": "Sample space",
+          "type": "Calculation",
+          "question": "A fair die is rolled once. What is the probability of getting a number greater than 4?",
+          "steps": [
+            "S = {1, 2, 3, 4, 5, 6}, so n(S) = 6.",
+            "The favourable event is E = {5, 6}, so n(E) = 2.",
+            "P(E) = 2/6 = 1/3."
+          ],
+          "answer": "1/3.",
+          "explanation": "Two of the six equally likely die outcomes are greater than 4."
+        },
+        {
+          "id": "math1-probability-event",
+          "practiceSet": "5.2",
+          "section": "Event as a set",
+          "type": "Calculation",
+          "question": "Two fair coins are tossed. Write the event of getting exactly one head and find its probability.",
+          "steps": [
+            "The sample space is {HH, HT, TH, TT}.",
+            "Exactly one head occurs for HT or TH, so E = {HT, TH}.",
+            "P(E) = 2/4 = 1/2."
+          ],
+          "answer": "E = {HT, TH}; P(E) = 1/2.",
+          "explanation": "The event is a subset of the four equally likely ordered outcomes."
+        },
+        {
+          "id": "math1-probability-two-dice",
+          "practiceSet": "5.2",
+          "section": "Ordered outcomes",
+          "type": "Calculation",
+          "question": "Two fair dice are rolled. Find the probability that their sum is 7.",
+          "steps": [
+            "There are 6 × 6 = 36 ordered outcomes.",
+            "The favourable pairs are (1,6), (2,5), (3,4), (4,3), (5,2), and (6,1): six outcomes.",
+            "P(sum 7) = 6/36 = 1/6."
+          ],
+          "answer": "1/6.",
+          "explanation": "Ordered pairs keep the two dice distinguishable and ensure all 36 outcomes are counted equally."
+        },
+        {
+          "id": "math1-probability-cards",
+          "practiceSet": "5.3",
+          "section": "Cards",
+          "type": "Calculation",
+          "question": "One card is drawn at random from a standard 52-card deck. Find the probability of drawing a heart.",
+          "steps": [
+            "A standard deck has 52 cards and four suits of equal size.",
+            "There are 13 hearts.",
+            "P(heart) = 13/52 = 1/4."
+          ],
+          "answer": "1/4.",
+          "explanation": "The 13 heart cards are favourable outcomes among 52 equally likely cards."
+        },
+        {
+          "id": "math1-probability-prime",
+          "practiceSet": "5.3",
+          "section": "Counting favourable outcomes",
+          "type": "Calculation",
+          "question": "An integer is chosen at random from 1 through 10. Find the probability that it is prime.",
+          "steps": [
+            "There are 10 equally likely integers.",
+            "The primes are 2, 3, 5, and 7, so there are 4 favourable outcomes.",
+            "P(prime) = 4/10 = 2/5."
+          ],
+          "answer": "2/5.",
+          "explanation": "The number 1 is not prime, so it is not included among favourable outcomes."
+        },
+        {
+          "id": "math1-probability-complement",
+          "practiceSet": "5.4",
+          "section": "Complementary event",
+          "type": "Calculation",
+          "question": "A bag contains 5 red and 3 blue counters. One is chosen at random. Find the probability that it is not blue.",
+          "steps": [
+            "There are 8 counters in total.",
+            "Not blue means red, so there are 5 favourable counters.",
+            "P(not blue) = 5/8; equivalently, 1 − P(blue) = 1 − 3/8 = 5/8."
+          ],
+          "answer": "5/8.",
+          "explanation": "The direct count and complement method give the same result."
+        },
+        {
+          "id": "math1-probability-impossible",
+          "practiceSet": "5.4",
+          "section": "Certain and impossible events",
+          "type": "Concepts",
+          "question": "A fair die is rolled once. Find the probability of getting a number greater than 6, and classify the event.",
+          "steps": [
+            "No outcome in S = {1, 2, 3, 4, 5, 6} is greater than 6.",
+            "There are zero favourable outcomes.",
+            "P(E) = 0/6 = 0."
+          ],
+          "answer": "The probability is 0; the event is impossible.",
+          "explanation": "An impossible event has no sample points in its event set."
+        },
+        {
+          "id": "math1-probability-certain",
+          "practiceSet": "5.4",
+          "section": "Probability bounds",
+          "type": "Concepts",
+          "question": "A fair die is rolled once. What is the probability of getting a result from 1 through 6?",
+          "steps": [
+            "The event contains all six outcomes in the sample space.",
+            "P(E) = 6/6 = 1."
+          ],
+          "answer": "1; the event is certain.",
+          "explanation": "A certain event contains every possible outcome."
+        }
+      ]
+    },
+    {
+      "id": "math1-statistics",
+      "number": 6,
+      "title": "Statistics",
+      "subtitle": "Summarize grouped data with averages and represent it with graphs",
+      "pageStart": 129,
+      "pdfStart": 139,
+      "pdfEnd": 178,
+      "pdf": "/resource/math1.pdf",
+      "accent": "#DB2777",
+      "localLesson": true,
+      "objectives": [
+        "Organize grouped data and calculate class marks",
+        "Find the mean by direct, assumed-mean, and step-deviation methods",
+        "Find the median and mode of grouped frequency distributions",
+        "Represent a grouped frequency distribution with a frequency polygon"
+      ],
+      "pages": [
+        {
+          "pdfPage": 139,
+          "bookPage": 129,
+          "text": "Statistics summarizes data with representative measures such as mean, median, and mode. Grouping data makes large data sets easier to interpret."
+        },
+        {
+          "pdfPage": 141,
+          "bookPage": 131,
+          "text": "For grouped data, each class is represented by its class mark. Multiply each class mark by its frequency to prepare for the direct mean."
+        },
+        {
+          "pdfPage": 143,
+          "bookPage": 133,
+          "text": "The assumed-mean method uses deviations from a convenient class mark to reduce repeated arithmetic while preserving the same mean."
+        },
+        {
+          "pdfPage": 145,
+          "bookPage": 135,
+          "text": "The step-deviation method divides deviations by a common class width, making calculations smaller when class intervals have equal width."
+        },
+        {
+          "pdfPage": 150,
+          "bookPage": 140,
+          "text": "For grouped data, the median class contains the N/2-th observation. Use the cumulative frequency before that class and its class width."
+        },
+        {
+          "pdfPage": 158,
+          "bookPage": 148,
+          "text": "The modal class is the class with the greatest frequency. The grouped mode formula uses its frequency and the frequencies of the neighbouring classes."
+        },
+        {
+          "pdfPage": 164,
+          "bookPage": 154,
+          "text": "A frequency polygon represents each class by the point (class mark, frequency); joining the points displays the distribution's shape."
+        },
+        {
+          "pdfPage": 173,
+          "bookPage": 163,
+          "text": "Check that class frequencies add to the total number of observations and that graph axes use clear, consistent scales."
+        }
+      ],
+      "topicObjects": [
+        {
+          "title": "Grouped frequency distributions",
+          "what": "Grouped data is organized into non-overlapping class intervals with a frequency for each interval.",
+          "why": "A frequency table condenses many observations while preserving how often values occur in each range.",
+          "how": "Read the class limits and frequencies, check intervals are ordered, and add frequencies to find N.",
+          "example": "Frequencies 2, 5, and 3 represent N = 10 observations.",
+          "formula": "N = Σfᵢ"
+        },
+        {
+          "title": "Class marks",
+          "what": "The class mark is the midpoint used to represent every observation in a class when estimating grouped measures.",
+          "why": "A single representative value makes grouped mean calculations possible.",
+          "how": "Add the lower and upper class limits and divide by two.",
+          "example": "The class 10–20 has class mark (10 + 20)/2 = 15.",
+          "formula": "xᵢ = (lower class limit + upper class limit)/2"
+        },
+        {
+          "title": "Mean by the direct method",
+          "what": "The grouped mean is the weighted average of class marks, with frequencies as weights.",
+          "why": "Classes with more observations should contribute more to the average.",
+          "how": "Find every class mark xᵢ, calculate fᵢxᵢ, sum the products, and divide by total frequency.",
+          "example": "For class marks 5, 15, 25 and frequencies 1, 2, 1, mean = (5 + 30 + 25)/4 = 15.",
+          "formula": "x̄ = Σfᵢxᵢ/Σfᵢ"
+        },
+        {
+          "title": "Mean by assumed mean",
+          "what": "The assumed-mean method measures each class mark's deviation from a convenient value A.",
+          "why": "Small deviations can make multiplication and addition quicker than the direct method.",
+          "how": "Choose A, calculate dᵢ = xᵢ − A and fᵢdᵢ, then add the weighted mean deviation to A.",
+          "example": "If A = 15 and the weighted mean deviation is 2, the mean is 17.",
+          "formula": "x̄ = A + Σfᵢdᵢ/Σfᵢ"
+        },
+        {
+          "title": "Mean by step deviation",
+          "what": "Step deviation rescales deviations by a common class width h.",
+          "why": "It is efficient when class intervals have equal width and deviations are multiples of h.",
+          "how": "Set uᵢ = (xᵢ − A)/h, find Σfᵢuᵢ, and apply the step-deviation formula.",
+          "example": "With A = 15, h = 10, and weighted mean u of 0.3, mean = 15 + 10(0.3) = 18.",
+          "formula": "x̄ = A + h(Σfᵢuᵢ/Σfᵢ)"
+        },
+        {
+          "title": "Median of grouped data",
+          "what": "The grouped median estimates the value that divides the observations into two equal halves.",
+          "why": "It is less affected by extreme values than the mean.",
+          "how": "Find N/2, locate the first cumulative frequency at least N/2, and use that median class in the formula.",
+          "example": "For classes 0–10, 10–20, 20–30 with frequencies 2, 5, 3, the median class is 10–20.",
+          "formula": "Median = L + [(N/2 − c)/f]h"
+        },
+        {
+          "title": "Mode of grouped data",
+          "what": "The modal class has the greatest frequency; the grouped mode estimates the most common value.",
+          "why": "The mode highlights the class where observations are most concentrated.",
+          "how": "Identify the modal class and use its frequency together with the preceding and following class frequencies.",
+          "example": "If the modal class frequency is 8, the preceding frequency is 5, and the following frequency is 3, use those in the grouped-mode formula.",
+          "formula": "Mode = L + [(f₁ − f₀)/(2f₁ − f₀ − f₂)]h"
+        },
+        {
+          "title": "Frequency polygon",
+          "what": "A frequency polygon is a line graph made by joining class-mark and frequency points.",
+          "why": "It shows the distribution's shape and makes relative frequencies easy to compare.",
+          "how": "Plot each point (class mark, frequency), join consecutive points with straight segments, and add zero-frequency points at the ends to close the polygon.",
+          "example": "For class marks 5, 15, 25 and frequencies 2, 5, 3, plot (5,2), (15,5), and (25,3).",
+          "formula": "Plot (xᵢ, fᵢ) for each class"
+        }
+      ],
+      "questions": [
+        {
+          "id": "math1-statistics-class-marks",
+          "practiceSet": "6.1",
+          "section": "Class marks and total frequency",
+          "type": "Calculation",
+          "question": "For classes 0–10, 10–20, and 20–30 with frequencies 2, 5, and 3, find the class marks and total frequency.",
+          "steps": [
+            "Class marks are (0+10)/2 = 5, (10+20)/2 = 15, and (20+30)/2 = 25.",
+            "Add frequencies: N = 2 + 5 + 3 = 10."
+          ],
+          "answer": "Class marks: 5, 15, 25; total frequency N = 10.",
+          "explanation": "Each class mark is its midpoint, and N counts all observations."
+        },
+        {
+          "id": "math1-statistics-direct-mean",
+          "practiceSet": "6.1",
+          "section": "Mean by direct method",
+          "type": "Calculation",
+          "question": "Find the grouped mean for class marks 5, 15, 25 with frequencies 2, 5, 3 using the direct method.",
+          "steps": [
+            "Calculate fᵢxᵢ: 2×5 = 10, 5×15 = 75, 3×25 = 75.",
+            "Sum products: Σfᵢxᵢ = 160; total frequency Σfᵢ = 10.",
+            "Mean = 160/10 = 16."
+          ],
+          "answer": "The grouped mean is 16.",
+          "explanation": "The direct method weights each class mark by its frequency."
+        },
+        {
+          "id": "math1-statistics-assumed-mean",
+          "practiceSet": "6.2",
+          "section": "Mean by assumed-mean method",
+          "type": "Calculation",
+          "question": "For class marks 15, 25, 35 with frequencies 2, 3, 1, find the mean using assumed mean A = 25.",
+          "steps": [
+            "Calculate deviations dᵢ = xᵢ − 25: −10, 0, 10.",
+            "Calculate fᵢdᵢ: −20, 0, 10; their sum is −10. Total frequency is 6.",
+            "Mean = A + Σfᵢdᵢ/N = 25 − 10/6 = 70/3."
+          ],
+          "answer": "The mean is 70/3 = 23⅓.",
+          "explanation": "The negative weighted deviation lowers the assumed mean by 1⅔."
+        },
+        {
+          "id": "math1-statistics-assumed-check",
+          "practiceSet": "6.2",
+          "section": "Checking a grouped mean",
+          "type": "Calculation",
+          "question": "Check the previous mean with the direct method.",
+          "steps": [
+            "Calculate Σfᵢxᵢ = 2×15 + 3×25 + 1×35 = 140.",
+            "Divide by N = 6: 140/6 = 70/3."
+          ],
+          "answer": "The direct method also gives 70/3 = 23⅓.",
+          "explanation": "Direct and assumed-mean methods use the same weighted data, so they must agree."
+        },
+        {
+          "id": "math1-statistics-step-deviation",
+          "practiceSet": "6.3",
+          "section": "Mean by step-deviation method",
+          "type": "Calculation",
+          "question": "For classes 0–10, 10–20, 20–30 with frequencies 2, 3, 5, find the mean by step deviation.",
+          "steps": [
+            "Class marks are 5, 15, 25. Choose A = 15 and h = 10.",
+            "Calculate u = (x − A)/h: −1, 0, 1; then fu = −2, 0, 5.",
+            "N = 10 and Σfu = 3, so mean = 15 + 10(3/10) = 18."
+          ],
+          "answer": "The mean is 18.",
+          "explanation": "Rescaling by the common class width makes the deviations small integers."
+        },
+        {
+          "id": "math1-statistics-median",
+          "practiceSet": "6.4",
+          "section": "Median of grouped data",
+          "type": "Calculation",
+          "question": "Find the grouped median for classes 0–10, 10–20, 20–30 with frequencies 2, 5, 3.",
+          "steps": [
+            "N = 10, so N/2 = 5. Cumulative frequencies are 2, 7, 10; the median class is 10–20.",
+            "Use L = 10, c = 2, f = 5, and h = 10.",
+            "Median = 10 + [(5 − 2)/5]×10 = 16."
+          ],
+          "answer": "The grouped median is 16.",
+          "explanation": "The fifth observation lies in the 10–20 class."
+        },
+        {
+          "id": "math1-statistics-median-interpret",
+          "practiceSet": "6.4",
+          "section": "Median class",
+          "type": "Calculation",
+          "question": "For frequencies 4, 7, 5 across consecutive equal-width classes, how do you identify the median class?",
+          "steps": [
+            "Total frequency N = 4 + 7 + 5 = 16, so N/2 = 8.",
+            "Cumulative frequencies are 4, 11, 16.",
+            "The first cumulative frequency at least 8 is 11, so the second class is the median class."
+          ],
+          "answer": "The second class is the median class.",
+          "explanation": "The median class contains the N/2-th observation."
+        },
+        {
+          "id": "math1-statistics-mode",
+          "practiceSet": "6.5",
+          "section": "Mode of grouped data",
+          "type": "Calculation",
+          "question": "For classes 0–10, 10–20, 20–30 with frequencies 2, 5, 3, estimate the grouped mode.",
+          "steps": [
+            "The modal class is 10–20 because its frequency f₁ = 5 is greatest.",
+            "Set L = 10, h = 10, f₀ = 2, f₁ = 5, f₂ = 3.",
+            "Mode = 10 + [(5 − 2)/(2×5 − 2 − 3)]×10 = 10 + 6 = 16."
+          ],
+          "answer": "The grouped mode is 16.",
+          "explanation": "The formula interpolates within the class with the highest frequency."
+        },
+        {
+          "id": "math1-statistics-modal-class",
+          "practiceSet": "6.5",
+          "section": "Modal class",
+          "type": "Concepts",
+          "question": "Frequencies in consecutive classes are 3, 9, 6, and 2. Which class is modal?",
+          "steps": [
+            "Compare the four frequencies.",
+            "The largest frequency is 9, in the second class."
+          ],
+          "answer": "The second class is the modal class.",
+          "explanation": "The modal class is the class interval with maximum frequency."
+        },
+        {
+          "id": "math1-statistics-polygon",
+          "practiceSet": "6.6",
+          "section": "Frequency polygon",
+          "type": "Calculation",
+          "question": "Give the points for a frequency polygon for classes 0–10, 10–20, 20–30 with frequencies 2, 5, 3.",
+          "steps": [
+            "Find class marks 5, 15, and 25.",
+            "Pair each class mark with its frequency.",
+            "For a closed polygon with equal class width 10, add zero-frequency endpoints at class marks −5 and 35."
+          ],
+          "answer": "Plot (−5,0), (5,2), (15,5), (25,3), and (35,0), then join them in order.",
+          "explanation": "Each point uses class mark on the horizontal axis and frequency on the vertical axis."
+        },
+        {
+          "id": "math1-statistics-graph-axes",
+          "practiceSet": "6.6",
+          "section": "Graphing grouped data",
+          "type": "Concepts",
+          "question": "Which quantities belong on the axes of a frequency polygon?",
+          "steps": [
+            "Use class marks as the horizontal coordinates.",
+            "Use frequencies as the vertical coordinates.",
+            "Choose an even scale and label both axes with units or quantities."
+          ],
+          "answer": "Horizontal axis: class marks; vertical axis: frequencies.",
+          "explanation": "Consistent axes make the frequency distribution readable and comparable."
         }
       ]
     }
