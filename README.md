@@ -1,6 +1,6 @@
 # Science X — Interactive Textbook
 
-A responsive React learning platform for the Maharashtra State Board Standard X curriculum. Science 1, Science 2, Marathi, and Mathematics 1 Chapters 1–2 include learning content; other subjects are ready to be populated later.
+A responsive React learning platform for the Maharashtra State Board Standard X curriculum. Science 1, Science 2, Marathi, and all six Mathematics 1 chapters include learning content; other subjects are ready to be populated later.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ npm test
 npm run preview
 ```
 
-The app includes chapter learning pages, source PDF viewing, progress tracking, a local AI Teacher, chapter revision notes, assessments, worked question banks, dark mode, and interactive simulations. Mathematics 1 Chapters 1–2 include original concept explanations, formula-library sections, and worked practice. Learners can resume a chapter, revisit recent chapters, choose a preferred lesson language where translations exist, adjust text size, and use mobile navigation and keyboard-visible focus styles. Guest learners can browse without an account; chapter progress is saved locally only after sign-in. Science 2 provides all ten chapters with original English/Hindi summaries, concept checks, revision notes, practice questions, formula references, study activities, and the complete source books in both languages. The AI Teacher does not call an external model: it searches bundled question banks and assessments, published course MCQs across subjects, curated explanations, available Science 1 textbook text, and Science 2 practice questions. Subject filtering is optional.
+The app includes chapter learning pages, source PDF viewing, progress tracking, a local AI Teacher, chapter revision notes, assessments, worked question banks, dark mode, and interactive simulations. All six Mathematics 1 chapters include original concept explanations, formula-library sections, and worked practice organised by original practice-set topic. Learners can resume a chapter, revisit recent chapters, choose a preferred lesson language where translations exist, adjust text size, and use mobile navigation and keyboard-visible focus styles. Guest learners can browse without an account; chapter progress is saved locally only after sign-in. Science 2 provides all ten chapters with original English/Hindi summaries, concept checks, revision notes, practice questions, formula references, study activities, and the complete source books in both languages. The AI Teacher does not call an external model: it searches bundled question banks and assessments, published course MCQs across subjects, curated explanations, available Science 1 textbook text, and Science 2 practice questions. Subject filtering is optional.
 
 ## Advanced learning and offline support
 
@@ -35,7 +35,7 @@ Signed-in students, teachers, and administrators can use Community Q&A to post c
 
 In production, Science X can be installed as a PWA. Its service worker precaches the app shell and built JS/CSS, caches same-origin non-API resources, and provides an offline fallback. When the browser is offline, learners can enter a guest learning experience with quiz history saved locally; API-backed sign-in, notifications, publishing, and PDF textbooks require a connection. PDFs and API responses are deliberately not cached.
 
-The Mathematics 1 textbook PDF is stored in `resource/math1.pdf` and served at `/resource/math1.pdf`; Chapter 1 starts on PDF page 11. The Science 1 textbook PDF is stored in `resource/science.pdf` and served at `/resource/science.pdf`. Science 2 source books are stored in `resource/science2.pdf` and `resource/science2hindi.pdf`, and served at `/resource/science2.pdf` and `/resource/science2hindi.pdf`.
+The Mathematics 1 textbook PDF is stored in `resource/math1.pdf` and served at `/resource/math1.pdf`; all six chapters are mapped to their source pages. The Science 1 textbook PDF is stored in `resource/science.pdf` and served at `/resource/science.pdf`. Science 2 source books are stored in `resource/science2.pdf` and `resource/science2hindi.pdf`, and served at `/resource/science2.pdf` and `/resource/science2hindi.pdf`.
 
 ## Course learning features
 

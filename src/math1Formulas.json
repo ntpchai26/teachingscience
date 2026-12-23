@@ -128,5 +128,202 @@
       "description": "Define one dimension, express the other using the problem condition, then use the area to form a quadratic equation.",
       "symbols": "Use consistent length units; reject negative dimensions."
     }
+  ],
+  "math1-arithmetic-progression": [
+    {
+      "category": "A.P. basics",
+      "title": "Common difference",
+      "equation": "d = tₙ₊₁ − tₙ",
+      "description": "Subtract a term from the next term; the difference must stay constant for an A.P.",
+      "symbols": "tₙ is the nth term; d is the common difference."
+    },
+    {
+      "category": "A.P. basics",
+      "title": "Nth term",
+      "equation": "tₙ = a + (n − 1)d",
+      "description": "Use to find a term at position n or to determine the position of a known term.",
+      "symbols": "a is the first term; d is the common difference; n is a positive integer."
+    },
+    {
+      "category": "A.P. basics",
+      "title": "Term at a given position",
+      "equation": "tᵣ = a + (r − 1)d",
+      "description": "Write one equation for each known term when a or d is unknown.",
+      "symbols": "r is the position of the known term."
+    },
+    {
+      "category": "A.P. sums",
+      "title": "Sum using the last term",
+      "equation": "Sₙ = n/2(a + l)",
+      "description": "Use when the first and last terms and the number of terms are known.",
+      "symbols": "a is the first term; l is the nth (last) term; n is the number of terms."
+    },
+    {
+      "category": "A.P. sums",
+      "title": "Sum using the common difference",
+      "equation": "Sₙ = n/2[2a + (n − 1)d]",
+      "description": "Substitute the first term, common difference, and number of terms.",
+      "symbols": "a is the first term; d is the common difference; n is the number of terms."
+    },
+    {
+      "category": "Arithmetic means",
+      "title": "Insert equally spaced terms",
+      "equation": "d = (last − first)/(number of equal steps)",
+      "description": "When k means are inserted between two endpoints, there are k + 1 equal steps.",
+      "symbols": "Each intermediate term is found by repeatedly adding d."
+    }
+  ],
+  "math1-financial-planning": [
+    {
+      "category": "GST",
+      "title": "GST amount",
+      "equation": "GST = taxable value × rate/100",
+      "description": "Calculate tax on the taxable value before adding it to the invoice.",
+      "symbols": "Rate is the GST percentage."
+    },
+    {
+      "category": "GST",
+      "title": "Invoice value",
+      "equation": "Invoice value = taxable value + GST",
+      "description": "The invoice total includes the taxable value and applicable GST.",
+      "symbols": "Use the same currency units throughout."
+    },
+    {
+      "category": "GST",
+      "title": "Intra-state tax split",
+      "equation": "CGST = SGST = GST/2",
+      "description": "For an intra-state supply, the total GST rate and amount are divided equally between CGST and SGST.",
+      "symbols": "GST is the total tax amount."
+    },
+    {
+      "category": "GST",
+      "title": "Net GST after input tax credit",
+      "equation": "Net GST payable = output tax − eligible ITC",
+      "description": "Subtract eligible input tax credit from the tax collected on sales.",
+      "symbols": "ITC is input tax credit."
+    },
+    {
+      "category": "Shares",
+      "title": "Investment in shares",
+      "equation": "Investment = number of shares × market value per share",
+      "description": "Use market value for the purchase amount, before any stated transaction charges.",
+      "symbols": "Market value (MV) is the quoted trading price."
+    },
+    {
+      "category": "Shares",
+      "title": "Dividend",
+      "equation": "Dividend = number of shares × face value × dividend rate/100",
+      "description": "Apply the dividend rate to face value when the question states the rate on face value.",
+      "symbols": "Face value (FV) is the stated value of one share."
+    },
+    {
+      "category": "Shares",
+      "title": "Brokerage",
+      "equation": "Brokerage = market value traded × brokerage rate/100",
+      "description": "Apply any stated tax on brokerage separately and include only charges specified in the problem.",
+      "symbols": "Market value traded is share quantity multiplied by market value."
+    },
+    {
+      "category": "Mutual funds",
+      "title": "Units purchased at NAV",
+      "equation": "Units = investment amount/NAV",
+      "description": "For an SIP, calculate units separately for each contribution and add them.",
+      "symbols": "NAV is net asset value per unit."
+    },
+    {
+      "category": "Mutual funds",
+      "title": "Average cost per unit",
+      "equation": "Average cost = total amount invested/total units",
+      "description": "Use total contributions and the total units purchased across all SIP instalments.",
+      "symbols": "Keep the amount and NAV in matching currency units."
+    }
+  ],
+  "math1-probability": [
+    {
+      "category": "Counting outcomes",
+      "title": "Number of equally likely outcomes",
+      "equation": "For independent choices: total outcomes = product of the choices per stage",
+      "description": "For example, two dice have 6 × 6 ordered outcomes.",
+      "symbols": "Use ordered outcomes when the stages or objects are distinguishable."
+    },
+    {
+      "category": "Probability",
+      "title": "Probability of an event",
+      "equation": "P(E) = n(E)/n(S)",
+      "description": "Use when all sample points in S are equally likely.",
+      "symbols": "n(E) is the number of favourable outcomes; n(S) is the sample-space size."
+    },
+    {
+      "category": "Probability",
+      "title": "Complementary event",
+      "equation": "P(E′) = 1 − P(E)",
+      "description": "Use the complement when counting the outcomes that do not satisfy an event is easier.",
+      "symbols": "E′ contains all outcomes in S that are not in E."
+    },
+    {
+      "category": "Probability",
+      "title": "Probability bounds",
+      "equation": "0 ≤ P(E) ≤ 1",
+      "description": "An impossible event has probability 0; a certain event has probability 1.",
+      "symbols": "Probability may also be expressed as a percentage from 0% to 100%."
+    }
+  ],
+  "math1-statistics": [
+    {
+      "category": "Grouped data",
+      "title": "Total frequency",
+      "equation": "N = Σfᵢ",
+      "description": "Add the class frequencies to find the total number of observations.",
+      "symbols": "fᵢ is the frequency of class i."
+    },
+    {
+      "category": "Grouped data",
+      "title": "Class mark",
+      "equation": "xᵢ = (lower limit + upper limit)/2",
+      "description": "Use the midpoint to represent values in a class interval.",
+      "symbols": "xᵢ is the class mark."
+    },
+    {
+      "category": "Mean",
+      "title": "Direct method",
+      "equation": "x̄ = Σfᵢxᵢ/Σfᵢ",
+      "description": "Multiply each class mark by its frequency, add the products, and divide by N.",
+      "symbols": "x̄ is the grouped mean."
+    },
+    {
+      "category": "Mean",
+      "title": "Assumed-mean method",
+      "equation": "x̄ = A + Σfᵢdᵢ/N, where dᵢ = xᵢ − A",
+      "description": "Choose a convenient assumed mean A, then calculate weighted deviations.",
+      "symbols": "A is the assumed mean."
+    },
+    {
+      "category": "Mean",
+      "title": "Step-deviation method",
+      "equation": "x̄ = A + h(Σfᵢuᵢ/N), where uᵢ = (xᵢ − A)/h",
+      "description": "Use when classes have equal width h to simplify the deviations.",
+      "symbols": "A is the assumed mean; h is the common class width."
+    },
+    {
+      "category": "Median",
+      "title": "Median of grouped data",
+      "equation": "Median = L + [(N/2 − c)/f]h",
+      "description": "First locate the median class using cumulative frequencies.",
+      "symbols": "L is the lower boundary of the median class; c is the cumulative frequency before it; f is its frequency; h is its width."
+    },
+    {
+      "category": "Mode",
+      "title": "Mode of grouped data",
+      "equation": "Mode = L + [(f₁ − f₀)/(2f₁ − f₀ − f₂)]h",
+      "description": "Use the modal class and the frequencies of its previous and next classes.",
+      "symbols": "L is the modal-class lower boundary; f₁ is modal-class frequency; f₀ and f₂ are adjacent frequencies; h is class width."
+    },
+    {
+      "category": "Graphs",
+      "title": "Frequency polygon points",
+      "equation": "(class mark, frequency) = (xᵢ, fᵢ)",
+      "description": "Plot one point per class and join consecutive points with straight segments.",
+      "symbols": "Put class marks on the horizontal axis and frequencies on the vertical axis."
+    }
   ]
 }

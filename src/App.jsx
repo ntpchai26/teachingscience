@@ -156,6 +156,34 @@ const quizData = {
     ['If D = 0, a quadratic has?', 'One repeated real root', 'Two distinct real roots', 'No real roots', 'Three real roots'],
     ['For ax² + bx + c = 0, the product of the roots is?', 'c/a', '−b/a', '−c/a', 'b/c'],
   ],
+  'math1-arithmetic-progression': [
+    ['What is the common difference of 7, 11, 15, 19, …?', '4', '3', '−4', '11'],
+    ['Which is the nth-term formula for an A.P.?', 'a + (n − 1)d', 'a + nd', 'n/2(a + l)', 'a × dⁿ'],
+    ['Find the 10th term of 3, 7, 11, 15, ….', '39', '35', '40', '43'],
+    ['Which formula gives the sum when the last term is known?', 'Sₙ = n/2(a + l)', 'Sₙ = a + (n − 1)d', 'Sₙ = nd', 'Sₙ = a × l'],
+    ['How many equal steps are there when four means are inserted between two endpoints?', '5', '4', '3', '6'],
+  ],
+  'math1-financial-planning': [
+    ['GST on a taxable value of ₹1,000 at 5% is?', '₹50', '₹5', '₹100', '₹1,050'],
+    ['For an intra-state supply, total GST is split into?', 'CGST and SGST equally', 'IGST only', 'CGST only', 'SGST only'],
+    ['Net GST payable after ITC is calculated as?', 'Output tax − eligible ITC', 'Output tax + eligible ITC', 'ITC − taxable value', 'Invoice value × GST rate'],
+    ['Investment in shares before charges uses the share’s?', 'Market value', 'Dividend rate', 'GST rate', 'Face value only'],
+    ['Units purchased in a mutual fund are found by?', 'Investment amount ÷ NAV', 'NAV ÷ investment amount', 'Investment amount × NAV', 'NAV + investment amount'],
+  ],
+  'math1-probability': [
+    ['The set of all possible outcomes is called the?', 'Sample space', 'Event', 'Frequency', 'Complement'],
+    ['Two coin tosses have how many ordered outcomes?', '4', '2', '3', '8'],
+    ['For equally likely outcomes, P(E) equals?', 'n(E)/n(S)', 'n(S)/n(E)', 'n(E) + n(S)', '1 − n(S)'],
+    ['If P(E) = 0.3, what is P(E′)?', '0.7', '0.3', '1.3', '0'],
+    ['A probability must be in which interval?', '0 to 1 inclusive', '−1 to 1', '0 to 100 only', 'Greater than 1'],
+  ],
+  'math1-statistics': [
+    ['The class mark of 10–20 is?', '15', '10', '20', '30'],
+    ['The grouped direct mean is calculated as?', 'Σfᵢxᵢ/Σfᵢ', 'Σxᵢ/Σfᵢ', 'Σfᵢ/Σxᵢ', 'Σfᵢxᵢ'],
+    ['In the assumed-mean method, dᵢ is?', 'xᵢ − A', 'xᵢ + A', 'A/xᵢ', 'fᵢ − xᵢ'],
+    ['The median class is located using?', 'Cumulative frequency and N/2', 'The greatest class mark', 'The smallest frequency', 'The sum of class marks'],
+    ['A frequency polygon plots class marks against?', 'Frequencies', 'Cumulative class widths', 'The mean', 'The median'],
+  ],
   periodic: [
     ['Modern periodic table is arranged by?', 'Atomic number', 'Atomic mass only', 'Date of discovery', 'Density'],
     ['Elements in a group have similar?', 'Valence electrons', 'Atomic mass', 'Melting point only', 'Number of shells'],
@@ -7810,7 +7838,7 @@ function QuestionBankPage({ chapter, openChapter, language }) {
             <summary>
               <span className="bank-question-number">{String(index + 1).padStart(2, '0')}</span>
               <span className="bank-question-heading">
-                <small>{question.section} · {question.type}</small>
+                <small>{question.practiceSet ? `Original Practice ${question.practiceSet} · ` : ''}{question.section} · {question.type}</small>
                 <strong>{question.question}</strong>
               </span>
               <ChevronRight className="bank-question-chevron" size={18} />
