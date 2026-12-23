@@ -616,5 +616,79 @@
         "symbols": "Use the same energy units for input and output; efficiency is commonly expressed as a percentage."
       }
     ]
+  },
+  "math2": {
+    "math2-similarity": [
+      {
+        "category": "Triangle areas",
+        "title": "Area of a triangle",
+        "equation": "A = ½bh",
+        "description": "Use a base and its corresponding perpendicular height.",
+        "symbols": "A is area; b is the base; h is the perpendicular height."
+      },
+      {
+        "category": "Triangle areas",
+        "title": "Ratio of two triangle areas",
+        "equation": "A₁/A₂ = (b₁h₁)/(b₂h₂)",
+        "description": "Compare the products of corresponding bases and heights.",
+        "symbols": "b₁, h₁ and b₂, h₂ are each triangle’s base and matching height."
+      },
+      {
+        "category": "Triangle areas",
+        "title": "Equal heights or bases",
+        "equation": "Equal heights: A₁/A₂ = b₁/b₂   ·   Equal bases: A₁/A₂ = h₁/h₂",
+        "description": "When one corresponding measure is equal, it cancels from the area ratio.",
+        "symbols": "Use corresponding bases and heights."
+      },
+      {
+        "category": "Proportionality",
+        "title": "Basic proportionality theorem",
+        "equation": "DE ∥ BC  ⇒  AD/DB = AE/EC",
+        "description": "A line parallel to one side of a triangle divides the other two sides proportionally.",
+        "symbols": "D lies on AB and E lies on AC in triangle ABC."
+      },
+      {
+        "category": "Proportionality",
+        "title": "Converse of the basic proportionality theorem",
+        "equation": "AD/DB = AE/EC  ⇒  DE ∥ BC",
+        "description": "Equal ratios on two sides prove that the joining segment is parallel to the third side.",
+        "symbols": "D lies on AB and E lies on AC in triangle ABC."
+      },
+      {
+        "category": "Proportionality",
+        "title": "Angle-bisector theorem",
+        "equation": "BD bisects ∠B  ⇒  AD/DC = AB/BC",
+        "description": "An angle bisector divides the opposite side in the ratio of the two adjacent sides.",
+        "symbols": "D lies on AC in triangle ABC."
+      },
+      {
+        "category": "Triangle similarity",
+        "title": "Similarity tests",
+        "equation": "AA   ·   SAS   ·   SSS",
+        "description": "Use two equal angle pairs, proportional sides with their included angle equal, or all three side ratios equal.",
+        "symbols": "Corresponding vertices and sides must be matched in the same order."
+      },
+      {
+        "category": "Triangle similarity",
+        "title": "Corresponding side ratios",
+        "equation": "AB/DE = BC/EF = AC/DF",
+        "description": "For similar triangles ABC and DEF, all corresponding side ratios are equal.",
+        "symbols": "The correspondence is A↔D, B↔E, C↔F."
+      },
+      {
+        "category": "Triangle similarity",
+        "title": "Areas of similar triangles",
+        "equation": "A₁/A₂ = (corresponding side₁/corresponding side₂)²",
+        "description": "The area ratio is the square of the ratio of corresponding sides.",
+        "symbols": "Pair corresponding sides in the same order as the areas."
+      },
+      {
+        "category": "Parallel lines",
+        "title": "Intercepts on transversals",
+        "equation": "Corresponding segments on two transversals are proportional",
+        "description": "Three or more parallel lines cut proportional corresponding segments on any two transversals.",
+        "symbols": "Match segments between the same adjacent parallel lines."
+      }
+    ]
   }
 }

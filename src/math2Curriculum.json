@@ -1,0 +1,233 @@
+{
+  "bookTitle": "Mathematics Part 2",
+  "grade": "Standard X",
+  "chapters": [
+    {
+      "id": "math2-similarity",
+      "number": 1,
+      "title": "Similarity",
+      "subtitle": "Explore proportional sides, triangle similarity, and area relationships",
+      "pageStart": 1,
+      "pdfStart": 11,
+      "pdfEnd": 39,
+      "pdf": "/resource/math2.pdf",
+      "accent": "#0891B2",
+      "localLesson": true,
+      "objectives": [
+        "Compare areas of triangles using their bases and corresponding heights",
+        "Apply and prove the basic proportionality theorem and its converse",
+        "Test triangle similarity using AA, SAS, and SSS",
+        "Use angle-bisector and parallel-line proportionality properties",
+        "Relate corresponding side ratios to areas of similar triangles"
+      ],
+      "pages": [
+        {
+          "pdfPage": 11,
+          "bookPage": 1,
+          "text": "Triangles with known bases and corresponding heights can be compared using their area formula. When the triangles are similar, their corresponding side lengths and areas follow predictable ratios."
+        },
+        {
+          "pdfPage": 16,
+          "bookPage": 6,
+          "text": "A line parallel to one side of a triangle divides the other two sides proportionally. This basic proportionality theorem connects parallel lines with ratios of side segments."
+        },
+        {
+          "pdfPage": 19,
+          "bookPage": 9,
+          "text": "The converse of the basic proportionality theorem tests whether a segment is parallel to a triangle side by checking whether it divides the other two sides in the same ratio."
+        },
+        {
+          "pdfPage": 23,
+          "bookPage": 13,
+          "text": "An angle bisector divides the opposite side into segments proportional to the two sides forming the angle. The same side ratios can also be compared with a parallel segment."
+        },
+        {
+          "pdfPage": 27,
+          "bookPage": 17,
+          "text": "Similar triangles have equal corresponding angles and proportional corresponding sides. Use AA, SAS, or SSS and keep the vertex correspondence in the same order."
+        },
+        {
+          "pdfPage": 31,
+          "bookPage": 21,
+          "text": "Once triangles are shown to be similar, a scale factor between corresponding sides can be used to find missing lengths in the same ratio."
+        },
+        {
+          "pdfPage": 35,
+          "bookPage": 25,
+          "text": "The ratio of the areas of similar triangles is the square of the ratio of corresponding sides. Conversely, take the square root of the area ratio to find a side ratio."
+        }
+      ],
+      "topicObjects": [
+        {
+          "title": "Ratio of areas of two triangles",
+          "what": "The area of a triangle is half the product of a base and its corresponding height.",
+          "why": "Area comparisons depend on both base and height unless one of them is shared or equal.",
+          "how": "Write each area as ½bh and cancel the common factor ½ when forming a ratio.",
+          "example": "If two triangles have base-height pairs (8, 5) and (12, 9), their areas are 20 and 54, so the ratio is 10:27.",
+          "formula": "A₁/A₂ = (b₁h₁)/(b₂h₂)"
+        },
+        {
+          "title": "Basic proportionality theorem",
+          "what": "A line parallel to one side of a triangle and intersecting the other two sides divides those sides proportionally.",
+          "why": "The parallel line forms a smaller triangle similar to the original triangle.",
+          "how": "In triangle ABC, if D lies on AB, E lies on AC, and DE ∥ BC, compare the segments on the two sides.",
+          "example": "If AD = 4, DB = 6, and AE = 5, then AE/EC = AD/DB = 2/3, so EC = 7.5.",
+          "formula": "AD/DB = AE/EC"
+        },
+        {
+          "title": "Converse of the basic proportionality theorem",
+          "what": "If a line divides two sides of a triangle in the same ratio, that line is parallel to the third side.",
+          "why": "The side ratios identify the same proportional division created by a parallel line.",
+          "how": "Compare the two ratios using a common order of segments; if they are equal, apply the converse.",
+          "example": "If AD/DB = 3/4 and AE/EC = 3/4, then DE ∥ BC.",
+          "formula": "AD/DB = AE/EC  ⇒  DE ∥ BC"
+        },
+        {
+          "title": "Tests of similarity of triangles",
+          "what": "Triangles are similar when their corresponding angles are equal and corresponding side lengths are proportional.",
+          "why": "Similarity lets us transfer ratios and solve for lengths without requiring equal-sized triangles.",
+          "how": "Use AA when two angle pairs are equal, SAS when the included angle and adjacent side ratio match, or SSS when all three side ratios match.",
+          "example": "If two angles of one triangle are 42° and 68°, and the other has corresponding angles 42° and 68°, the triangles are similar by AA.",
+          "formula": "Similarity tests: AA, SAS, or SSS"
+        },
+        {
+          "title": "Angle bisector property",
+          "what": "An angle bisector divides the opposite side in the ratio of the two sides that form the angle.",
+          "why": "This links a divided side to the lengths of the adjacent sides.",
+          "how": "Identify the two sides forming the bisected angle and match each one to its adjacent segment on the opposite side.",
+          "example": "If adjacent sides are 9 and 6 and the opposite side is 10, its segments are 6 and 4 because 9:6 = 6:4.",
+          "formula": "BD bisects ∠B  ⇒  AD/DC = AB/BC"
+        },
+        {
+          "title": "Areas of similar triangles",
+          "what": "For similar triangles, the ratio of their areas equals the square of the ratio of corresponding sides.",
+          "why": "Both base and height are scaled by the same factor, so area scales by that factor twice.",
+          "how": "Square the side ratio to get the area ratio; take the positive square root to recover the side ratio.",
+          "example": "A corresponding-side ratio of 3:5 gives an area ratio of 9:25.",
+          "formula": "A₁/A₂ = (corresponding side₁/corresponding side₂)²"
+        },
+        {
+          "title": "Intercepts made by parallel lines",
+          "what": "Three or more parallel lines cut proportional corresponding segments on any two transversals.",
+          "why": "The resulting triangles share equal angles and are similar, creating equal ratios of corresponding lengths.",
+          "how": "Match the segment between each adjacent pair of parallels on one transversal to the segment between the same pair on the other.",
+          "example": "If adjacent parallel-line segments on one transversal are 4 and 6, and the matching first segment on another transversal is 10, the matching second segment is 15.",
+          "formula": "Corresponding segments on two transversals are proportional"
+        }
+      ],
+      "questions": [
+        {
+          "id": "math2-similarity-area-ratio",
+          "practiceSet": "1.1",
+          "section": "Triangle area ratio",
+          "type": "Calculation",
+          "question": "Two triangles have base-height pairs (8 cm, 5 cm) and (12 cm, 9 cm). Find the ratio of their areas in the given order.",
+          "steps": [
+            "Use A = ½bh for each triangle.",
+            "First area = ½ × 8 × 5 = 20 cm²; second area = ½ × 12 × 9 = 54 cm².",
+            "Form and simplify 20:54 by dividing both terms by 2."
+          ],
+          "answer": "The area ratio is 10:27.",
+          "explanation": "The bases and heights are both different, so compare the full base-height products."
+        },
+        {
+          "id": "math2-similarity-equal-height",
+          "practiceSet": "1.1",
+          "section": "Equal-height triangles",
+          "type": "Calculation",
+          "question": "Two triangles have equal heights and bases 15 cm and 25 cm. Find their area ratio.",
+          "steps": [
+            "For equal heights, the common height and the factor ½ cancel in the area ratio.",
+            "Area ratio = base ratio = 15:25.",
+            "Divide both terms by 5."
+          ],
+          "answer": "The area ratio is 3:5.",
+          "explanation": "With equal heights, triangle areas are proportional to their bases."
+        },
+        {
+          "id": "math2-similarity-bpt",
+          "practiceSet": "1.2",
+          "section": "Basic proportionality theorem",
+          "type": "Calculation",
+          "question": "In triangle ABC, D lies on AB, E lies on AC, and DE ∥ BC. If AD = 4 cm, DB = 6 cm, and AE = 5 cm, find EC.",
+          "steps": [
+            "By the basic proportionality theorem, AD/DB = AE/EC.",
+            "Substitute: 4/6 = 5/EC.",
+            "Cross-multiply: 4EC = 30, so EC = 7.5 cm."
+          ],
+          "answer": "EC = 7.5 cm.",
+          "explanation": "The parallel segment divides both sides of the triangle in the same ratio."
+        },
+        {
+          "id": "math2-similarity-angle-bisector",
+          "practiceSet": "1.2",
+          "section": "Angle bisector property",
+          "type": "Calculation",
+          "question": "In triangle ABC, BD bisects ∠B. If AB = 9 cm, BC = 6 cm, and AC = 10 cm, find AD and DC.",
+          "steps": [
+            "The angle-bisector theorem gives AD/DC = AB/BC = 9/6 = 3/2.",
+            "The two segments sum to AC = 10 cm, so divide 10 in the ratio 3:2.",
+            "One ratio part is 10/5 = 2 cm; therefore AD = 3 × 2 and DC = 2 × 2."
+          ],
+          "answer": "AD = 6 cm and DC = 4 cm.",
+          "explanation": "The segments add to 10 cm and have the required ratio 3:2."
+        },
+        {
+          "id": "math2-similarity-sas",
+          "practiceSet": "1.3",
+          "section": "SAS similarity",
+          "type": "Calculation",
+          "question": "Two triangles have an equal included angle. The sides around it are 5 cm and 7 cm in the first triangle, and 10 cm and x cm in the second. Find x if the triangles are similar by SAS.",
+          "steps": [
+            "For SAS similarity, the ratios of the sides around the equal included angle must match.",
+            "The scale factor from the first triangle to the second is 10/5 = 2.",
+            "Apply it to the other corresponding side: x = 7 × 2."
+          ],
+          "answer": "x = 14 cm.",
+          "explanation": "The included angles are equal and both pairs of enclosing sides have the same ratio."
+        },
+        {
+          "id": "math2-similarity-aa",
+          "practiceSet": "1.3",
+          "section": "AA similarity",
+          "type": "Concepts",
+          "question": "Triangle P has angles 38° and 72°. Triangle Q has corresponding angles 38° and 72°. Which similarity test applies, and what is each third angle?",
+          "steps": [
+            "The two pairs of corresponding angles are equal, so use the AA test.",
+            "The angles of a triangle sum to 180°.",
+            "Third angle = 180° − 38° − 72° = 70° in each triangle."
+          ],
+          "answer": "The triangles are similar by AA; each third angle is 70°.",
+          "explanation": "Two equal angle pairs are sufficient to establish triangle similarity."
+        },
+        {
+          "id": "math2-similarity-side-area",
+          "practiceSet": "1.4",
+          "section": "Area ratio of similar triangles",
+          "type": "Calculation",
+          "question": "The ratio of corresponding sides of two similar triangles is 4:7. Find the ratio of their areas.",
+          "steps": [
+            "For similar triangles, area ratio is the square of the corresponding-side ratio.",
+            "Square each term: 4²:7² = 16:49."
+          ],
+          "answer": "The area ratio is 16:49.",
+          "explanation": "Both dimensions scale by the same factor, so area scales by its square."
+        },
+        {
+          "id": "math2-similarity-side-from-area",
+          "practiceSet": "1.4",
+          "section": "Side ratio from areas",
+          "type": "Calculation",
+          "question": "Two similar triangles have areas 64 cm² and 100 cm². Find the ratio of their corresponding side lengths.",
+          "steps": [
+            "Write the area ratio in the same order: 64:100 = 16:25.",
+            "For similar triangles, the side ratio is the positive square root of the area ratio.",
+            "Take square roots: √16:√25 = 4:5."
+          ],
+          "answer": "The corresponding-side ratio is 4:5.",
+          "explanation": "Lengths are positive, so use the positive square root."
+        }
+      ]
+    }
+  ]
+}
