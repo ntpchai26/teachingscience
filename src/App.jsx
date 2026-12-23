@@ -1380,7 +1380,7 @@ function ChapterPage({
         <span className="chapter-kicker">{language === 'Hindi' ? 'अध्याय' : 'CHAPTER'} {String(chapter.number).padStart(2, '0')}</span>
         <h2>{localized(language, chapter.title, chapter.titleHindi)}</h2>
         <div className="chapter-tabs">
-          {['visual', 'concepts', 'learn', 'overview', ...(chapter.localLesson ? [] : ['source'])].map(t => <button key={t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{
+          {['visual', 'concepts', 'learn', 'overview', ...(chapter.localLesson && !chapter.pdf ? [] : ['source'])].map(t => <button key={t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{
             language === 'Hindi'
               ? { visual: 'चित्र पृष्ठ', concepts: 'अवधारणाएँ', learn: 'अध्ययन', overview: 'अवलोकन', source: 'PDF पुस्तक' }[t]
               : { visual: 'Picture Pages', concepts: 'Concepts', learn: 'Learn', overview: 'Overview', source: 'PDF Source' }[t]
@@ -1444,8 +1444,8 @@ function ChapterPage({
               <span style={{ width: `${pageProgress}%` }} />
             </div>
             <div className="reader-page-details">
-              <span><b>{chapter.localLesson ? 'LESSON' : language === 'Hindi' ? 'पाठ्यपुस्तक पृष्ठ' : 'TEXTBOOK PAGE'}</b>{chapter.localLesson ? pageIndex + 1 : source.bookPage}</span>
-              {!chapter.localLesson && <span><b>{language === 'Hindi' ? 'PDF स्रोत' : 'PDF SOURCE'}</b>{source.pdfPage}</span>}
+              <span><b>{chapter.localLesson && !chapter.pdf ? 'LESSON' : language === 'Hindi' ? 'पाठ्यपुस्तक पृष्ठ' : 'TEXTBOOK PAGE'}</b>{chapter.localLesson && !chapter.pdf ? pageIndex + 1 : source.bookPage}</span>
+              {(!chapter.localLesson || chapter.pdf) && <span><b>{language === 'Hindi' ? 'PDF स्रोत' : 'PDF SOURCE'}</b>{source.pdfPage}</span>}
               <span><b>{language === 'Hindi' ? 'पठन समय' : 'READING TIME'}</b>{readingMinutes ? `~${readingMinutes} ${language === 'Hindi' ? 'मिनट' : 'min'}` : '—'}</span>
             </div>
           </section>

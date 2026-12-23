@@ -23,24 +23,38 @@
     },
     {
       "category": "Number of solutions",
-      "title": "Determinant test",
-      "equation": "D = a₁b₂ − a₂b₁",
-      "description": "For a₁x + b₁y = c₁ and a₂x + b₂y = c₂, D ≠ 0 means one unique solution. If D = 0, compare the equations to decide whether the lines are parallel or coincident.",
-      "symbols": "D is the determinant; a₁, b₁, a₂, and b₂ are the variable coefficients."
+      "title": "Value of a 2 × 2 determinant",
+      "equation": "|a  b; c  d| = ad − bc",
+      "description": "Multiply the main diagonal, then subtract the product of the other diagonal.",
+      "symbols": "a, b, c, and d are the four determinant entries."
+    },
+    {
+      "category": "Number of solutions",
+      "title": "Classifying a simultaneous pair",
+      "equation": "D ≠ 0: one solution   ·   D = 0, Dₓ = Dᵧ = 0: infinitely many   ·   D = 0, Dₓ or Dᵧ ≠ 0: no solution",
+      "description": "For a₁x + b₁y = c₁ and a₂x + b₂y = c₂, calculate the three determinants to decide whether the pair has a unique solution, is dependent, or is inconsistent.",
+      "symbols": "D, Dₓ, and Dᵧ are the coefficient and constants-replacement determinants."
     },
     {
       "category": "Algebraic methods",
-      "title": "Cramer’s rule for two equations",
-      "equation": "x = (c₁b₂ − c₂b₁)/D   ·   y = (a₁c₂ − a₂c₁)/D",
-      "description": "Use when D ≠ 0. The equations must be written in the form a₁x + b₁y = c₁ and a₂x + b₂y = c₂.",
-      "symbols": "D = a₁b₂ − a₂b₁; c₁ and c₂ are the right-hand constants."
+      "title": "Determinants for Cramer’s rule",
+      "equation": "D = |a₁ b₁; a₂ b₂|   ·   Dₓ = |c₁ b₁; c₂ b₂|   ·   Dᵧ = |a₁ c₁; a₂ c₂|",
+      "description": "For equations a₁x + b₁y = c₁ and a₂x + b₂y = c₂, replace the x-column with constants to form Dₓ and the y-column to form Dᵧ.",
+      "symbols": "D is the coefficient determinant; Dₓ and Dᵧ are the determinants used for x and y."
     },
     {
       "category": "Algebraic methods",
-      "title": "Cross-multiplication formula",
-      "equation": "x/(b₁c₂ − b₂c₁) = y/(c₁a₂ − c₂a₁) = 1/(a₁b₂ − a₂b₁)",
-      "description": "For a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0. Keep the coefficients in the same order and retain the signs of the constants.",
-      "symbols": "a₁, b₁, c₁ and a₂, b₂, c₂ are the coefficients in the two general-form equations."
+      "title": "Cramer’s rule",
+      "equation": "x = Dₓ/D   ·   y = Dᵧ/D   (D ≠ 0)",
+      "description": "Use when the coefficient determinant is non-zero; this gives the unique solution of the simultaneous pair.",
+      "symbols": "D, Dₓ, and Dᵧ are the determinants defined above."
+    },
+    {
+      "category": "Equations reducible to linear form",
+      "title": "Reciprocal substitution",
+      "equation": "m = 1/x   ·   n = 1/y",
+      "description": "Use when the original equations contain 1/x and 1/y. Solve the resulting linear pair, then convert back and ensure x and y are non-zero.",
+      "symbols": "m and n are temporary variables; x and y are the original unknowns."
     }
   ]
 }

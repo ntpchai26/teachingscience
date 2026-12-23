@@ -6,52 +6,54 @@
       "id": "math1-linear-equations",
       "number": 1,
       "title": "Linear Equations in Two Variables",
-      "subtitle": "Represent, graph, and solve pairs of linear equations",
+      "subtitle": "Graph and solve simultaneous equations, use determinants, and model applications",
       "pageStart": 1,
-      "pdfStart": 1,
-      "pdfEnd": 7,
+      "pdfStart": 11,
+      "pdfEnd": 39,
+      "pdf": "/resource/math1.pdf",
       "accent": "#4F46E5",
       "localLesson": true,
       "objectives": [
         "Recognize a linear equation in two variables and test its solutions",
         "Graph a line and interpret the intersection of two lines",
-        "Solve a pair of equations by substitution, elimination, and cross-multiplication",
+        "Solve a pair of equations graphically, by elimination, and with Cramer’s rule",
+        "Transform suitable non-linear equations into linear equations",
         "Translate a word problem into equations and check the result"
       ],
       "pages": [
         {
-          "pdfPage": 1,
+          "pdfPage": 11,
           "bookPage": 1,
           "text": "A linear equation in two variables has the form ax + by + c = 0, where a and b are not both zero. Its solutions are ordered pairs (x, y). For example, 2x + y = 8 is satisfied by (3, 2), because 2(3) + 2 = 8."
         },
         {
-          "pdfPage": 2,
-          "bookPage": 2,
+          "pdfPage": 17,
+          "bookPage": 7,
           "text": "Every linear equation in two variables represents a straight line. To draw it, find two points that satisfy the equation and join them. Intercepts are convenient points: set y = 0 to find the x-intercept, and set x = 0 to find the y-intercept."
         },
         {
-          "pdfPage": 3,
-          "bookPage": 3,
+          "pdfPage": 19,
+          "bookPage": 9,
           "text": "A pair of linear equations represents two lines. If the lines cross, the intersection is the unique solution. If they are parallel and distinct, there is no solution. If they lie on top of each other, there are infinitely many common solutions."
         },
         {
-          "pdfPage": 4,
-          "bookPage": 4,
-          "text": "In the substitution method, rearrange one equation to make one variable the subject. Substitute that expression into the other equation, solve the resulting one-variable equation, and substitute back to find the second variable."
+          "pdfPage": 12,
+          "bookPage": 2,
+          "text": "A simultaneous pair consists of two equations in the same unknowns. The elimination method revises the method of solving simultaneous equations: scale the equations so one variable has equal and opposite coefficients, add them, then substitute back."
         },
         {
-          "pdfPage": 5,
-          "bookPage": 5,
-          "text": "In the elimination method, multiply one or both equations so that one variable has equal and opposite coefficients. Add the equations to eliminate that variable, solve, and substitute back. Always check the ordered pair in both original equations."
+          "pdfPage": 27,
+          "bookPage": 17,
+          "text": "Some equations that are not linear can be transformed into a linear pair by defining new variables, such as m = 1/x and n = 1/y. Solve for the new variables, convert back, and check restrictions such as non-zero denominators."
         },
         {
-          "pdfPage": 6,
-          "bookPage": 6,
-          "text": "Cross-multiplication is a direct method for a pair written as a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0. Use the matching coefficient order carefully; a sign error in the denominator changes the result."
+          "pdfPage": 24,
+          "bookPage": 14,
+          "text": "Cramer’s rule uses three determinants for a pair written a₁x + b₁y = c₁ and a₂x + b₂y = c₂. Calculate D, Dₓ, and Dᵧ, then find x = Dₓ/D and y = Dᵧ/D when D is non-zero."
         },
         {
-          "pdfPage": 7,
-          "bookPage": 7,
+          "pdfPage": 30,
+          "bookPage": 20,
           "text": "For a word problem, define the unknown quantities first. Translate each relationship into an equation, solve the pair, then check that the answer fits the original situation and its units."
         }
       ],
@@ -96,34 +98,10 @@
           "formula": "One intersection → one solution; parallel → none; coincident → infinitely many"
         },
         {
-          "title": "Solving by substitution",
-          "what": "Substitution replaces one variable with an equivalent expression from the other equation.",
-          "why": "It reduces two equations to one equation in one variable, which is easier to solve.",
-          "how": "Rearrange one equation, substitute into the other, solve, then substitute back.",
-          "example": "For 2x + y = 11 and x − y = 1, use y = x − 1 to get x = 4 and y = 3.",
-          "formula": "If y = expression in x, substitute that expression for y",
-          "workedExamples": [
-            {
-              "title": "Solve a pair using substitution",
-              "given": "2x + y = 11;  x − y = 1",
-              "formula": "Substitute y = x − 1 into 2x + y = 11",
-              "steps": [
-                "Rearrange x − y = 1 to get y = x − 1.",
-                "Substitute: 2x + (x − 1) = 11.",
-                "Solve 3x − 1 = 11, so x = 4.",
-                "Substitute into y = x − 1 to get y = 3."
-              ],
-              "answer": "(x, y) = (4, 3)",
-              "why": "The substitution keeps the value of y equal to x − 1, as required by the second equation.",
-              "check": "2(4) + 3 = 11 and 4 − 3 = 1."
-            }
-          ]
-        },
-        {
-          "title": "Solving by elimination",
+          "title": "Solving simultaneous equations by elimination",
           "what": "Elimination adds or subtracts equations after scaling them so one variable cancels.",
-          "why": "It removes one unknown directly without needing to rearrange either equation first.",
-          "how": "Make one pair of coefficients equal and opposite, add the equations, solve, and substitute back.",
+          "why": "It reduces a pair to one equation in one variable, which is then substituted back to find the other unknown.",
+          "how": "Choose a variable, make its coefficients equal and opposite, add the equations, solve, and substitute back.",
           "example": "For 2x + 3y = 13 and 3x − 2y = 0, elimination gives x = 2 and y = 3.",
           "formula": "Scale equations so one variable has opposite coefficients, then add",
           "workedExamples": [
@@ -143,25 +121,49 @@
           ]
         },
         {
-          "title": "Solving by cross-multiplication",
-          "what": "Cross-multiplication is a direct formula for a pair of linear equations in general form.",
-          "why": "It gives both unknowns from the coefficients when the determinant is non-zero.",
-          "how": "Write both equations in the same order, identify a₁, b₁, c₁ and a₂, b₂, c₂, then substitute carefully.",
-          "example": "For 2x + 3y − 13 = 0 and 3x − 2y = 0, cross-multiplication gives x = 2 and y = 3.",
-          "formula": "x/(b₁c₂ − b₂c₁) = y/(c₁a₂ − c₂a₁) = 1/(a₁b₂ − a₂b₁)",
+          "title": "Equations transformed to linear form",
+          "what": "Some equations become a simultaneous linear pair after changing variables, such as m = 1/x and n = 1/y.",
+          "why": "A suitable change of variables lets us use familiar linear methods on equations that are not initially linear.",
+          "how": "Define new variables, rewrite both equations, solve the linear pair, convert back, and check original denominators are non-zero.",
+          "example": "With m = 1/x = 1 and n = 1/y = −1, the original values are x = 1 and y = −1.",
+          "formula": "For reciprocal terms, let m = 1/x and n = 1/y",
           "workedExamples": [
             {
-              "title": "Use the cross-multiplication formula",
-              "given": "2x + 3y − 13 = 0;  3x − 2y + 0 = 0",
-              "formula": "x/(b₁c₂ − b₂c₁) = y/(c₁a₂ − c₂a₁) = 1/(a₁b₂ − a₂b₁)",
+              "title": "Use a change of variables",
+              "given": "4/x + 1/y = 3;  2/x − 3/y = 5",
+              "formula": "Let m = 1/x and n = 1/y",
               "steps": [
-                "Read off (a₁, b₁, c₁) = (2, 3, −13) and (a₂, b₂, c₂) = (3, −2, 0).",
-                "Compute b₁c₂ − b₂c₁ = −26, c₁a₂ − c₂a₁ = −39, and a₁b₂ − a₂b₁ = −13.",
-                "Then x = (−26)/(−13) = 2 and y = (−39)/(−13) = 3."
+                "Rewrite the pair as 4m + n = 3 and 2m − 3n = 5.",
+                "Solve the linear pair to obtain m = 1 and n = −1.",
+                "Since m = 1/x and n = 1/y, convert back to x = 1 and y = −1."
               ],
-              "answer": "(x, y) = (2, 3)",
-              "why": "The same denominator is used for both variables, with a different coefficient expression in each numerator.",
-              "check": "2(2) + 3(3) − 13 = 0 and 3(2) − 2(3) = 0."
+              "answer": "(x, y) = (1, −1)",
+              "why": "The substitution makes each reciprocal term a linear variable while preserving the original values.",
+              "check": "4/1 + 1/(−1) = 3 and 2/1 − 3/(−1) = 5."
+            }
+          ]
+        },
+        {
+          "title": "Determinants and Cramer’s rule",
+          "what": "A 2 × 2 determinant gives a number ad − bc. Cramer’s rule uses determinants to solve two simultaneous linear equations.",
+          "why": "Replacing one coefficient column with the constants gives numerators for x and y; the original coefficient determinant is the common denominator.",
+          "how": "Write the pair as a₁x + b₁y = c₁ and a₂x + b₂y = c₂. Calculate D, Dₓ, and Dᵧ, then divide Dₓ and Dᵧ by D when D ≠ 0.",
+          "example": "For 4x + y = 9 and 2x − 3y = 1, D = −14, Dₓ = −28, Dᵧ = −14, so x = 2 and y = 1.",
+          "formula": "x = Dₓ/D;  y = Dᵧ/D",
+          "workedExamples": [
+            {
+              "title": "Solve a pair using Cramer’s rule",
+              "given": "4x + y = 9;  2x − 3y = 1",
+              "formula": "x = Dₓ/D;  y = Dᵧ/D",
+              "steps": [
+                "Calculate D = 4(−3) − 2(1) = −14.",
+                "Replace the x-column with constants: Dₓ = 9(−3) − 1(1) = −28.",
+                "Replace the y-column with constants: Dᵧ = 4(1) − 2(9) = −14.",
+                "Find x = Dₓ/D = 2 and y = Dᵧ/D = 1."
+              ],
+              "answer": "(x, y) = (2, 1)",
+              "why": "D is non-zero, so the pair has a unique solution and both Cramer quotients are defined.",
+              "check": "4(2) + 1 = 9 and 2(2) − 3(1) = 1."
             }
           ]
         },
@@ -170,21 +172,22 @@
           "what": "A word problem gives relationships in words; choose variables for the unknowns and translate each relationship into an equation.",
           "why": "A clear variable definition prevents mixing up quantities and makes the final answer easier to verify.",
           "how": "Define the unknowns, write one equation for each independent condition, solve, then check the values in the story.",
-          "example": "If two numbers have sum 36 and difference 8, let them be x and y: x + y = 36 and x − y = 8, giving 22 and 14.",
+          "example": "Two ticket prices can be found from two purchase totals by naming each price and translating both totals into equations.",
           "formula": "Define unknowns → form two equations → solve → check in context",
           "workedExamples": [
             {
-              "title": "Find two numbers from their sum and difference",
-              "given": "The sum of two numbers is 36 and their difference is 8.",
-              "formula": "x + y = 36;  x − y = 8",
+              "title": "Find two ticket prices",
+              "given": "Two adult and three student tickets cost ₹390. Three adult and two student tickets cost ₹410.",
+              "formula": "2a + 3s = 390;  3a + 2s = 410",
               "steps": [
-                "Let the larger number be x and the smaller number be y.",
-                "Add the equations: 2x = 44, so x = 22.",
-                "Use x + y = 36: y = 14."
+                "Let a be the adult ticket price and s be the student ticket price.",
+                "Multiply the first equation by 3 and the second by 2: 6a + 9s = 1170 and 6a + 4s = 820.",
+                "Subtract to obtain 5s = 350, so s = ₹70.",
+                "Substitute into 3a + 2s = 410: 3a + 140 = 410, so a = ₹90."
               ],
-              "answer": "The numbers are 22 and 14.",
-              "why": "The two conditions provide two independent equations for the two unknown numbers.",
-              "check": "22 + 14 = 36 and 22 − 14 = 8."
+              "answer": "Adult ticket: ₹90; student ticket: ₹70.",
+              "why": "Each purchase total gives one independent equation in the two unknown ticket prices.",
+              "check": "2(90) + 3(70) = 390 and 3(90) + 2(70) = 410."
             }
           ]
         }
@@ -228,17 +231,18 @@
           "explanation": "The intersection point satisfies both equations and is their unique common solution."
         },
         {
-          "id": "math1-substitution",
-          "section": "Substitution method",
+          "id": "math1-transformed-equations",
+          "section": "Equations transformed to linear form",
           "type": "Calculation",
-          "question": "Solve 3x + y = 17 and x − y = 3 by substitution.",
+          "question": "Solve 4/x + 1/y = 3 and 2/x − 3/y = 5 using a change of variables.",
           "steps": [
-            "From x − y = 3, obtain y = x − 3.",
-            "Substitute: 3x + (x − 3) = 17, so 4x = 20 and x = 5.",
-            "Then y = 5 − 3 = 2."
+            "Let m = 1/x and n = 1/y.",
+            "Rewrite the pair as 4m + n = 3 and 2m − 3n = 5.",
+            "Solve to obtain m = 1 and n = −1.",
+            "Convert back: x = 1 and y = −1."
           ],
-          "answer": "(x, y) = (5, 2)",
-          "explanation": "Replacing y with an equal expression preserves the solutions of the original pair."
+          "answer": "(x, y) = (1, −1)",
+          "explanation": "The reciprocal substitutions reduce the system to a linear pair; the final values also keep the original denominators non-zero."
         },
         {
           "id": "math1-elimination",
@@ -255,19 +259,18 @@
           "explanation": "The y terms cancel after scaling, leaving one equation in x."
         },
         {
-          "id": "math1-cross-multiplication",
-          "section": "Cross-multiplication",
+          "id": "math1-cramers-rule",
+          "section": "Cramer’s rule",
           "type": "Calculation",
-          "question": "Solve 4x + y = 9 and 2x − 3y = 1 using cross-multiplication.",
+          "question": "Solve 4x + y = 9 and 2x − 3y = 1 using Cramer’s rule.",
           "steps": [
-            "Write the equations as 4x + y − 9 = 0 and 2x − 3y − 1 = 0.",
-            "Use (a₁, b₁, c₁) = (4, 1, −9) and (a₂, b₂, c₂) = (2, −3, −1).",
-            "Compute D = a₁b₂ − a₂b₁ = −14.",
-            "Compute x = (b₁c₂ − b₂c₁)/D = −28/−14 = 2.",
-            "Compute y = (c₁a₂ − c₂a₁)/D = −14/−14 = 1."
+            "Calculate D = 4(−3) − 2(1) = −14.",
+            "Calculate Dₓ = 9(−3) − 1(1) = −28.",
+            "Calculate Dᵧ = 4(1) − 2(9) = −14.",
+            "Use x = Dₓ/D = 2 and y = Dᵧ/D = 1."
           ],
           "answer": "(x, y) = (2, 1)",
-          "explanation": "For equations written as a₁x + b₁y + c₁ = 0, the numerator for x is b₁c₂ − b₂c₁. Keeping the equation form and sign convention consistent is essential."
+          "explanation": "D is non-zero, so Cramer’s rule gives the unique solution."
         },
         {
           "id": "math1-line-classification",

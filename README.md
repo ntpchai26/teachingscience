@@ -35,7 +35,7 @@ Signed-in students, teachers, and administrators can use Community Q&A to post c
 
 In production, Science X can be installed as a PWA. Its service worker precaches the app shell and built JS/CSS, caches same-origin non-API resources, and provides an offline fallback. When the browser is offline, learners can enter a guest learning experience with quiz history saved locally; API-backed sign-in, notifications, publishing, and PDF textbooks require a connection. PDFs and API responses are deliberately not cached.
 
-The Science 1 textbook PDF is stored in `resource/science.pdf` and served at `/resource/science.pdf`. Science 2 source books are stored in `resource/science2.pdf` and `resource/science2hindi.pdf`, and served at `/resource/science2.pdf` and `/resource/science2hindi.pdf`.
+The Mathematics 1 textbook PDF is stored in `resource/math1.pdf` and served at `/resource/math1.pdf`; Chapter 1 starts on PDF page 11. The Science 1 textbook PDF is stored in `resource/science.pdf` and served at `/resource/science.pdf`. Science 2 source books are stored in `resource/science2.pdf` and `resource/science2hindi.pdf`, and served at `/resource/science2.pdf` and `/resource/science2hindi.pdf`.
 
 ## Course learning features
 
