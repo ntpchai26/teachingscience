@@ -409,6 +409,24 @@ html[data-text-size="largest"] main .lesson :is(p,li,button,label,small,summary)
   html{scroll-padding-top:72px}
   body{overflow-x:clip}
   .app-shell,main,.content{min-width:0;width:100%}
+  .notification-popover{
+    position:fixed;
+    top:70px;
+    right:12px;
+    left:12px;
+    width:auto;
+    max-height:calc(100vh - 152px);
+    max-height:calc(100dvh - 152px);
+    padding:16px;
+  }
+  .notification-popover-heading strong{font-size:16px}
+  .notification-popover-heading .icon-button{width:40px;height:40px}
+  .notification-item{min-height:64px;padding:12px}
+  .notification-item strong{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+  .notification-item span{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+  .notification-item small{font-size:11px;line-height:1.4}
+  .notification-empty,.notification-error{font-size:13px;line-height:1.5}
+  .notification-push-button{min-height:46px;height:auto;white-space:normal;line-height:1.4}
   .sidebar{
     width:min(320px,calc(100vw - 40px));
     padding: max(16px,env(safe-area-inset-top)) 14px max(16px,env(safe-area-inset-bottom));
