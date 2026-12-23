@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
   Atom, Bell, BookOpen, Calculator, Check, ChevronRight, CircleUserRound, FlaskConical,
@@ -15,11 +15,6 @@ import contentSections from './contentSections.json'
 import formulaLibrary from './formulas.json'
 import { gravitationHindiPages, gravitationText } from './gravitationHindi'
 import gravitationQuestions from './gravitationQuestions'
-import Science2ChapterPage, {
-  Science2ActivityPage,
-  Science2QuestionBankPage,
-  Science2QuizPage,
-} from './Science2ChapterPage'
 import { getTeacherAnswer } from './teacherKnowledge.mjs'
 import {
   DAILY_PRACTICE_GOAL_KEY,
@@ -37,6 +32,11 @@ import {
 import { shuffleAnswers } from './quizUtils.mjs'
 import subjects from './subjects'
 import './account-content.css'
+
+const Science2ChapterPage = lazy(() => import('./Science2ChapterPage'))
+const Science2ActivityPage = lazy(() => import('./Science2ChapterPage').then(module => ({ default: module.Science2ActivityPage })))
+const Science2QuestionBankPage = lazy(() => import('./Science2ChapterPage').then(module => ({ default: module.Science2QuestionBankPage })))
+const Science2QuizPage = lazy(() => import('./Science2ChapterPage').then(module => ({ default: module.Science2QuizPage })))
 
 const navItems = [
   ['home', 'Home', Home],
@@ -704,6 +704,7 @@ function App() {
     ? (language === 'Hindi' ? 'Hindi' : 'Marathi')
     : (language === 'Marathi' ? 'English' : language)
   const completed = chapters.filter(item => progress[item.id]).length
+  const completionPercent = chapters.length ? Math.round(completed / chapters.length * 100) : 0
   const saveQuizAttempt = (id, score, total) => {
     const nextHistory = recordQuizAttempt(quizHistory, { chapterId: id, score, total })
     setQuizHistory(nextHistory)
@@ -879,12 +880,13 @@ function App() {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <aside id="primary-sidebar" className={`sidebar ${sidebar ? 'open' : ''}`}>
         <button className="brand" onClick={() => navigate('home')}>
           <span className="brand-mark"><Atom size={21} /></span>
           <span><strong>Science<span>X</span></strong><small>Learning platform</small></span>
         </button>
-        <nav>
+        <nav aria-label="Main navigation">
           <p className="nav-label">LEARNING</p>
           {(guestMode
             ? offlineGuest
@@ -905,8 +907,16 @@ function App() {
           changeTextSize={changeTextSize}
         />
         <div className="sidebar-progress">
-          <div className="progress-head"><span>{guestMode ? 'Sign in to save progress' : 'Course progress'}</span><b>{Math.round(completed / 10 * 100)}%</b></div>
-          <div className="track"><div style={{ width: `${completed * 10}%` }} /></div>
+          <div className="progress-head"><span>{guestMode ? 'Sign in to save progress' : 'Course progress'}</span><b>{completionPercent}%</b></div>
+          <div
+            className="track"
+            role="progressbar"
+            aria-label={`${subject.name} progress`}
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow={completionPercent}
+            aria-valuetext={`${completed} of ${chapters.length} chapters completed`}
+          ><div style={{ width: `${completionPercent}%` }} /></div>
         </div>
         <button className="profile" onClick={guestMode ? openSignIn : () => navigate('account')}>
           <span className="avatar"><CircleUserRound size={22} /></span>
@@ -965,6 +975,7 @@ function App() {
           {installPrompt && <button className="secondary" type="button" onClick={() => void installApp()}>Install app</button>}
         </div>}
 
+        <div id="main-content" tabIndex={-1}>
         {page === 'home' && <HomePage
           completed={completed}
           progress={progress}
@@ -985,24 +996,26 @@ function App() {
         {page !== 'home' && page !== 'library' && page !== 'formulas' && page !== 'subject' && page !== 'subject-picker' && page !== 'teacher' && page !== 'community' && <CourseContext subject={subject} navigate={navigate} />}
         {page === 'dashboard' && (subjectHasContent ? <DashboardPage chapters={chapters} openChapter={openChapter} openQuizChapter={openQuizChapter} progress={progress} completed={completed} quizHistory={quizHistory} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'chapter' && subjectHasContent && (subject.id === 'science2'
-          ? <Science2ChapterPage
-            key={chapter.id}
-            chapter={chapter}
-            chapters={chapters}
-            complete={!!progress[chapter.id]}
-            canSaveProgress={canSaveProgress}
-            initialPageIndex={resumeLocation?.chapterId === chapter.id ? resumeLocation.pageIndex : 0}
-            onPageChange={saveResumePage}
-            onComplete={() => {
-              if (canSaveProgress) setProgress(current => ({ ...current, [chapter.id]: true }))
-              else openSignIn()
-            }}
-            openChapter={openChapter}
-            navigate={navigate}
-            openSection={openSection}
-            language={lessonLanguage}
-            setLanguage={setLanguage}
-          />
+          ? <Suspense fallback={<div className="content" role="status">Loading chapter…</div>}>
+              <Science2ChapterPage
+                key={chapter.id}
+                chapter={chapter}
+                chapters={chapters}
+                complete={!!progress[chapter.id]}
+                canSaveProgress={canSaveProgress}
+                initialPageIndex={resumeLocation?.chapterId === chapter.id ? resumeLocation.pageIndex : 0}
+                onPageChange={saveResumePage}
+                onComplete={() => {
+                  if (canSaveProgress) setProgress(current => ({ ...current, [chapter.id]: true }))
+                  else openSignIn()
+                }}
+                openChapter={openChapter}
+                navigate={navigate}
+                openSection={openSection}
+                language={lessonLanguage}
+                setLanguage={setLanguage}
+              />
+            </Suspense>
           : <ChapterPage
             key={chapter.id}
             chapter={chapter}
@@ -1023,15 +1036,21 @@ function App() {
         {page === 'teacher' && <TeacherPage />}
         {page === 'community' && <CommunityPage account={account || { id: 'environment-admin', name: 'Administrator', role: 'admin' }} />}
         {page === 'lab' && (subject.id === 'science2'
-          ? <Science2ActivityPage chapters={chapters} openChapter={openChapter} language={lessonLanguage} setLanguage={setLanguage} />
+          ? <Suspense fallback={<div className="content" role="status">Loading activities…</div>}>
+              <Science2ActivityPage chapters={chapters} openChapter={openChapter} language={lessonLanguage} setLanguage={setLanguage} />
+            </Suspense>
           : subject.id === 'math1'
             ? <div className="content"><PageHeading eyebrow="SIMULATION LAB" title="Math simulations coming soon" text="The Math 1 Chapter 1 lessons, worked practice, and formulas are available from the Library and Formula section." /></div>
             : subjectHasContent ? <LabPage /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'quiz' && (subject.id === 'science2'
-          ? <Science2QuizPage chapter={chapter} language={lessonLanguage} setLanguage={setLanguage} onQuizComplete={saveQuizAttempt} />
+          ? <Suspense fallback={<div className="content" role="status">Loading quiz…</div>}>
+              <Science2QuizPage chapter={chapter} language={lessonLanguage} setLanguage={setLanguage} onQuizComplete={saveQuizAttempt} />
+            </Suspense>
           : subjectHasContent ? <QuizPage chapter={chapter} language={lessonLanguage} onQuizComplete={saveQuizAttempt} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'question-bank' && (subject.id === 'science2'
-          ? <Science2QuestionBankPage chapter={chapter} language={lessonLanguage} setLanguage={setLanguage} />
+          ? <Suspense fallback={<div className="content" role="status">Loading questions…</div>}>
+              <Science2QuestionBankPage chapter={chapter} language={lessonLanguage} setLanguage={setLanguage} />
+            </Suspense>
           : subjectHasContent ? <QuestionBankPage chapter={chapter} openChapter={openChapter} language={lessonLanguage} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'revision' && (subjectHasContent ? <RevisionPage chapters={chapters} openChapter={openChapter} language={lessonLanguage} setLanguage={setLanguage} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'account' && !guestMode && <AccountPage account={account} adminSession={adminSession} setAccount={updateAccount} setAdminSession={setAdminSession} navigate={navigate} />}
@@ -1050,6 +1069,7 @@ function App() {
         {page === 'admin-test' && (adminSession
           ? <AdminTestPage navigate={navigate} />
           : <AdminPage onAdminSessionChange={setAdminSession} adminSession={adminSession} account={account} navigate={navigate} />)}
+        </div>
       </main>
       <nav className="mobile-bottom-nav" aria-label="Primary navigation">
         <button className={page === 'home' ? 'active' : ''} onClick={() => navigate('home')}><Home size={18} /><span>Home</span></button>
