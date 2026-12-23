@@ -7,6 +7,8 @@ import {
 } from 'lucide-react'
 import curriculum from './curriculum.json'
 import science2Curriculum from './science2Curriculum.json'
+import math1Curriculum from './math1Curriculum.json'
+import math1FormulaLibrary from './math1Formulas.json'
 import marathiCurriculum from './marathiCurriculum.json'
 import contentSections from './contentSections.json'
 import formulaLibrary from './formulas.json'
@@ -60,16 +62,19 @@ const science2Chapters = science2Curriculum.chapters.map((chapter, index, chapte
     }),
   }
 })
+const math1Chapters = math1Curriculum.chapters
 
 const chaptersForSubject = subjectId => subjectId === 'science2'
   ? science2Chapters
+  : subjectId === 'math1'
+    ? math1Chapters
   : subjectId === 'science1'
     ? curriculum.chapters
     : subjectId === 'marathi'
       ? marathiCurriculum.chapters
     : []
 const guestChaptersForSubject = subjectId => chaptersForSubject(subjectId).slice(0, 1)
-const allCourseChapters = [...curriculum.chapters, ...science2Chapters, ...marathiCurriculum.chapters]
+const allCourseChapters = [...curriculum.chapters, ...science2Chapters, ...marathiCurriculum.chapters, ...math1Chapters]
 
 const localized = (language, english, hindi, marathi) => language === 'Hindi'
   ? (hindi || english)
@@ -78,7 +83,9 @@ const localized = (language, english, hindi, marathi) => language === 'Hindi'
     : english
 
 const subjectIdForChapter = id =>
-  marathiCurriculum.chapters.some(chapter => chapter.id === id)
+  math1Chapters.some(chapter => chapter.id === id)
+    ? 'math1'
+    : marathiCurriculum.chapters.some(chapter => chapter.id === id)
     ? 'marathi'
     : science2Chapters.some(chapter => chapter.id === id)
       ? 'science2'
@@ -134,6 +141,13 @@ const quizData = {
     ['The force that attracts every object towards Earth is called?', 'Gravitational force', 'Magnetic force', 'Friction', 'Nuclear force'],
     ['Escape velocity is the velocity needed to?', 'Escape Earth’s gravitational field', 'Orbit the Moon', 'Fall freely', 'Float in air'],
     ['Kepler’s laws describe the motion of?', 'Planets', 'Atoms', 'Electric charges', 'Chemical molecules'],
+  ],
+  'math1-linear-equations': [
+    ['Which ordered pair satisfies 2x + y = 8?', '(3, 2)', '(2, 2)', '(1, 4)', '(0, 7)'],
+    ['What is the x-intercept of 2x + 3y = 12?', '(6, 0)', '(0, 4)', '(3, 2)', '(12, 0)'],
+    ['The lines x + y = 5 and x − y = 1 intersect at?', '(3, 2)', '(2, 3)', '(5, 1)', '(1, 5)'],
+    ['When the determinant of a pair of linear equations is non-zero, the pair has?', 'One unique solution', 'No solution', 'Infinitely many solutions', 'Only y = 0 as a solution'],
+    ['In elimination, why do we add equations after making coefficients opposite?', 'One variable cancels', 'Both variables cancel', 'The constants become zero', 'The equations become quadratic'],
   ],
   periodic: [
     ['Modern periodic table is arranged by?', 'Atomic number', 'Atomic mass only', 'Date of discovery', 'Density'],
@@ -212,9 +226,9 @@ const localQuestionBankMaterials = Object.entries(localQuestionBankModules).map(
 })
 
 const assessmentMaterials = Object.entries(quizData).map(([chapterId, questions]) => {
-  const chapter = curriculum.chapters.find(item => item.id === chapterId)
+  const chapter = allCourseChapters.find(item => item.id === chapterId)
   return {
-    subjectId: 'science1',
+    subjectId: subjectIdForChapter(chapterId),
     title: `${chapter?.title || chapterId} assessment`,
     payload: {
       questions: questions.map(([question, answer, ...otherOptions]) => ({
@@ -962,7 +976,9 @@ function App() {
         {page === 'community' && <CommunityPage account={account || { id: 'environment-admin', name: 'Administrator', role: 'admin' }} />}
         {page === 'lab' && (subject.id === 'science2'
           ? <Science2ActivityPage chapters={chapters} openChapter={openChapter} language={lessonLanguage} setLanguage={setLanguage} />
-          : subjectHasContent ? <LabPage /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
+          : subject.id === 'math1'
+            ? <div className="content"><PageHeading eyebrow="SIMULATION LAB" title="Math simulations coming soon" text="The Math 1 Chapter 1 lessons, worked practice, and formulas are available from the Library and Formula section." /></div>
+            : subjectHasContent ? <LabPage /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
         {page === 'quiz' && (subject.id === 'science2'
           ? <Science2QuizPage chapter={chapter} language={lessonLanguage} setLanguage={setLanguage} onQuizComplete={saveQuizAttempt} />
           : subjectHasContent ? <QuizPage chapter={chapter} language={lessonLanguage} onQuizComplete={saveQuizAttempt} /> : <SubjectComingSoon subject={subject} navigate={navigate} />)}
@@ -1077,7 +1093,7 @@ function HomePage({
         <div><span className="eyebrow">COURSE CONTENT</span><h2>Explore subjects</h2></div>
         <button className="text-button" onClick={() => navigate('library')}>View all subjects <ChevronRight size={16} /></button>
       </section>
-      <p className="subject-intro">Select a subject to see its chapters. Science 1 and Science 2 are ready; more subjects can be added later.</p>
+      <p className="subject-intro">Select a subject to see its chapters. Science 1, Science 2, and Mathematics 1 Chapter 1 are available.</p>
       <div className="subject-grid">
         {subjects.map((item, index) => {
           const subjectChapters = chaptersForSubject(item.id)
@@ -1099,7 +1115,7 @@ function ChapterCard({ chapter, index, openChapter, language = 'English' }) {
       <span className="chapter-icon"><Icon size={22} /></span>
       <span className="chapter-number">{language === 'Hindi' ? 'अध्याय' : 'CHAPTER'} {String(chapter.number).padStart(2, '0')}</span>
       <strong>{localized(language, chapter.title, chapter.titleHindi)}</strong>
-      <small>{chapter.pages.length} {language === 'Hindi' ? 'पाठ्यपुस्तक पृष्ठ' : 'source pages'}</small>
+      <small>{chapter.pages.length} {chapter.localLesson ? 'lessons' : language === 'Hindi' ? 'पाठ्यपुस्तक पृष्ठ' : 'source pages'}</small>
       <span className="card-arrow"><ChevronRight size={17} /></span>
     </button>
   )
@@ -1155,7 +1171,9 @@ function FormulaLibraryPage({ subjects, guestMode }) {
   const selectedSubject = subjects.find(item => item.id === selectedSubjectId)
   const chapters = guestMode ? guestChaptersForSubject(selectedSubjectId) : chaptersForSubject(selectedSubjectId)
   const selectedChapter = chapters.find(chapter => chapter.id === selectedChapterId)
-  const formulas = formulaLibrary[selectedSubjectId]?.[selectedChapterId] || []
+  const formulas = formulaLibrary[selectedSubjectId]?.[selectedChapterId] ||
+    math1FormulaLibrary[selectedChapterId] ||
+    []
   const categories = [...new Set(formulas.map(formula => formula.category))]
 
   function selectSubject(id) {
@@ -1180,7 +1198,7 @@ function FormulaLibraryPage({ subjects, guestMode }) {
       </label>
     </div>
     {!chapters.length
-      ? <div className="panel formula-empty"><Calculator size={22} /><h2>{selectedSubject?.name} formulas are coming soon</h2><p>The formula library is ready for Science 1. Chapters 1 to 4 are available now.</p></div>
+      ? <div className="panel formula-empty"><Calculator size={22} /><h2>{selectedSubject?.name} formulas are coming soon</h2><p>Science 1 Chapters 1–4 and Mathematics 1 Chapter 1 are available now.</p></div>
       : selectedChapter && formulas.length
         ? <>
           <div className="formula-library-heading"><h2>{selectedSubject.name} · Chapter {selectedChapter.number}: {selectedChapter.title}</h2><span>{formulas.length} formulas and relationships</span></div>
@@ -1196,7 +1214,7 @@ function FormulaLibraryPage({ subjects, guestMode }) {
             </div>
           </section>)}
         </>
-        : <div className="panel formula-empty"><Calculator size={22} /><h2>{selectedSubjectId === 'science2' ? 'No quick-reference formulas for this chapter' : 'Formulas for this chapter are coming soon'}</h2><p>{selectedSubjectId === 'science2' ? 'Use the chapter lessons and bilingual source book for its key ideas.' : 'Science 1, Chapters 1 to 4 are available now.'}</p></div>}
+        : <div className="panel formula-empty"><Calculator size={22} /><h2>No quick-reference formulas for this chapter yet</h2><p>Science 1 Chapters 1–4 and Mathematics 1 Chapter 1 are available now.</p></div>}
   </div>
 }
 
@@ -1314,7 +1332,7 @@ function ChapterPage({
   navigate,
   openSection,
 }) {
-  const [tab, setTab] = useState('visual')
+  const [tab, setTab] = useState(chapter.localLesson ? 'concepts' : 'visual')
   const [pageIndex, setPageIndex] = useState(initialPageIndex)
   const [learnContent, setLearnContent] = useState({ status: 'loading', pages: [] })
   const source = chapter.pages[pageIndex]
@@ -1330,6 +1348,10 @@ function ChapterPage({
 
   useEffect(() => {
     let active = true
+    if (chapter.localLesson) {
+      setLearnContent({ status: 'ready', pages: [] })
+      return () => { active = false }
+    }
     setLearnContent({ status: 'loading', pages: [] })
     fetch(`/api/content?chapterId=${encodeURIComponent(chapter.id)}`)
       .then(async response => {
@@ -1344,7 +1366,7 @@ function ChapterPage({
         if (active) setLearnContent({ status: 'error', pages: [], error: error.message })
       })
     return () => { active = false }
-  }, [chapter.id])
+  }, [chapter.id, chapter.localLesson])
 
   const uploadedPage = learnContent.pages.find(page => page.pageIndex === pageIndex)
   const uploadedText = uploadedPage?.text.trim()
@@ -1358,7 +1380,7 @@ function ChapterPage({
         <span className="chapter-kicker">{language === 'Hindi' ? 'अध्याय' : 'CHAPTER'} {String(chapter.number).padStart(2, '0')}</span>
         <h2>{localized(language, chapter.title, chapter.titleHindi)}</h2>
         <div className="chapter-tabs">
-          {['visual', 'concepts', 'learn', 'overview', 'source'].map(t => <button key={t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{
+          {['visual', 'concepts', 'learn', 'overview', ...(chapter.localLesson ? [] : ['source'])].map(t => <button key={t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{
             language === 'Hindi'
               ? { visual: 'चित्र पृष्ठ', concepts: 'अवधारणाएँ', learn: 'अध्ययन', overview: 'अवलोकन', source: 'PDF पुस्तक' }[t]
               : { visual: 'Picture Pages', concepts: 'Concepts', learn: 'Learn', overview: 'Overview', source: 'PDF Source' }[t]
@@ -1367,7 +1389,7 @@ function ChapterPage({
         <div className="chapter-pages">
           {chapter.pages.map((p, i) => (
             <button key={p.pdfPage} className={pageIndex === i ? 'active' : ''} onClick={() => { setPageIndex(i); setTab('learn') }}>
-              <span>{i + 1}</span><b>Page {p.bookPage}</b>
+              <span>{i + 1}</span><b>{chapter.localLesson ? `Lesson ${i + 1}` : `Page ${p.bookPage}`}</b>
             </button>
           ))}
         </div>
@@ -1397,14 +1419,18 @@ function ChapterPage({
         {tab === 'concepts' && <ConceptGuide chapter={chapter} language={language} />}
         {tab === 'learn' && <>
           <div className="lesson-meta"><span>{language === 'Hindi'
-            ? (chapter.id.startsWith('marathi-') ? 'दसवीं मराठी' : 'दसवीं विज्ञान')
-            : (chapter.id.startsWith('marathi-') ? 'STANDARD X MARATHI' : 'STANDARD X SCIENCE')
-          } · {language === 'Hindi' ? 'अध्याय' : 'CHAPTER'} {String(chapter.number).padStart(2, '0')}</span><span>{language === 'Hindi' ? (complete ? 'अध्याय पूर्ण' : 'पाठ्यपुस्तक पाठ') : (complete ? 'CHAPTER COMPLETED' : 'TEXTBOOK LESSON')}</span></div>
+            ? chapter.id.startsWith('math1-')
+              ? 'दसवीं गणित भाग 1'
+              : (chapter.id.startsWith('marathi-') ? 'दसवीं मराठी' : 'दसवीं विज्ञान')
+            : chapter.id.startsWith('math1-')
+              ? 'STANDARD X MATHEMATICS 1'
+              : (chapter.id.startsWith('marathi-') ? 'STANDARD X MARATHI' : 'STANDARD X SCIENCE')
+          } · {language === 'Hindi' ? 'अध्याय' : 'CHAPTER'} {String(chapter.number).padStart(2, '0')}</span><span>{language === 'Hindi' ? (complete ? 'अध्याय पूर्ण' : chapter.localLesson ? 'अध्ययन पाठ' : 'पाठ्यपुस्तक पाठ') : (complete ? 'CHAPTER COMPLETED' : chapter.localLesson ? 'GUIDED LESSON' : 'TEXTBOOK LESSON')}</span></div>
           <h1>{localized(language, chapter.title, chapter.titleHindi)}</h1>
           <section className="reader-progress-card" aria-label="Reading progress">
             <div className="reader-progress-heading">
               <span>{language === 'Hindi' ? 'आपकी अध्ययन प्रगति' : 'YOUR READING PROGRESS'}</span>
-              <strong>{language === 'Hindi' ? `पृष्ठ ${pageIndex + 1} / ${chapter.pages.length}` : `Page ${pageIndex + 1} of ${chapter.pages.length}`}</strong>
+              <strong>{language === 'Hindi' ? `पृष्ठ ${pageIndex + 1} / ${chapter.pages.length}` : `${chapter.localLesson ? 'Lesson' : 'Page'} ${pageIndex + 1} of ${chapter.pages.length}`}</strong>
             </div>
             <div
               className="reader-progress-track"
@@ -1418,8 +1444,8 @@ function ChapterPage({
               <span style={{ width: `${pageProgress}%` }} />
             </div>
             <div className="reader-page-details">
-              <span><b>{language === 'Hindi' ? 'पाठ्यपुस्तक पृष्ठ' : 'TEXTBOOK PAGE'}</b>{source.bookPage}</span>
-              <span><b>{language === 'Hindi' ? 'PDF स्रोत' : 'PDF SOURCE'}</b>{source.pdfPage}</span>
+              <span><b>{chapter.localLesson ? 'LESSON' : language === 'Hindi' ? 'पाठ्यपुस्तक पृष्ठ' : 'TEXTBOOK PAGE'}</b>{chapter.localLesson ? pageIndex + 1 : source.bookPage}</span>
+              {!chapter.localLesson && <span><b>{language === 'Hindi' ? 'PDF स्रोत' : 'PDF SOURCE'}</b>{source.pdfPage}</span>}
               <span><b>{language === 'Hindi' ? 'पठन समय' : 'READING TIME'}</b>{readingMinutes ? `~${readingMinutes} ${language === 'Hindi' ? 'मिनट' : 'min'}` : '—'}</span>
             </div>
           </section>
@@ -7750,7 +7776,7 @@ function QuestionBankPage({ chapter, openChapter, language }) {
         ? 'अध्याय की मुख्य अवधारणाओं पर चरणबद्ध उत्तर और व्याख्या।'
         : 'Original practice covering the chapter’s core ideas, with step-by-step answers and explanations.'}
     />
-    {language === 'Hindi' && <p className="language-availability-note" role="status">Hindi is available for Science 2 lessons and Gravitation picture pages; this Science 1 question bank is in English.</p>}
+    {language === 'Hindi' && <p className="language-availability-note" role="status">This chapter’s worked question bank is currently available in English.</p>}
     {questions.length > 0 ? <>
       <div className="question-bank-tools">
         <label className="inline-search">

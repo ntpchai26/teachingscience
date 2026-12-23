@@ -1,6 +1,6 @@
 # Science X — Interactive Textbook
 
-A responsive React learning platform for the Maharashtra State Board Standard X curriculum. Science 1 and Science 2 include chapter learning content; other subjects are ready to be populated later.
+A responsive React learning platform for the Maharashtra State Board Standard X curriculum. Science 1, Science 2, Marathi, and Mathematics 1 Chapter 1 include learning content; other subjects are ready to be populated later.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ npm test
 npm run preview
 ```
 
-The app includes chapter learning pages, source PDF viewing, progress tracking, a local AI Teacher, chapter revision notes, assessments, a Gravitation question bank with worked explanations, dark mode, and interactive simulations. Learners can resume a chapter, revisit recent chapters, choose a preferred lesson language where translations exist, adjust text size, and use mobile navigation and keyboard-visible focus styles. Guest learners can browse without an account; chapter progress is saved locally only after sign-in. Science 2 provides all ten chapters with original English/Hindi summaries, concept checks, revision notes, practice questions, formula references, study activities, and the complete source books in both languages. The AI Teacher does not call an external model: it searches bundled question banks and assessments, published course MCQs across subjects, curated explanations, available Science 1 textbook text, and Science 2 practice questions. Subject filtering is optional.
+The app includes chapter learning pages, source PDF viewing, progress tracking, a local AI Teacher, chapter revision notes, assessments, worked question banks, dark mode, and interactive simulations. Mathematics 1 Chapter 1 includes original concept explanations, a formula-library section, and worked practice. Learners can resume a chapter, revisit recent chapters, choose a preferred lesson language where translations exist, adjust text size, and use mobile navigation and keyboard-visible focus styles. Guest learners can browse without an account; chapter progress is saved locally only after sign-in. Science 2 provides all ten chapters with original English/Hindi summaries, concept checks, revision notes, practice questions, formula references, study activities, and the complete source books in both languages. The AI Teacher does not call an external model: it searches bundled question banks and assessments, published course MCQs across subjects, curated explanations, available Science 1 textbook text, and Science 2 practice questions. Subject filtering is optional.
 
 ## Advanced learning and offline support
 
