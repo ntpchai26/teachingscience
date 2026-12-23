@@ -8,6 +8,7 @@ import {
 import curriculum from './curriculum.json'
 import science2Curriculum from './science2Curriculum.json'
 import math1Curriculum from './math1Curriculum.json'
+import math2Curriculum from './math2Curriculum.json'
 import math1FormulaLibrary from './math1Formulas.json'
 import marathiCurriculum from './marathiCurriculum.json'
 import contentSections from './contentSections.json'
@@ -63,18 +64,21 @@ const science2Chapters = science2Curriculum.chapters.map((chapter, index, chapte
   }
 })
 const math1Chapters = math1Curriculum.chapters
+const math2Chapters = math2Curriculum.chapters
 
 const chaptersForSubject = subjectId => subjectId === 'science2'
   ? science2Chapters
   : subjectId === 'math1'
     ? math1Chapters
-  : subjectId === 'science1'
-    ? curriculum.chapters
-    : subjectId === 'marathi'
-      ? marathiCurriculum.chapters
-    : []
+    : subjectId === 'math2'
+      ? math2Chapters
+      : subjectId === 'science1'
+        ? curriculum.chapters
+        : subjectId === 'marathi'
+          ? marathiCurriculum.chapters
+          : []
 const guestChaptersForSubject = subjectId => chaptersForSubject(subjectId).slice(0, 1)
-const allCourseChapters = [...curriculum.chapters, ...science2Chapters, ...marathiCurriculum.chapters, ...math1Chapters]
+const allCourseChapters = [...curriculum.chapters, ...science2Chapters, ...marathiCurriculum.chapters, ...math1Chapters, ...math2Chapters]
 
 const localized = (language, english, hindi, marathi) => language === 'Hindi'
   ? (hindi || english)
@@ -85,11 +89,13 @@ const localized = (language, english, hindi, marathi) => language === 'Hindi'
 const subjectIdForChapter = id =>
   math1Chapters.some(chapter => chapter.id === id)
     ? 'math1'
-    : marathiCurriculum.chapters.some(chapter => chapter.id === id)
-    ? 'marathi'
-    : science2Chapters.some(chapter => chapter.id === id)
-      ? 'science2'
-      : 'science1'
+    : math2Chapters.some(chapter => chapter.id === id)
+      ? 'math2'
+      : marathiCurriculum.chapters.some(chapter => chapter.id === id)
+        ? 'marathi'
+        : science2Chapters.some(chapter => chapter.id === id)
+          ? 'science2'
+          : 'science1'
 
 function readResumeLocation() {
   try {
@@ -183,6 +189,13 @@ const quizData = {
     ['In the assumed-mean method, dᵢ is?', 'xᵢ − A', 'xᵢ + A', 'A/xᵢ', 'fᵢ − xᵢ'],
     ['The median class is located using?', 'Cumulative frequency and N/2', 'The greatest class mark', 'The smallest frequency', 'The sum of class marks'],
     ['A frequency polygon plots class marks against?', 'Frequencies', 'Cumulative class widths', 'The mean', 'The median'],
+  ],
+  'math2-similarity': [
+    ['The area of a triangle is?', '½ × base × perpendicular height', 'base × height', 'base + height', '2 × base × height'],
+    ['If DE ∥ BC in triangle ABC, which ratio follows from the basic proportionality theorem?', 'AD/DB = AE/EC', 'AD/AB = EC/AC', 'AB/DB = AC/EC', 'AD/EC = DB/AE'],
+    ['Which is a valid test for triangle similarity?', 'AA', 'AAA only', 'SSA in every case', 'Equal perimeters only'],
+    ['An angle bisector divides the opposite side in the ratio of?', 'The adjacent sides', 'The triangle areas', 'The two angles', 'The altitudes'],
+    ['If similar triangles have side ratio 2:5, their area ratio is?', '4:25', '2:5', '5:2', '4:10'],
   ],
   periodic: [
     ['Modern periodic table is arranged by?', 'Atomic number', 'Atomic mass only', 'Date of discovery', 'Density'],
